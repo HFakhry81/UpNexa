@@ -1,0 +1,12 @@
+# ==========================================
+# 1. DATABASE CONFIGURATION (Back-end / Drizzle ORM)
+# ==========================================
+DATABASE_URL="postgresql://postgres:UpNexa2026Pass@db.idiioturdszdbnyecfrw.supabase.co:5432/postgres"
+
+# ==========================================
+# 2. SUPABASE API KEYS (Front-end / Client)
+# ==========================================
+NEXT_PUBLIC_SUPABASE_URL="https://idiioturdszdbnyecfrw.supabase.co"
+
+# ⚠️ ضع هنا المفتاح الخاص بك الذي كان في الشاشة السابقة:
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="sb_publishable_Ec2LPnnGKd_hZdx65WH73A_THoioZTi"
