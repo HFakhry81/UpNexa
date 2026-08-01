@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Clock, MapPin } from 'lucide-react';
+import { CheckCircle2, Clock, MapPin, Sparkles } from 'lucide-react';
 import { Section, SectionHeading } from '@/components/primitives/Section';
 import { Reveal } from '@/components/primitives/Reveal';
 import { PRODUCTS } from '@/lib/content';
+import { FanniModal } from '@/components/sections/FanniModal';
 
 /**
  * Product icon display rules (based on actual image properties):
@@ -20,8 +22,11 @@ const PRODUCT_ICON_PATHS: Record<string, string> = {
 };
 
 export function Products() {
+  const [fanniOpen, setFanniOpen] = useState(false);
+
   return (
     <Section id="products">
+      <FanniModal open={fanniOpen} onClose={() => setFanniOpen(false)} />
       <SectionHeading
         eyebrow="Products"
         title={<>What we're building.</>}
@@ -90,6 +95,29 @@ export function Products() {
                   ))}
                 </div>
               </div>
+
+              {/* Fanni — "Discover the app" CTA */}
+              {product.name === 'Fanni' && (
+                <div className="relative mt-6">
+                  <button
+                    onClick={() => setFanniOpen(true)}
+                    className="group/btn relative w-full overflow-hidden rounded-2xl px-6 py-3.5 text-sm font-bold transition-all duration-300"
+                    style={{
+                      background: 'linear-gradient(135deg, #1A0B2E 0%, #2A124A 100%)',
+                      border: '1px solid rgba(255,159,28,0.35)',
+                      boxShadow: '0 0 24px -8px rgba(255,159,28,0.4)',
+                      color: '#FF9F1C',
+                    }}
+                  >
+                    {/* hover glow sweep */}
+                    <span className="pointer-events-none absolute inset-0 translate-x-[-100%] bg-gradient-to-r from-transparent via-amber-400/10 to-transparent transition-transform duration-700 group-hover/btn:translate-x-[100%]" />
+                    <span className="relative flex items-center justify-center gap-2">
+                      <Sparkles className="h-4 w-4" />
+                      اكتشف تطبيق فني — شاهد كل المميزات ولقطات الشاشة
+                    </span>
+                  </button>
+                </div>
+              )}
             </motion.article>
           </Reveal>
         ))}

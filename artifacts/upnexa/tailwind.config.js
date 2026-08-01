@@ -36,6 +36,7 @@ export default {
       fontFamily: {
         sans: ['Inter', 'Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['Plus Jakarta Sans', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        cairo: ['Cairo', 'Tajawal', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
         'tightish': '-0.02em',
