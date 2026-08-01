@@ -168,6 +168,18 @@
   .text-balance { text-wrap: balance; }
   .text-pretty  { text-wrap: pretty; }
 
+  /* Fanni modal gradient text */
+  .gradient-text-fanni {
+    background: linear-gradient(to right, #FF9F1C, #FFD166, #FF9F1C);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hide scrollbar while keeping scroll behaviour */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
   .bg-grid {
     background-image: var(--tw-bg-grid, theme('backgroundImage.grid-light'));
     background-size: 40px 40px;

@@ -1,0 +1,36 @@
+Create a ultra-luxurious, modern Arabic landing page for "Fanni" (ففني) - a premier
+home maintenance & services application.
+Design System & Color Palette:
+- Primary Color: Deep Royal Purple (#1A0B2E)
+- Secondary / CTA Color: Warm Amber Gold (#FF9F1C)
+- Background: Dark Night Purple Gradient (#0B0518 to #2A124A)
+- Typography: Arabic Cairo or Tajawal font, clean, crisp, and high contrast.
+- UI Style: Modern Dark Mode, Glassmorphism cards with subtle borders (#3B1D66)
+and soft glow effects.
+Structure & Sections:
+1. Header / Navbar: Logo "ففني - Fanni", Navigation links (الرئيسية, الممي 
+الشاشات, آراء ا تحميل التطبيق"." and a prominent CTA button   الرئيسية, الممي
+2. Hero Section:
+   - Catchy Headline: "تطبيق فني... صي ففني تطبيق فني... صي  الشاشات, آراء االشاشات, آراء االشاشات, آراء اففني تحميل التطبيق".
+   - Subheadline: "من السباكة للكه من السباكة للكه فني تطبيق فني... صي    من السباكة للكهمن السباكة للكه 
+الشاشات, آراء ا  ففني  
+   - Dual CTAs: "حمل التطبيق ا   Golden Amber Button) and "   تحميل التطبيق".
+Google" with Google icon.
+   - 3D Interactive Phone Mockup floating on the right side with glowing
+background shadow.
+3. Feature Showcase (Interactive Grid & Screenshots):
+   - Card 1: " فني تطبيق فني... صيمن السباكة للكه الشاشات, آراء االشاشات, آراء االشاشات, آراء ا Google sign-in integration)الشاشات, آراء ا
+   - Card 2: "تطبيق فني... صي     الشاشات, آراء االشاشات, آراء االشاشات, آراء امن السباكة للكه   ف Real-time
+GPS tracking & map integration).
+   - Card 3: "الرئيسية, الممي  ففني من السباكة للكهمن السباكة للكه  ف Grid of plumbing, electricity,
+AC, carpentry).
+   - Card 4: "ف من السباكة للكهمن السباكة للكه  تحميل التطبيق".  من السباكة للكه Order tracking & history
+management).
+4. Interactive App Preview / Slider: A smooth carousel/slider presenting all 8
+exported screenshots in sleek mobile frames.
+5. Trust & Statistics Badge: 24/7 Support badge, Verified Technicians badge,
+Instant Booking guarantee.
+6. Footer: Links, Copyrights " من السباكة للكه   FANNI App © 2026", and Social
+Links.
+Make it fully responsive (RTL supported), mobile-first, with buttery-smooth
+animations using Tailwind CSS and Lucide React Icons.
