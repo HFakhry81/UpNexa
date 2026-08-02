@@ -64,8 +64,17 @@ export function Navbar() {
                 العودة لـ UpNexa
               </Link>
               <span className="text-white/25">/</span>
-              <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-sm font-bold text-amber-400">
-                {location === '/fanni' ? 'تطبيق فني' : location.replace('/', '')}
+              <span
+                className="rounded-full border px-4 py-2 text-sm font-bold"
+                style={
+                  location === '/fanni'
+                    ? { borderColor: 'rgba(255,159,28,0.30)', background: 'rgba(255,159,28,0.10)', color: '#FF9F1C' }
+                    : location === '/spendy'
+                    ? { borderColor: 'rgba(16,185,129,0.30)', background: 'rgba(16,185,129,0.10)', color: '#10B981' }
+                    : { borderColor: 'rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.06)', color: 'white' }
+                }
+              >
+                {location === '/fanni' ? 'تطبيق فني' : location === '/spendy' ? 'Spendy' : location.replace('/', '')}
               </span>
             </nav>
 

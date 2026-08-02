@@ -23,7 +23,7 @@ const PRODUCT_ICON_PATHS: Record<string, string> = {
 /* Map each product name to its subpage route */
 const PRODUCT_ROUTES: Record<string, string> = {
   Fanni: '/fanni',
-  // Spendy: '/spendy', — add when Spendy page is ready
+  Spendy: '/spendy',
 };
 
 export function Products() {
