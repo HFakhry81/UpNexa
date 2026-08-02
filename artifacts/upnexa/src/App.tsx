@@ -4,7 +4,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HomePage } from '@/pages/HomePage';
 import { FanniPage } from '@/pages/FanniPage';
-import { NotFound } from '@/pages/not-found';
+import NotFound from '@/pages/not-found';
 
 /* ─── Shared page chrome (background, orbs, navbar) ─── */
 function HomeShell() {
