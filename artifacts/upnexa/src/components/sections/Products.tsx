@@ -122,7 +122,7 @@ export function Products() {
                           <Sparkles className="h-4 w-4" />
                           {product.name === 'Fanni'
                             ? 'اكتشف تطبيق فني — شاهد كل المميزات ولقطات الشاشة'
-                            : `Explore ${product.name}`}
+                            : 'اكتشف Spendy — تحكّم في مصاريفك بذكاء'}
                         </span>
                       </motion.span>
                     </Link>
