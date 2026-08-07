@@ -19,47 +19,47 @@ import { Footer } from '@/components/layout/Footer';
 /* ─── Screenshot data ─────────────────────────────── */
 const SCREENSHOTS = [
   {
-    src: '/fanni/welcome1.png',
+    src: '/fanni_screenshots/welcome1.png',
     label: 'اطلب تصلح أي حاجة، وانت في مكانك.',
     sub: 'تطبيق فني — خدمات الصيانة المنزلية',
   },
   {
-    src: '/fanni/welcome2.png',
+    src: '/fanni_screenshots/welcome2.png',
     label: 'كل الخدمات في جيبك',
     sub: 'سريع، موثوق، وفي متناول يدك',
   },
   {
-    src: '/fanni/login.png',
+    src: '/fanni_screenshots/login.png',
     label: 'اطلب تصلح أي حاجة، وانت في مكانك.',
     sub: 'تسجيل دخول آمن بـ Google أو بكلمة المرور',
   },
   {
-    src: '/fanni/orders-home.png',
+    src: '/fanni_screenshots/orders-home.png',
     label: 'في أقل من دقيقة، وطلبك حايكون وصل لأقرب فني حواليك',
     sub: 'خدمة سريعة وموثوقة في متناول يدك',
   },
   {
-    src: '/fanni/orders-list.png',
+    src: '/fanni_screenshots/orders-list.png',
     label: 'مش هاتحتار تجيب سباك منين دلوقتي. اطلبه وانت في مكانك...',
     sub: 'تتبع طلباتك الحالية والسابقة بسهولة تامة',
   },
   {
-    src: '/fanni/location-picker.png',
+    src: '/fanni_screenshots/location-picker.png',
     label: 'لو كنت عميل عندك مشكلة — أو حتى صنايعي ويدور على باب رزق',
     sub: 'اختر منطقتك وابدأ فوراً',
   },
   {
-    src: '/fanni/location-map.png',
+    src: '/fanni_screenshots/location-map.png',
     label: 'حدد مكانك عالخريطة، واطلب أي صنايعي يجيلك حالاً...',
     sub: 'تحديد دقيق عبر GPS مع ملء تلقائي لاسم الشارع',
   },
   {
-    src: '/fanni/tech-location.png',
+    src: '/fanni_screenshots/tech-location.png',
     label: 'الفني يصلك أينما كنت',
     sub: 'تتبع مكان الفني لحظة بلحظة على الخريطة',
   },
   {
-    src: '/fanni/tech-tracker.png',
+    src: '/fanni_screenshots/tech-tracker.png',
     label: 'تابع حالة طلبك في الوقت الفعلي',
     sub: 'شفافية كاملة من قبول الطلب حتى إتمام الخدمة',
   },
@@ -172,7 +172,7 @@ export function FanniPage() {
             {/* Logo + name */}
             <div className="flex items-center gap-3 mb-8">
               <div className="h-14 w-14 overflow-hidden rounded-2xl border border-amber-400/30 bg-white/5 p-1.5 shadow-lg">
-                <img src="/fanni/logo.png" alt="فني" className="h-full w-full object-contain" draggable="false" />
+                <img src="/fanni_screenshots/logo.png" alt="فني" className="h-full w-full object-contain" draggable="false" />
               </div>
               <div>
                 <p className="font-cairo text-2xl font-extrabold leading-tight text-white">فني</p>
