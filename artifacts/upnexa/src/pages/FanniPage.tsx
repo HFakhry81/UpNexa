@@ -299,13 +299,13 @@ export function FanniPage() {
 
           {/* Phone frame */}
           <div className="relative mx-auto max-w-sm px-5">
-            <div className="relative overflow-hidden rounded-[2.8rem] border-[3px] border-white/15 bg-[#0B0518] shadow-[0_0_80px_-20px_rgba(255,159,28,0.35),0_0_160px_-40px_rgba(91,77,255,0.25)]">
+            <div className="relative h-[540px] w-full overflow-hidden rounded-[2.8rem] border-[3px] border-white/15 bg-[#0B0518] shadow-[0_0_80px_-20px_rgba(255,159,28,0.35),0_0_160px_-40px_rgba(91,77,255,0.25)] flex items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={slide}
                   src={SCREENSHOTS[slide].src}
                   alt={SCREENSHOTS[slide].label}
-                  className="w-full"
+                  className="h-full w-full object-contain p-2"
                   initial={{ opacity: 0, x: 30 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -30 }}
@@ -322,7 +322,7 @@ export function FanniPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mt-5 text-center"
+                className="mt-5 text-center min-h-[3.5rem] flex flex-col justify-center"
               >
                 <p className="font-cairo text-base font-bold text-white leading-snug">{SCREENSHOTS[slide].label}</p>
                 <p className="mt-1 text-xs text-white/50">{SCREENSHOTS[slide].sub}</p>
@@ -365,7 +365,7 @@ export function FanniPage() {
                 onClick={() => { setAutoplay(false); setSlide(i); }}
                 className={`relative shrink-0 overflow-hidden rounded-2xl border-2 transition-all duration-300 ${i === slide ? 'border-amber-400 shadow-[0_0_20px_-5px_rgba(255,159,28,0.8)]' : 'border-transparent opacity-50 hover:opacity-80'}`}
               >
-                <img src={s.src} alt="" className="h-24 w-auto" draggable="false" />
+                <img src={s.src} alt="" className="h-24 w-16 object-contain bg-black/20" draggable="false" />
               </button>
             ))}
           </div>
