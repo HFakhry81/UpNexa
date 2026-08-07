@@ -66,9 +66,19 @@ export function Products() {
                 </div>
 
                 <div className="relative mt-6">
-                  <h3 className="font-display text-3xl font-extrabold tracking-tightish text-ink-900 dark:text-white">
-                    {product.name}
-                  </h3>
+                  {/* عنوان المنتج أصبح قابلاً للنقر أيضاً لدعم محركات البحث */}
+                  {route ? (
+                    <Link href={route} className="hover:underline">
+                      <h3 className="font-display text-3xl font-extrabold tracking-tightish text-ink-900 dark:text-white">
+                        {product.name}
+                      </h3>
+                    </Link>
+                  ) : (
+                    <h3 className="font-display text-3xl font-extrabold tracking-tightish text-ink-900 dark:text-white">
+                      {product.name}
+                    </h3>
+                  )}
+
                   <p className="mt-1 text-sm font-medium text-brand-700 dark:text-brand-300">{product.tagline}</p>
                   <p className="mt-4 text-pretty leading-relaxed text-ink-500 dark:text-ink-300">
                     {product.description}
