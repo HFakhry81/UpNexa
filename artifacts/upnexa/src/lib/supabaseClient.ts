@@ -1,4 +1,23 @@
-// Supabase has been replaced by the Replit-hosted API server.
-// Contact form submissions now POST to /api/contact.
-// This file is intentionally left minimal to avoid breaking any lingering imports.
-export {};
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error('Supabase environment variables are missing');
+}
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: {
+    persistSession: false,
+  },
+});
+
+export type ContactMessage = {
+  id: string;
+  name: string;
+  email: string;
+  company: string | null;
+  message: string;
+  created_at: string;
+};

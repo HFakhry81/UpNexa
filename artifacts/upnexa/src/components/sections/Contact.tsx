@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
 import { Section, SectionHeading } from '@/components/primitives/Section';
 import { Reveal } from '@/components/primitives/Reveal';
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { supabase } from '@/lib/supabaseClient';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -38,20 +38,20 @@ export function Contact() {
       return;
     }
 
-    const res = await fetch(`${BASE}/api/contact`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, company, message }),
-    });
+    try {
+      const { error } = await supabase
+        .from('contact_messages')
+        .insert([{ name, email, company, message }]);
 
-    if (!res.ok) {
+      if (error) throw error;
+
+      setStatus('success');
+      form.reset();
+    } catch (err: any) {
+      console.error('Supabase error:', err);
       setStatus('error');
-      setErrorMessage('Something went wrong while sending your message. Please try again in a moment.');
-      return;
+      setErrorMessage(err.message || 'Failed to send message. Please try again.');
     }
-
-    setStatus('success');
-    form.reset();
   }
 
   return (
@@ -63,7 +63,6 @@ export function Contact() {
       />
 
       <div className="mt-16 grid gap-6 lg:grid-cols-[1.1fr_1.4fr]">
-        {/* Info side */}
         <Reveal>
           <div className="flex h-full flex-col justify-between rounded-4xl border border-ink-200/80 bg-ink-50/60 p-8 dark:border-white/10 dark:bg-white/[0.04]">
             <div>
@@ -101,7 +100,6 @@ export function Contact() {
           </div>
         </Reveal>
 
-        {/* Form side */}
         <Reveal delay={0.12}>
           <form
             onSubmit={handleSubmit}
