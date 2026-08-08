@@ -1,5 +1,21 @@
 import { createClient } from '@supabase/supabase-js';
 
+declare module '@supabase/supabase-js' {
+  type SupabaseClient = any;
+
+  interface SupabaseClientOptions {
+    auth?: {
+      persistSession?: boolean;
+    };
+  }
+
+  export function createClient(
+    supabaseUrl: string,
+    supabaseAnonKey: string,
+    options?: SupabaseClientOptions,
+  ): SupabaseClient;
+}
+
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
