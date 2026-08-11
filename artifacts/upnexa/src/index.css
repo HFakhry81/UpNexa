@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -22,8 +22,15 @@
 
   body {
     @apply bg-white text-ink-900 font-sans antialiased;
-    font-feature-settings: 'cv11', 'ss01', 'ss03';
   }
+
+  /* Arabic mode: swap to Cairo for everything */
+  html[lang="ar"] body,
+  html[lang="ar"] .font-sans {
+    font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  }
+  .font-cairo { font-family: 'Cairo', 'Tajawal', system-ui, sans-serif; }
+  .font-tajawal { font-family: 'Tajawal', 'Cairo', system-ui, sans-serif; }
 
   /* Dark mode body: pure cosmic purple — background handled by
      the fixed canvas in App.tsx, body just needs the base color. */
@@ -151,6 +158,21 @@
 
   .link-underline {
     @apply relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-200;
+  }
+  .dark .input-field {
+    @apply border-white/15 bg-white/[0.04] text-white placeholder:text-ink-400 focus:border-brand-400/50 focus:ring-brand-500/20;
+  }
+
+  .glass-badge {
+    @apply border border-ink-200/70 bg-white/80 backdrop-blur;
+  }
+  .dark .glass-badge {
+    border-color: rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.05);
   }
 
   /* Section divider line used in alternating sections */
