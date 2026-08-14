@@ -184,6 +184,19 @@
     border-top: 1px solid rgba(255,255,255,0.045);
     border-bottom: 1px solid rgba(255,255,255,0.045);
   }
+
+  /* Page-specific accents keep the existing UpNexa canvas while giving each
+     enterprise service the subtle tint requested in the site guide. */
+  .service-theme-smart-cities .aurora-1 { background: rgba(16, 185, 129, 0.2); }
+  .service-theme-smart-cities .aurora-2 { background: rgba(20, 184, 166, 0.16); }
+  .service-theme-infrastructure .aurora-1 { background: rgba(37, 99, 235, 0.2); }
+  .service-theme-infrastructure .aurora-2 { background: rgba(79, 70, 229, 0.16); }
+  .service-theme-cybersecurity .aurora-1 { background: rgba(6, 182, 212, 0.2); }
+  .service-theme-cybersecurity .aurora-2 { background: rgba(79, 70, 229, 0.18); }
+  .service-theme-digital .aurora-1 { background: rgba(168, 85, 247, 0.2); }
+  .service-theme-digital .aurora-2 { background: rgba(217, 70, 239, 0.14); }
+  .service-theme-training .aurora-1 { background: rgba(245, 158, 11, 0.18); }
+  .service-theme-training .aurora-2 { background: rgba(180, 83, 9, 0.16); }
 }
 
 @layer utilities {

@@ -27,8 +27,8 @@ const PRODUCT_ITEMS = [
 ];
 
 const SERVICE_ITEMS = [
-  { slug: 'smart-buildings', icon: Building2 },
-  { slug: 'networks', icon: Network },
+  { slug: 'smart-cities', icon: Building2 },
+  { slug: 'infrastructure', icon: Network },
   { slug: 'cybersecurity', icon: ShieldCheck },
   { slug: 'digital-transformation', icon: Workflow },
   { slug: 'training', icon: GraduationCap },

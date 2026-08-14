@@ -39,6 +39,11 @@ export function Contact() {
     }
 
     try {
+      if (!supabase) {
+        setStatus('error');
+        setErrorMessage('The contact form is not configured for delivery yet. Please try again later.');
+        return;
+      }
       const { error } = await supabase
         .from('contact_messages')
         .insert([{ name, email, company, message }]);

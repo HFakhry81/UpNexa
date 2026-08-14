@@ -28,6 +28,11 @@ export function ContactPage() {
 
     setStatus('sending');
     try {
+      if (!supabase) {
+        setError(t.contact.errorConfig);
+        setStatus('error');
+        return;
+      }
       const { error: dbError } = await supabase.from('contact_messages').insert({
         name: form.name.trim(),
         email: form.email.trim(),

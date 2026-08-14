@@ -6,10 +6,22 @@ import { useLang } from '@/context/LanguageContext';
 
 const SERVICE_MAP: Record<string, { key: typeof SERVICE_KEYS[number]; icon: typeof Building2 }> = {
   'smart-buildings': { key: 'smartBuildings', icon: Building2 },
+  'smart-cities': { key: 'smartBuildings', icon: Building2 },
   'networks': { key: 'networks', icon: Network },
+  'infrastructure': { key: 'networks', icon: Network },
   'cybersecurity': { key: 'cybersecurity', icon: ShieldCheck },
   'digital-transformation': { key: 'digitalTransform', icon: Workflow },
   'training': { key: 'training', icon: GraduationCap },
+};
+
+const SERVICE_THEMES: Record<string, string> = {
+  'smart-buildings': 'service-theme-smart-cities',
+  'smart-cities': 'service-theme-smart-cities',
+  networks: 'service-theme-infrastructure',
+  infrastructure: 'service-theme-infrastructure',
+  cybersecurity: 'service-theme-cybersecurity',
+  'digital-transformation': 'service-theme-digital',
+  training: 'service-theme-training',
 };
 
 const SERVICE_KEYS = ['smartBuildings', 'networks', 'cybersecurity', 'digitalTransform', 'training'] as const;
@@ -71,7 +83,7 @@ export function ServicePage({ slug }: { slug?: string }) {
   const lang = isRTL ? 'ar' : 'en';
 
   return (
-    <main className="overflow-hidden pt-28 sm:pt-32">
+    <main className={`overflow-hidden pt-28 sm:pt-32 ${SERVICE_THEMES[slug!] ?? ''}`}>
       {/* Hero */}
       <section className="relative isolate pb-16">
         <div className="aurora-wrap" aria-hidden="true">
