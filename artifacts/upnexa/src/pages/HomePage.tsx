@@ -44,8 +44,8 @@ const SERVICE_ICONS = [
 ];
 
 const SERVICE_SLUGS = [
-  'smart-buildings',
-  'networks',
+  'smart-cities',
+  'infrastructure',
   'cybersecurity',
   'digital-transformation',
   'training',

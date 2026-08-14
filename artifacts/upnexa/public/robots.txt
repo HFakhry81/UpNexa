@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 
-# رابط خريطة الموقع لمرحلة الأرشفة
-Sitemap: https://upnexa-eg.com/sitemap.xml
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://upnexa.com/sitemap.xml

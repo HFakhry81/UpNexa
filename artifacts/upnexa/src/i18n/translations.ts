@@ -16,6 +16,12 @@ export const translations = {
       fanni: 'تطبيق فني',
       spendy: 'تطبيق سبندي',
     },
+    productsIndex: {
+      eyebrow: 'منتجات UpNexa',
+      title: 'حلول ذكية مصممة للحياة اليومية والأعمال.',
+      desc: 'تطبيقات عملية تجمع بين البساطة والهندسة الموثوقة، وتكبر مع احتياجك.',
+      viewDetails: 'عرض تفاصيل التطبيق',
+    },
     // Hero
     hero: {
       badge: 'التحول الرقمي · تطوير البرمجيات · الذكاء الاصطناعي',
@@ -75,6 +81,12 @@ export const translations = {
         desc: 'تأهيل سريع لفرق العمل، وإعداد لشهادات تقنية دولية معتمدة.',
       },
     },
+    servicesIndex: {
+      eyebrow: 'خدمات وتخصصات المؤسسات',
+      title: 'نبني البنية التي تجعل مؤسستك تتحرك بثقة.',
+      desc: 'خمس ركائز متكاملة تساعدك على تشغيل أنظمتك بأمان، وتطوير أعمالك بخطوات واضحة.',
+      viewDetails: 'عرض تفاصيل الخدمة',
+    },
     // Trust Banner
     trust: {
       title: 'خبرة تُحدث الفرق.',
@@ -95,6 +107,7 @@ export const translations = {
       servicesCol: 'خدماتنا',
       connect: 'تواصل',
       sendMsg: 'أرسل رسالة',
+      soon: 'قريباً',
       rights: '© 2026 UpNexa. جميع الحقوق محفوظة.',
       tagline: 'شركة برمجيات أونلاين. تستعد للإطلاق.',
     },
@@ -151,6 +164,7 @@ export const translations = {
       errorName: 'يرجى ملء الاسم والبريد الإلكتروني والرسالة.',
       errorEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
       errorGeneric: 'حدث خطأ أثناء إرسال رسالتك. حاول مرة أخرى بعد لحظات.',
+      errorConfig: 'نموذج التواصل غير مُعدّ للإرسال بعد. يرجى المحاولة لاحقاً أو التواصل مع فريق UpNexa مباشرة.',
     },
     // Service page
     servicePage: {
@@ -173,6 +187,12 @@ export const translations = {
     products: {
       fanni: 'Fanni App',
       spendy: 'Spendy App',
+    },
+    productsIndex: {
+      eyebrow: 'UpNexa Products',
+      title: 'Smart solutions for everyday life and business.',
+      desc: 'Practical apps that pair simplicity with dependable engineering and grow with your needs.',
+      viewDetails: 'View app details',
     },
     hero: {
       badge: 'Digital Transformation · Software Dev · AI',
@@ -230,6 +250,12 @@ export const translations = {
         desc: 'Rapid team qualification, and preparation for internationally accredited technical certifications.',
       },
     },
+    servicesIndex: {
+      eyebrow: 'Enterprise Services',
+      title: 'The foundations that help your organization move with confidence.',
+      desc: 'Five connected pillars to operate securely and evolve your business with clarity.',
+      viewDetails: 'View service details',
+    },
     trust: {
       title: 'Experience that makes a difference.',
       desc: 'We share honestly where we stand — and what we strive for.',
@@ -248,6 +274,7 @@ export const translations = {
       servicesCol: 'Services',
       connect: 'Connect',
       sendMsg: 'Send a message',
+      soon: 'Soon',
       rights: '© 2026 UpNexa. All rights reserved.',
       tagline: 'An online-first software company. Preparing for launch.',
     },
@@ -302,6 +329,7 @@ export const translations = {
       errorName: 'Please fill in your name, email, and message.',
       errorEmail: 'Please enter a valid email address.',
       errorGeneric: 'Something went wrong while sending your message. Please try again in a moment.',
+      errorConfig: 'The contact form is not configured for delivery yet. Please try again later or contact the UpNexa team directly.',
     },
     servicePage: {
       eyebrow: 'UpNexa Enterprise Services',

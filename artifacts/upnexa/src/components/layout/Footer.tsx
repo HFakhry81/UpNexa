@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { useLang } from '@/context/LanguageContext';
-import { isRTL as getRTL } from '@/lib/utils';
 
 const COMING_SOON_LINKS = ['LinkedIn', 'X', 'GitHub', 'Instagram'] as const;
 
@@ -11,8 +10,8 @@ const PRODUCT_LINKS = [
 ];
 
 const SERVICE_LINKS = [
-  { slug: 'smart-buildings', key: 'smartBuildings' as const },
-  { slug: 'networks', key: 'networks' as const },
+  { slug: 'smart-cities', key: 'smartBuildings' as const },
+  { slug: 'infrastructure', key: 'networks' as const },
   { slug: 'cybersecurity', key: 'cybersecurity' as const },
   { slug: 'digital-transformation', key: 'digitalTransform' as const },
   { slug: 'training', key: 'training' as const },
