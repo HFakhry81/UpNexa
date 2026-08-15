@@ -1,25 +1,61 @@
 # See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# environment / secrets (حماية ملفات البيئة والمفاتيح)
+# ==========================================
+# 1. Environment & Secrets (حماية ملفات البيئة والمفاتيح)
+# ==========================================
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 *.env
+!.env.example
 
-# compiled output
-dist
-tmp
-out-tsc
+# ==========================================
+# 2. Dependencies & Package Managers (الاعتماديات)
+# ==========================================
+node_modules/
+.pnpm-store/
+
+# ==========================================
+# 3. Compiled Output & Build (نواتج البناء والتجميع)
+# ==========================================
+dist/
+build/
+out/
+tmp/
+out-tsc/
 *.tsbuildinfo
-.expo
-.expo-shared
+.turbo/
 
-# dependencies
-node_modules
+# ==========================================
+# 4. Testing & Playwright (اختبارات Playwright والتقارير)
+# ==========================================
+test-results/
+playwright-report/
+blob-report/
+coverage/
 
-# IDEs and editors
+# ==========================================
+# 5. Project Backup & Artifacts (الملفات الاحتياطية)
+# ==========================================
+.migration-backup/
+artifacts/
+
+# ==========================================
+# 6. Mobile & Expo (تطبيقات المحمول ومفاتيح التوقيع)
+# ==========================================
+.expo/
+.expo-shared/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# ==========================================
+# 7. IDEs & Editors (محررات الأكواد)
+# ==========================================
 /.idea
 .project
 .classpath
@@ -35,23 +71,29 @@ node_modules
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# misc
-/.sass-cache
-/connect.lock
-/coverage
-/libpeerconnection.log
-npm-debug.log
-yarn-error.log
-testem.log
-/typings
-
-# System Files
-.DS_Store
-Thumbs.db
-
+# AI / Rules
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 
-# Replit
+# ==========================================
+# 8. Replit Environment
+# ==========================================
 .cache/
 .local/
+
+# ==========================================
+# 9. Logs & System Files (السجلات وملفات النظام)
+# ==========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+testem.log
+/libpeerconnection.log
+/connect.lock
+/typings
+/.sass-cache
+.DS_Store
+Thumbs.db
+desktop.ini
