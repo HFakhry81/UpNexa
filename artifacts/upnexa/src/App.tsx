@@ -23,7 +23,7 @@ function ScrollToTop() {
 }
 
 function PageMeta() {
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   const [location] = useLocation();
   const metaByPath = {
     '/': {
@@ -60,8 +60,15 @@ function PageMeta() {
   const base = location.split('/').slice(0, 2).join('/') || '/';
   const fallback = location.startsWith('/products/') ? metaByPath['/products'] : location.startsWith('/services/') ? metaByPath['/services'] : metaByPath['/'];
   const page = metaByPath[base as keyof typeof metaByPath] ?? fallback;
-  const title = lang === 'ar' ? page.ar : page.en;
-  const description = lang === 'ar' ? page.descriptionAr : page.descriptionEn;
+  const serviceSlug = location.split('/')[2];
+  const serviceDetails = t.serviceDetails as Record<string, { title: string; subtitle: string; intro: string }>;
+  const servicePage = serviceSlug ? serviceDetails[serviceSlug] : undefined;
+  const title = servicePage?.title ?? (lang === 'ar' ? page.ar : page.en);
+  const description = servicePage
+    ? `${servicePage.subtitle} ${servicePage.intro}`
+    : lang === 'ar'
+      ? page.descriptionAr
+      : page.descriptionEn;
   usePageMeta(lang, { title, description, path: location || '/' });
   return null;
 }

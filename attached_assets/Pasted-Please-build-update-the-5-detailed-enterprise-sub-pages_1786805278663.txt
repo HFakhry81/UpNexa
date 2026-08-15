@@ -1,0 +1,83 @@
+Please build/update the 5 detailed enterprise sub-pages for UpNexa under the "/services/" routes with unique layouts, rich realistic content, and specific visual styling for each page.
+
+---
+### Global Design & Layout Guidelines:
+- Unique Layout per Page: Do NOT use the exact same template structure for all pages. Give each page a distinct interactive component and design flow.
+- Glassmorphism & High-Contrast Dark Theme (Slate/Navy base `#090D16`).
+- Full Bilingual Support (AR primary / EN secondary).
+- Interactive Call to Action (CTA) on all pages directing to `/contact`.
+
+---
+### 1. Smart Cities & 4G Urban Infrastructure (`/services/smart-cities`)
+- Design Layout: Vertical Master-Plan Timeline Flow.
+- Hero Title: "مدن الجيل الرابع والمجمعات العمرانية الذكية"
+- Hero Subtitle: "نحول المساحات العمرانية إلى بيئات رقمية تفكر، تتنفس، وتدار بلمسة زر."
+- Key Metrics: [750 فداناً مساحة التغطية] | [$4M+ استثمارات البنية الذكية] | [100% تحكم مركزي آلي]
+- Unique Content Sections:
+  * 4th Generation Smart Cities Architecture (مخطط مدن الجيل الرابع).
+  * ANPR / LPR Systems: التعرف الآلي على لوحات السيارات وبوابات المرور الذكية.
+  * Smart CCTV & Perimeter Security: شبكات كاميرات المراقبة والألياف الضوئية الميدانية.
+  * Smart Irrigation & Environmental Sensors: أنظمة الري الذكية الموفرة للماء والتربة.
+  * Smart Lighting Grid: شبكات الإنارة الذكية الموفرة للطاقة.
+  * BMS & Control Center: إدارة الكهرباء، المياه، أجهزة البصمة، والحضور المركزي.
+- Image: https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80
+
+---
+### 2. Networks, Infrastructure & IPPBX / Call Center (`/services/infrastructure`)
+- Design Layout: System Architecture Grid with Interactive Realistic Case Study Showcase.
+- Hero Title: "الشبكات والبنية التحتية والاتصالات المتقدمة"
+- Hero Subtitle: "سرعات فائقة، اتصالات صوتية نقية، وشبكات مؤسسية لا تعرف الانقطاع."
+- Key Metrics: [+2000 مستخدم متزامن] | [+80 مقعد Call Center] | [99.9% Uptime]
+- Unique Content Sections:
+  * Call Center Solutions & IPPBX Systems: مراكز الاتصالات، توزيع المكالمات (IVR)، التسجيل، والـ Wallboards اللحظية.
+  * Multi-Site VPN Infrastructure: ربط الفروع والمقرات بأنفاق مشفرة آمنة.
+  * Windows Server & Active Directory Infrastructure: خوادم نطاق وبريد إلكتروني بجاهزية فائقة.
+  * REALISTIC CASE STUDIES (عرض سيناريوهات حقيقية):
+    1) Case Study 1: "ربط 12 فرعاً بـ VPN وتأسيس مركز اتصالات سعة 80 مقعداً بنظام IPPBX مع Failover Redundancy".
+    2) Case Study 2: "تحديث مركز بيانات ضخم يستوعب 2000+ مستخدم متزامن بدون فترات توقف".
+- Image: https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80
+
+---
+### 3. Cybersecurity & Next-Gen Firewall Shield (`/services/cybersecurity`)
+- Design Layout: Defense-in-Depth Multi-Layered Hardware & Appliance Grid.
+- Hero Title: "الأمن السيبراني والدروع الرقمية"
+- Hero Subtitle: "حماية مطلقة لبياناتك وشبكتك عبر أقوى الجدران النارية والأنظمة العالمية."
+- Key Metrics: [95%+ نسبة حجب الهجمات] | [0 ثغرات حرج معالجة] | [+1000 حساب وبريد محمي]
+- Unique Hardware & Shield Categories:
+  1) pfSense / OPNSense Enterprise Appliance: إعداد Multi-WAN, IPsec VPN, Snort/Suricata IDS/IPS.
+  2) Sophos Next-Gen Firewalls (XGS / SG Series): حماية ضد Ransomware وفحص Deep Packet Inspection.
+  3) Fortinet FortiGate Enterprise (60F, 80F, 100F, 200F): حماية المكاتب والفروع بتقنيات SD-WAN و Segmentation.
+  4) Endpoint Security & Avast Business Firewall: حماية أجهزة العمل والمحطات الطرفية.
+  5) Penetration Testing & Vulnerability Audit: اختبارات الاختراق وتقييم المخاطر الميداني.
+- Image: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
+
+---
+### 4. Executive Digital Transformation & ERP Solutions (`/services/digital-transformation`)
+- Design Layout: Executive Dashboard Style (Before vs After Business Re-Engineering).
+- Hero Title: "التحول الرقمي وإعادة هندسة أنظمة الأعمال"
+- Hero Subtitle: "نحن لا نرقمن أعمالك فحسب.. بل نُعيد هندسة نموها لتدار بالكامل من شاشة واحدة."
+- Key Metrics: [35% توفير التكاليف التشغيلية] | [70% اختصار الدورة المستندية] | [100% أتمتة المعاملات]
+- Unique Content Sections:
+  * Business Process Re-engineering (BPR): إلغاء التعاملات الورقية وأتمتة مسارات العمل.
+  * Oracle ERP Systems Integration: ربط المشتريات، الحسابات، المخازن، والموارد البشرية.
+  * Dedicated Vertical Solutions:
+    - Healthcare & Hospitals (HIS & EMR)
+    - Hospitality & Hotels (Micros, Suite 8 POS, Opera)
+    - Education & Enterprise E-Learning (LMS)
+  * Executive Business Intelligence (BI Dashboards): رؤية 360 درجة لمتخذي القرار ببيانات لحظية.
+- Image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80
+
+---
+### 5. Training Academy & Skill Acceleration (`/services/training`)
+- Design Layout: Interactive Skill Badge Roadmap & Hands-on Lab Showcase.
+- Hero Title: "أكاديمية UpNexa لتأهيل الكوادر والقدرات الرقمية"
+- Hero Subtitle: "الأجهزة مهمة.. لكن العقول التقنية الماهرة هي التي تصنع النجاح الاستثماري."
+- Key Metrics: [+500 مهندس وفني مؤهل] | [-60% زمن اندماج الموظفين الجدد] | [+10 مسارات معتمدة]
+- Unique Content Sections:
+  * Corporate Onboarding Acceleration: برامج تسريع إنتاجية الكوادر والموظفين الجدد.
+  * Certified Certification Tracks: تأهيل اعتمادات Cisco CCNA, Microsoft MCSA, CompTIA, ICDL, MOS.
+  * Hands-on Practical Labs: ورش عمل حية لإدارة الشبكات والسيرفرات والجدران النارية.
+- Image: https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80
+
+---
+Update translation files (e.g., `src/translations/`) to reflect all new Arabic strings and English counterparts cleanly. Ensure navigation links in the header dropdown directly route to these exact 5 paths smoothly.
