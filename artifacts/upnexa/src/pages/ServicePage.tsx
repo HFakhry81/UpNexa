@@ -1,174 +1,453 @@
-import { useEffect } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
-import { Building2, Network, ShieldCheck, Workflow, GraduationCap, ArrowRight, ArrowUpRight, CircleCheck as CheckCircle2, Camera, DoorOpen, Cpu, Wifi, Server, Phone, Lock, ScanLine, KeyRound, FileSpreadsheet, Building, HeartPulse, Hotel, GraduationCap as GradCap, Award } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  Boxes,
+  Building2,
+  Cable,
+  Check,
+  CircleDot,
+  CloudCog,
+  Fingerprint,
+  FlaskConical,
+  Gauge,
+  GraduationCap,
+  LayoutDashboard,
+  LockKeyhole,
+  Network,
+  PhoneCall,
+  Radar,
+  Route,
+  Server,
+  ShieldCheck,
+  Workflow,
+} from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 
-const SERVICE_MAP: Record<string, { key: typeof SERVICE_KEYS[number]; icon: typeof Building2 }> = {
-  'smart-buildings': { key: 'smartBuildings', icon: Building2 },
-  'smart-cities': { key: 'smartBuildings', icon: Building2 },
-  'networks': { key: 'networks', icon: Network },
-  'infrastructure': { key: 'networks', icon: Network },
-  'cybersecurity': { key: 'cybersecurity', icon: ShieldCheck },
-  'digital-transformation': { key: 'digitalTransform', icon: Workflow },
-  'training': { key: 'training', icon: GraduationCap },
+type ServiceMode = 'smart' | 'infrastructure' | 'cybersecurity' | 'digital' | 'training';
+
+const SERVICE_MAP: Record<string, { key: string; mode: ServiceMode; icon: LucideIcon }> = {
+  'smart-cities': { key: 'smartBuildings', mode: 'smart', icon: Building2 },
+  'smart-buildings': { key: 'smartBuildings', mode: 'smart', icon: Building2 },
+  infrastructure: { key: 'networks', mode: 'infrastructure', icon: Network },
+  networks: { key: 'networks', mode: 'infrastructure', icon: Network },
+  cybersecurity: { key: 'cybersecurity', mode: 'cybersecurity', icon: ShieldCheck },
+  'digital-transformation': { key: 'digitalTransform', mode: 'digital', icon: Workflow },
+  training: { key: 'training', mode: 'training', icon: GraduationCap },
 };
 
-const SERVICE_THEMES: Record<string, string> = {
-  'smart-buildings': 'service-theme-smart-cities',
-  'smart-cities': 'service-theme-smart-cities',
-  networks: 'service-theme-infrastructure',
+const DETAIL_KEY: Record<string, string> = {
+  'smart-cities': 'smart-cities',
+  'smart-buildings': 'smart-cities',
+  infrastructure: 'infrastructure',
+  networks: 'infrastructure',
+  cybersecurity: 'cybersecurity',
+  'digital-transformation': 'digital-transformation',
+  training: 'training',
+};
+
+const SERVICE_THEMES: Record<ServiceMode, string> = {
+  smart: 'service-theme-smart-cities',
   infrastructure: 'service-theme-infrastructure',
   cybersecurity: 'service-theme-cybersecurity',
-  'digital-transformation': 'service-theme-digital',
+  digital: 'service-theme-digital',
   training: 'service-theme-training',
 };
 
-const SERVICE_KEYS = ['smartBuildings', 'networks', 'cybersecurity', 'digitalTransform', 'training'] as const;
-
-const FEATURE_ICONS: Record<string, typeof Camera[]> = {
-  smartBuildings: [Camera, DoorOpen, Cpu],
-  networks: [Wifi, Server, Phone],
-  cybersecurity: [Lock, ScanLine, KeyRound],
-  digitalTransform: [FileSpreadsheet, Building, HeartPulse],
-  training: [GradCap, Award, KeyRound],
+const HERO_IMAGES: Record<ServiceMode, string> = {
+  smart: '/assets/services/smart-cities.jpg',
+  infrastructure: '/assets/services/infrastructure.jpg',
+  cybersecurity: '/assets/services/cybersecurity.jpg',
+  digital: '/assets/services/digital-transformation.jpg',
+  training: '/assets/services/training.jpg',
 };
 
-const FEATURE_TEXT: Record<string, { ar: string[]; en: string[] }> = {
-  smartBuildings: {
-    ar: ['منظومة مراقبة CCTV ذكية', 'بوابات دخول وبصمة منظمة', 'هندسة المساحات بذكاء'],
-    en: ['Intelligent CCTV monitoring', 'Biometric access & gates', 'Smart space engineering'],
-  },
-  networks: {
-    ar: ['شبكات عالية السعة (+2000 مستخدم)', 'ربط المقرات والفروع (VPN)', 'سنترالات VoIP وإدارة خوادم 24/7'],
-    en: ['High-capacity networks (+2000 users)', 'Branch connectivity (VPN)', 'VoIP PBX & 24/7 server management'],
-  },
-  cybersecurity: {
-    ar: ['جدران نارية متقدمة (Firewalls)', 'فحص واختبار الثغرات الدوري', 'توزيع محكم للصلاحيات'],
-    en: ['Advanced firewalls', 'Periodic vulnerability scanning', 'Precise access control distribution'],
-  },
-  digitalTransform: {
-    ar: ['استشارات التحول الرقمي', 'أنظمة ERP متكاملة', 'حلول المستشفيات والفنادق'],
-    en: ['Digital transformation consulting', 'Integrated ERP systems', 'Hospital & hotel solutions'],
-  },
-  training: {
-    ar: ['تأهيل سريع لفرق العمل', 'شهادات تقنية دولية معتمدة', 'بناء قدرات تقنية مستدامة'],
-    en: ['Rapid team qualification', 'Accredited technical certifications', 'Sustainable tech capacity building'],
-  },
+const MODE_LABELS: Record<ServiceMode, string> = {
+  smart: 'URBAN SYSTEMS',
+  infrastructure: 'NETWORK OPERATIONS',
+  cybersecurity: 'DEFENSE SYSTEMS',
+  digital: 'BUSINESS SYSTEMS',
+  training: 'CAPABILITY LAB',
 };
+
+const modeIcons: Record<ServiceMode, LucideIcon[]> = {
+  smart: [Route, Radar, Gauge],
+  infrastructure: [PhoneCall, Cable, Server],
+  cybersecurity: [LockKeyhole, Fingerprint, ShieldCheck],
+  digital: [Boxes, Workflow, LayoutDashboard],
+  training: [GraduationCap, BadgeCheck, FlaskConical],
+};
+
+function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function MetricStrip({ metrics }: { metrics: ReadonlyArray<{ readonly value: string; readonly label: string }> }) {
+  return (
+    <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3">
+      {metrics.map((metric, index) => (
+        <div className="service-metric bg-[#101824] px-5 py-5 sm:px-7" key={metric.label} data-testid={`metric-${index}`}>
+          <p className="service-stat-number text-3xl font-black tracking-tight sm:text-4xl">{metric.value}</p>
+          <p className="mt-1 text-xs font-medium uppercase tracking-[0.08em] text-slate-400">{metric.label}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function StoryTimeline({ detail }: { detail: any }) {
+  return (
+    <section className="container-px py-20 sm:py-28">
+      <Reveal>
+        <div className="mb-12 max-w-2xl">
+          <p className="service-kicker text-xs font-bold">MASTER PLAN / 04TH GENERATION</p>
+          <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">من الفكرة إلى مدينة تعمل</h2>
+          <p className="service-muted mt-4 leading-8">{detail.intro}</p>
+        </div>
+      </Reveal>
+      <div className="relative ms-3 border-s-0 sm:ms-8">
+        <div className="service-timeline-line absolute start-[7px] top-3 h-[calc(100%-1.5rem)] w-px sm:start-[11px]" />
+        <div className="space-y-10 sm:space-y-14">
+          {detail.story.map((step: { label: string; title: string; body: string }, index: number) => {
+            const Icon = modeIcons.smart[index];
+            return (
+              <Reveal key={step.label} delay={index * 0.08} className="relative ps-12 sm:ps-20">
+                <span className="service-timeline-dot absolute start-0 top-1 grid h-4 w-4 place-items-center rounded-full sm:h-6 sm:w-6">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#090d16]" />
+                </span>
+                <div className="grid gap-5 md:grid-cols-[0.7fr_1.3fr] md:gap-12">
+                  <div>
+                    <p className="service-kicker text-[11px] font-bold">{step.label}</p>
+                    <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">{step.title}</h3>
+                  </div>
+                  <div className="service-panel rounded-2xl p-5 sm:p-6">
+                    <Icon className="h-6 w-6" style={{ color: 'var(--service-accent)' }} />
+                    <p className="service-muted mt-4 text-sm leading-7">{step.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ArchitectureSection({ detail }: { detail: any }) {
+  const [activeCase, setActiveCase] = useState(0);
+  return (
+    <section className="container-px py-20 sm:py-28">
+      <Reveal>
+        <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <p className="service-kicker text-xs font-bold">SYSTEM ARCHITECTURE / LIVE MAP</p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">شبكة واحدة، مسارات واضحة</h2>
+          </div>
+          <span className="service-chip inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold">
+            <Activity className="h-3.5 w-3.5" /> 99.9% monitored
+          </span>
+        </div>
+      </Reveal>
+      <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
+        <Reveal className="service-panel service-grid relative min-h-[390px] overflow-hidden rounded-3xl p-5 sm:p-8">
+          <div className="absolute inset-0 opacity-50" style={{ background: 'radial-gradient(circle at center, var(--service-accent-soft), transparent 45%)' }} />
+          <div className="relative flex h-full min-h-[345px] flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">CORE TO EDGE</span>
+              <CloudCog className="h-5 w-5" style={{ color: 'var(--service-accent)' }} />
+            </div>
+            <div className="relative mx-auto flex w-full max-w-[260px] flex-col items-center gap-8 py-5">
+              <div className="service-panel relative grid h-20 w-32 place-items-center rounded-xl border-white/20 bg-[#172435]">
+                <Server className="h-8 w-8" style={{ color: 'var(--service-accent)' }} />
+                <span className="absolute -bottom-6 text-[10px] uppercase tracking-widest text-slate-500">DATA CORE</span>
+              </div>
+              <div className="h-8 w-px bg-gradient-to-b from-transparent via-[var(--service-accent)] to-transparent" />
+              <div className="grid w-full grid-cols-3 gap-2">
+                {['VOICE', 'VPN', 'IDENTITY'].map((label, index) => (
+                  <div key={label} className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-3 text-center">
+                    <Network className="mx-auto h-4 w-4" style={{ color: 'var(--service-accent)' }} />
+                    <span className="mt-2 block text-[9px] font-bold tracking-widest text-slate-500">{label}</span>
+                    <span className="mt-1 block text-[10px] text-emerald-300">ONLINE</span>
+                    {index < 2 && <span className="absolute" />}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <span>Failover ready</span><span className="text-emerald-300">Operational</span>
+            </div>
+          </div>
+        </Reveal>
+        <div className="grid gap-3">
+          {detail.items.map((item: { label: string; title: string; body: string }, index: number) => {
+            const Icon = modeIcons.infrastructure[index];
+            return (
+              <Reveal key={item.title} delay={index * 0.08}>
+                <div className="service-panel group flex gap-4 rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.06]">
+                    <Icon className="h-5 w-5" style={{ color: 'var(--service-accent)' }} />
+                  </span>
+                  <div>
+                    <p className="service-kicker text-[10px] font-bold uppercase">{item.label}</p>
+                    <h3 className="mt-1 text-lg font-bold text-white">{item.title}</h3>
+                    <p className="service-muted mt-1 text-sm leading-6">{item.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+      <Reveal className="mt-16">
+        <div className="mb-5 flex items-center gap-3">
+          <span className="h-px w-8" style={{ background: 'var(--service-accent)' }} />
+          <p className="service-kicker text-xs font-bold">CASE STUDIES / FIELD NOTES</p>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-[0.42fr_0.58fr]">
+          <div className="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-2">
+            {detail.cases.map((item: { title: string; body: string; stat: string }, index: number) => (
+              <button
+                type="button"
+                key={item.title}
+                onClick={() => setActiveCase(index)}
+                className={`min-w-[190px] rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 text-start transition-colors lg:w-full ${activeCase === index ? 'service-tab-active' : 'text-slate-400 hover:border-white/20 hover:text-white'}`}
+                data-testid={`button-case-study-${index}`}
+              >
+                <span className="text-[10px] font-bold uppercase tracking-widest">{item.stat}</span>
+                <span className="mt-1 block text-sm font-bold">{item.title}</span>
+              </button>
+            ))}
+          </div>
+          <div className="service-panel rounded-2xl p-6 sm:p-8">
+            <p className="service-kicker text-xs font-bold">SELECTED SCENARIO</p>
+            <h3 className="mt-3 text-2xl font-bold text-white">{detail.cases[activeCase].title}</h3>
+            <p className="service-muted mt-3 max-w-xl leading-7">{detail.cases[activeCase].body}</p>
+            <div className="mt-7 flex items-center gap-2 text-xs font-bold text-emerald-300"><Check className="h-4 w-4" /> Documented handover and monitoring plan</div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+function DefenseSection({ detail }: { detail: any }) {
+  const [activeLayer, setActiveLayer] = useState(0);
+  return (
+    <section className="container-px py-20 sm:py-28">
+      <Reveal className="mb-12 max-w-2xl">
+        <p className="service-kicker text-xs font-bold">DEFENSE-IN-DEPTH / FIVE LAYERS</p>
+        <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">لا توجد نقطة فشل واحدة</h2>
+        <p className="service-muted mt-4 leading-8">{detail.intro}</p>
+      </Reveal>
+      <div className="grid gap-8 lg:grid-cols-[0.52fr_0.48fr] lg:items-center">
+        <Reveal className="relative mx-auto flex min-h-[460px] w-full max-w-[480px] items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-[#0d1520] p-7">
+          <div className="absolute inset-8 rounded-full border border-dashed border-white/10" />
+          <div className="absolute inset-20 rounded-full border border-white/10" />
+          <div className="absolute inset-32 rounded-full border border-[var(--service-accent-border)]" />
+          <div className="relative grid h-36 w-36 place-items-center rounded-full border border-[var(--service-accent-border)] bg-[var(--service-accent-soft)]">
+            <ShieldCheck className="h-16 w-16" style={{ color: 'var(--service-accent)' }} />
+            <span className="absolute -bottom-8 text-[10px] font-bold tracking-[0.2em] text-slate-500">UPNEXA SHIELD</span>
+          </div>
+          <div className="absolute left-5 top-5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-[10px] font-bold text-slate-400">THREAT MAP <span className="ms-2 text-emerald-300">CLEAR</span></div>
+          <div className="absolute bottom-5 right-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500"><span className="h-2 w-2 rounded-full bg-emerald-300" /> Policy engine live</div>
+        </Reveal>
+        <div className="space-y-2">
+          {detail.layers.map((layer: { label: string; title: string; body: string }, index: number) => (
+            <Reveal key={layer.label} delay={index * 0.05}>
+              <button
+                type="button"
+                onClick={() => setActiveLayer(index)}
+                className={`service-layer flex w-full items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-start transition-all ${activeLayer === index ? 'service-tab-active' : 'text-slate-400 hover:border-white/20'}`}
+                data-testid={`button-defense-layer-${index}`}
+              >
+                <span className="text-xs font-black tracking-widest">{layer.label}</span>
+                <span className="min-w-0 flex-1"><strong className="block text-sm text-white">{layer.title}</strong><span className="mt-1 block text-xs leading-5 text-slate-500">{layer.body}</span></span>
+                <CircleDot className="h-4 w-4 shrink-0" />
+              </button>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+      <Reveal className="mt-12 grid gap-4 sm:grid-cols-3">
+        {detail.items.map((item: { label: string; title: string; body: string }, index: number) => (
+          <div className="service-panel rounded-2xl p-5" key={item.title}>
+            <p className="service-kicker text-[10px] font-bold uppercase">{item.label}</p>
+            <h3 className="mt-2 font-bold text-white">{item.title}</h3>
+            <p className="service-muted mt-2 text-sm leading-6">{item.body}</p>
+            <div className="mt-5 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full" style={{ width: `${68 + index * 9}%`, background: 'var(--service-accent)' }} /></div>
+          </div>
+        ))}
+      </Reveal>
+    </section>
+  );
+}
+
+function DashboardSection({ detail }: { detail: any }) {
+  const [showAfter, setShowAfter] = useState(true);
+  const dashboard = detail.dashboard;
+  const content = showAfter ? dashboard.afterItems : dashboard.beforeItems;
+  return (
+    <section className="container-px py-20 sm:py-28">
+      <Reveal className="mb-10 max-w-2xl">
+        <p className="service-kicker text-xs font-bold">EXECUTIVE VIEW / BEFORE → AFTER</p>
+        <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">القرار يبدأ عندما تتصل البيانات</h2>
+        <p className="service-muted mt-4 leading-8">{detail.intro}</p>
+      </Reveal>
+      <Reveal className="service-panel service-dash-grid overflow-hidden rounded-3xl p-4 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <div className="flex items-center gap-3"><LayoutDashboard className="h-5 w-5" style={{ color: 'var(--service-accent)' }} /><span className="text-sm font-bold text-white">Executive control / 09:42</span></div>
+          <div className="flex rounded-lg border border-white/10 bg-black/20 p-1">
+            <button type="button" onClick={() => setShowAfter(false)} className={`rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${!showAfter ? 'service-tab-active' : 'text-slate-500'}`} data-testid="button-dashboard-before">{dashboard.before}</button>
+            <button type="button" onClick={() => setShowAfter(true)} className={`rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${showAfter ? 'service-tab-active' : 'text-slate-500'}`} data-testid="button-dashboard-after">{dashboard.after}</button>
+          </div>
+        </div>
+        <div className="grid gap-5 py-7 md:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-2xl border border-white/10 bg-[#0d1520] p-5 sm:p-7">
+            <p className="service-kicker text-[10px] font-bold uppercase">LIVE WORKFLOW MAP</p>
+            <div className="mt-7 flex items-center gap-2">
+              {[0, 1, 2, 3].map((step) => <span className="flex items-center" key={step}><span className="grid h-10 w-10 place-items-center rounded-lg border border-[var(--service-accent-border)] bg-[var(--service-accent-soft)] text-xs font-bold" style={{ color: 'var(--service-accent)' }}>{String(step + 1).padStart(2, '0')}</span>{step < 3 && <span className="h-px w-7 bg-white/15 sm:w-14" />}</span>)}
+            </div>
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              {content.map((item: string) => <div className="rounded-lg border border-white/10 bg-white/[0.035] px-3 py-3 text-xs font-semibold text-slate-300" key={item}>{item}</div>)}
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
+            {detail.metrics.map((metric: { value: string; label: string }, index: number) => <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5" key={metric.label}><span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">KPI / 0{index + 1}</span><strong className="service-stat-number mt-2 block text-3xl font-black">{metric.value}</strong><span className="mt-1 block text-xs text-slate-400">{metric.label}</span></div>)}
+          </div>
+        </div>
+      </Reveal>
+      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        {detail.items.map((item: { label: string; title: string; body: string }, index: number) => { const Icon = modeIcons.digital[index]; return <Reveal key={item.title} delay={index * 0.06}><div className="service-panel h-full rounded-2xl p-5"><Icon className="h-5 w-5" style={{ color: 'var(--service-accent)' }} /><p className="service-kicker mt-5 text-[10px] font-bold">{item.label}</p><h3 className="mt-2 font-bold text-white">{item.title}</h3><p className="service-muted mt-2 text-sm leading-6">{item.body}</p></div></Reveal>; })}
+      </div>
+    </section>
+  );
+}
+
+function TrainingSection({ detail }: { detail: any }) {
+  const [activeRoadmap, setActiveRoadmap] = useState(0);
+  return (
+    <section className="container-px py-20 sm:py-28">
+      <Reveal className="mb-10 max-w-2xl">
+        <p className="service-kicker text-xs font-bold">SKILL ROADMAP / HANDS-ON LABS</p>
+        <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">مسار واضح من المعرفة إلى القدرة</h2>
+        <p className="service-muted mt-4 leading-8">{detail.intro}</p>
+      </Reveal>
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <Reveal className="service-panel rounded-3xl p-5 sm:p-8">
+          <div className="mb-8 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">TRACK PROGRESS</span><span className="service-chip rounded-full px-3 py-1 text-xs font-bold">{String(activeRoadmap + 1).padStart(2, '0')} / {String(detail.roadmap.length).padStart(2, '0')}</span></div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {detail.roadmap.map((step: { label: string; title: string; body: string }, index: number) => (
+              <button type="button" key={step.label} onClick={() => setActiveRoadmap(index)} className={`rounded-2xl border p-5 text-start transition-all ${activeRoadmap === index ? 'service-tab-active' : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20'}`} data-testid={`button-training-step-${index}`}>
+                <span className="text-xs font-black tracking-widest">{step.label}</span><strong className="mt-7 block text-lg text-white">{step.title}</strong><span className="mt-2 block text-sm leading-6 text-slate-500">{step.body}</span>
+              </button>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal delay={0.1} className="service-panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
+          <div className="absolute -end-10 -top-10 h-40 w-40 rounded-full border border-[var(--service-accent-border)]" />
+          <div className="absolute -end-1 -top-1 h-24 w-24 rounded-full border border-white/10" />
+          <FlaskConical className="h-8 w-8" style={{ color: 'var(--service-accent)' }} />
+          <p className="service-kicker mt-12 text-[10px] font-bold">HANDS-ON LAB / SELECTED</p>
+          <h3 className="mt-3 text-2xl font-bold text-white">{detail.roadmap[activeRoadmap].title}</h3>
+          <p className="service-muted mt-3 leading-7">{detail.roadmap[activeRoadmap].body}</p>
+          <div className="mt-10 space-y-3">{['Environment ready', 'Mentor review', 'Proof of work'].map((item) => <div className="flex items-center gap-3 text-sm text-slate-300" key={item}><span className="grid h-6 w-6 place-items-center rounded-full bg-[var(--service-accent-soft)]"><Check className="h-3.5 w-3.5" style={{ color: 'var(--service-accent)' }} /></span>{item}</div>)}</div>
+        </Reveal>
+      </div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        {detail.items.map((item: { label: string; title: string; body: string }, index: number) => { const Icon = modeIcons.training[index]; return <Reveal key={item.title} delay={index * 0.06}><div className="service-panel h-full rounded-2xl p-5"><Icon className="h-5 w-5" style={{ color: 'var(--service-accent)' }} /><p className="service-kicker mt-5 text-[10px] font-bold">{item.label}</p><h3 className="mt-2 font-bold text-white">{item.title}</h3><p className="service-muted mt-2 text-sm leading-6">{item.body}</p></div></Reveal>; })}
+      </div>
+    </section>
+  );
+}
 
 export function ServicePage({ slug }: { slug?: string }) {
   const { t, isRTL } = useLang();
-  const Arrow = isRTL ? ArrowRight : ArrowUpRight;
-
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [slug]);
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [slug]);
 
   const entry = slug ? SERVICE_MAP[slug] : undefined;
-
-  if (!entry) {
-    return (
-      <main className="pt-40 text-center">
-        <p className="text-2xl font-bold text-ink-900 dark:text-white">404</p>
-        <Link href="/" className="mt-4 inline-block text-brand-700 dark:text-brand-300">← {t.nav.home}</Link>
-      </main>
-    );
+  const detailKey = slug ? DETAIL_KEY[slug] : undefined;
+  const detail = detailKey ? t.serviceDetails[detailKey as keyof typeof t.serviceDetails] : undefined;
+  if (!entry || !detail) {
+    return <main className="pt-40 text-center"><p className="text-2xl font-bold text-ink-900 dark:text-white">404</p><Link href="/" className="mt-4 inline-block text-brand-700 dark:text-brand-300" data-testid="link-service-not-found">{isRTL ? 'العودة للرئيسية' : 'Back home'}</Link></main>;
   }
 
-  const service = t.services[entry.key];
   const Icon = entry.icon;
-  const featureIcons = FEATURE_ICONS[slug!] || [];
-  const featureTexts = FEATURE_TEXT[slug!] || { ar: [], en: [] };
-  const lang = isRTL ? 'ar' : 'en';
-
+  const Arrow = isRTL ? ArrowLeft : ArrowUpRight;
+  const theme = SERVICE_THEMES[entry.mode];
   return (
-    <main className={`overflow-hidden pt-28 sm:pt-32 ${SERVICE_THEMES[slug!] ?? ''}`}>
-      {/* Hero */}
-      <section className="relative isolate pb-16">
-        <div className="aurora-wrap" aria-hidden="true">
-          <div className="aurora aurora-1" />
-          <div className="aurora aurora-2" />
-        </div>
-        <div className="container-px relative">
-          <div className="mx-auto max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="badge-soon">{t.servicePage.eyebrow}</span>
-              <div className="mt-6 flex items-center gap-4">
-                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
-                  <Icon className="h-8 w-8" />
-                </span>
-                <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-ink-900 dark:text-white sm:text-4xl md:text-5xl">
-                  {service.title}
-                </h1>
+    <main className={`enterprise-page ${theme} min-h-[100dvh] overflow-hidden pt-24 sm:pt-28`} data-testid={`service-page-${slug}`}>
+      <section className="relative pb-16 sm:pb-20">
+        <div className="service-grid pointer-events-none absolute inset-0 opacity-60" />
+        <div className="container-px">
+          <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+            <Reveal>
+              <p className="service-kicker text-[11px] font-black uppercase">{t.servicePage.eyebrow} <span className="mx-2 text-slate-600">/</span> {MODE_LABELS[entry.mode]}</p>
+              <div className="mt-7 flex items-start gap-4">
+                <span className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[var(--service-accent-border)] bg-[var(--service-accent-soft)] sm:h-14 sm:w-14"><Icon className="h-6 w-6" style={{ color: 'var(--service-accent)' }} /></span>
+                <h1 className="max-w-3xl text-4xl font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">{detail.title}</h1>
               </div>
-              <p className="mt-5 text-xl font-medium text-brand-600 dark:text-brand-300">{service.tagline}</p>
-              <p className="mt-4 text-lg leading-relaxed text-ink-500 dark:text-ink-300">{service.desc}</p>
-            </motion.div>
+              <p className="mt-7 max-w-2xl text-lg font-semibold leading-8 text-slate-200 sm:text-xl">{detail.subtitle}</p>
+              <p className="service-muted mt-5 max-w-2xl leading-8">{detail.intro}</p>
+              <div className="mt-7 flex flex-wrap gap-2">{detail.chips.map((chip: string) => <span className="service-chip rounded-full px-3 py-1.5 text-[11px] font-bold" key={chip}>{chip}</span>)}</div>
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <Link href="/contact" className="service-cta inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-black transition-all" data-testid="link-service-contact">{t.servicePage.learnMore}<Arrow className="h-4 w-4" /></Link>
+                <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-500"><span className="h-2 w-2 rounded-full bg-emerald-300" /> {isRTL ? 'استجابة مؤسسية واضحة' : 'Enterprise response, clearly'}</span>
+              </div>
+            </Reveal>
+            <Reveal delay={0.12} className="relative">
+              <div className="service-image-frame group relative overflow-hidden rounded-[2rem] border border-white/15 bg-[#111b29] p-2">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
+                  <img
+                    src={HERO_IMAGES[entry.mode]}
+                    alt={detail.title}
+                    width="1200"
+                    height="800"
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover opacity-80 grayscale-[15%] transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#090d16] via-transparent to-[var(--service-accent-soft)]" />
+                  <div className="absolute bottom-5 start-5 end-5 flex items-end justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">UPNEXA / FIELD SYSTEM</p><p className="mt-1 text-sm font-bold text-white">{detail.title}</p></div><span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/20 backdrop-blur"><ArrowRight className="h-4 w-4 text-white" /></span></div>
+                </div>
+              </div>
+              <div className="service-panel absolute -bottom-5 -start-3 hidden rounded-xl px-4 py-3 sm:block"><span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">SYSTEM STATUS</span><div className="mt-1 flex items-center gap-2 text-xs font-bold text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-300" /> Operational / monitored</div></div>
+            </Reveal>
           </div>
+          <MetricStrip metrics={detail.metrics} />
         </div>
       </section>
 
-      {/* Key features */}
-      <section className="py-16 sm:py-20">
-        <div className="container-px">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mx-auto max-w-3xl"
-          >
-            <h2 className="text-2xl font-extrabold tracking-tight text-ink-900 dark:text-white">{t.servicePage.keyFeatures}</h2>
-          </motion.div>
+      {entry.mode === 'smart' && <StoryTimeline detail={detail} />}
+      {entry.mode === 'infrastructure' && <ArchitectureSection detail={detail} />}
+      {entry.mode === 'cybersecurity' && <DefenseSection detail={detail} />}
+      {entry.mode === 'digital' && <DashboardSection detail={detail} />}
+      {entry.mode === 'training' && <TrainingSection detail={detail} />}
 
-          <div className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-3">
-            {featureIcons.map((FeatureIcon, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="rounded-3xl border border-ink-200/80 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-white/[0.03]"
-              >
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
-                  <FeatureIcon className="h-6 w-6" />
-                </span>
-                <p className="mt-4 flex items-start gap-2 text-sm font-medium leading-relaxed text-ink-700 dark:text-ink-300">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                  {featureTexts[lang]?.[i] ?? ''}
-                </p>
-              </motion.div>
-            ))}
+      <section className="container-px pb-20 sm:pb-28">
+        <Reveal className="service-panel relative overflow-hidden rounded-3xl p-7 sm:p-12">
+          <div className="pointer-events-none absolute -end-20 -top-24 h-72 w-72 rounded-full border border-[var(--service-accent-border)]" />
+          <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div className="max-w-2xl"><p className="service-kicker text-xs font-bold">NEXT MOVE / UPNEXA</p><h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">{detail.closingTitle}</h2><p className="service-muted mt-4 leading-7">{detail.closingDesc}</p></div>
+            <Link href="/contact" className="service-cta inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-black transition-all" data-testid="link-service-bottom-contact">{t.contact.title}<Arrow className="h-4 w-4" /></Link>
           </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 sm:py-24">
-        <div className="container-px">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-ink-200/80 bg-gradient-to-br from-ink-50 to-white p-10 text-center shadow-soft dark:border-white/10 dark:from-white/[0.04] dark:to-white/[0.01] sm:p-14"
-          >
-            <h2 className="text-2xl font-extrabold tracking-tight text-ink-900 dark:text-white sm:text-3xl">
-              {t.contact.title}
-            </h2>
-            <p className="mt-3 text-ink-500 dark:text-ink-400">{t.contact.desc}</p>
-            <Link href="/contact" className="btn-primary mt-7 inline-flex">
-              {t.servicePage.learnMore}
-              <Arrow className="h-4 w-4" />
-            </Link>
-          </motion.div>
-        </div>
+        </Reveal>
       </section>
     </main>
   );
