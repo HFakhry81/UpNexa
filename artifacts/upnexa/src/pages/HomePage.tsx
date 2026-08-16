@@ -58,102 +58,104 @@ const TRUST_STATS = [
 ] as const;
 
 export function HomePage() {
-  const { t, isRTL } = useLang();
+  const { t, isRTL, lang } = useLang();
   const Arrow = isRTL ? ArrowRight : ArrowUpRight;
 
   return (
-    <main className="overflow-hidden">
+    <main className="home-page overflow-hidden">
       {/* ── HERO ── */}
-      <section className="relative isolate overflow-hidden pb-20 pt-32 sm:pt-40">
+      <section className="homepage-hero relative isolate overflow-hidden pb-20 pt-28 sm:pb-24 sm:pt-36">
         {/* Aurora */}
         <div className="aurora-wrap" aria-hidden="true">
           <div className="aurora aurora-1" />
           <div className="aurora aurora-2" />
           <div className="aurora aurora-3" />
         </div>
+        <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
         <div className="container-px relative">
-          <div className="mx-auto max-w-4xl text-center">
-            <motion.span
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="glass-badge inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-brand-700 dark:text-brand-200"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              {t.hero.badge}
-            </motion.span>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08 }}
-              className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-ink-900 dark:text-white sm:text-5xl md:text-6xl"
-            >
-              {t.hero.title}
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.16 }}
-              className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-500 dark:text-ink-300"
-            >
-              {t.hero.subtitle}
-            </motion.p>
-
-            {/* CTA buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.24 }}
-              className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
-            >
-              <Link
-                href="/products/fanni"
-                className="group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.03] active:scale-[0.98]"
-                style={{
-                  background: 'linear-gradient(135deg, #FF9F1C 0%, #F6730B 100%)',
-                  boxShadow: '0 4px 24px -4px rgba(255,159,28,0.5)',
-                }}
+          <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.94fr)_minmax(25rem,0.86fr)] lg:gap-16">
+            <div className={isRTL ? 'text-right' : 'text-left'}>
+              <motion.span
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="glass-badge inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-brand-700 dark:text-brand-200"
+                data-testid="badge-hero-positioning"
               >
-                <HardHat className="h-4.5 w-4.5" />
-                {t.hero.ctaFanni}
-                <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/products/spendy"
-                className="group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.03] active:scale-[0.98]"
-                style={{
-                  background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-                  boxShadow: '0 4px 24px -4px rgba(16,185,129,0.5)',
-                }}
-              >
-                <Wallet className="h-4.5 w-4.5" />
-                {t.hero.ctaSpendy}
-                <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </motion.div>
+                <Sparkles className="h-3.5 w-3.5" />
+                {t.hero.badge}
+              </motion.span>
 
-            {/* Quick stats row */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.36 }}
-              className="mx-auto mt-12 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4"
-            >
-              {[
-                { label: t.hero.stat1, val: t.hero.stat1val },
-                { label: t.hero.stat2, val: t.hero.stat2val },
-                { label: t.hero.stat3, val: t.hero.stat3val },
-                { label: t.hero.stat4, val: t.hero.stat4val },
-              ].map((s) => (
-                <div key={s.label} className="glass rounded-2xl px-4 py-3 text-center">
-                  <p className="text-sm font-bold text-ink-900 dark:text-white">{s.val}</p>
-                  <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">{s.label}</p>
-                </div>
-              ))}
-            </motion.div>
+              <motion.h1
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.08 }}
+                className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.18] tracking-[-0.035em] text-ink-900 dark:text-white sm:text-5xl md:text-6xl"
+                data-testid="text-hero-title"
+              >
+                {t.hero.title}
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.16 }}
+                className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-500 dark:text-ink-300"
+                data-testid="text-hero-subtitle"
+              >
+                {t.hero.subtitle}
+              </motion.p>
+
+              {/* CTA buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.24 }}
+                className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
+              >
+                <Link
+                  href="/products/fanni"
+                  className="hero-cta hero-cta-fanni group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98]"
+                  data-testid="link-hero-fanni"
+                >
+                  <HardHat className="h-4.5 w-4.5" />
+                  {t.hero.ctaFanni}
+                  <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  href="/products/spendy"
+                  className="hero-cta hero-cta-spendy group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98]"
+                  data-testid="link-hero-spendy"
+                >
+                  <Wallet className="h-4.5 w-4.5" />
+                  {t.hero.ctaSpendy}
+                  <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </motion.div>
+
+              {/* Quick stats row */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.7, delay: 0.36 }}
+                className="mt-12 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4"
+              >
+                {[
+                  { label: t.hero.stat1, val: t.hero.stat1val },
+                  { label: t.hero.stat2, val: t.hero.stat2val },
+                  { label: t.hero.stat3, val: t.hero.stat3val },
+                  { label: t.hero.stat4, val: t.hero.stat4val },
+                ].map((s) => (
+                  <div key={s.label} className="hero-stat glass rounded-2xl px-4 py-3" data-testid={`stat-hero-${s.label}`}>
+                    <p className="text-sm font-bold text-ink-900 dark:text-white">{s.val}</p>
+                    <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">{s.label}</p>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+
+            <HeroConsole t={t} lang={lang} />
           </div>
         </div>
       </section>
@@ -169,7 +171,7 @@ export function HomePage() {
             className="mx-auto max-w-2xl text-center"
           >
             <span className="badge-soon">{t.spotlight.eyebrow}</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-[1.2] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
               {t.spotlight.title}
             </h2>
             <p className="mt-4 text-lg text-ink-500 dark:text-ink-300">{t.spotlight.desc}</p>
@@ -192,6 +194,7 @@ export function HomePage() {
               ]}
               viewLabel={t.spotlight.viewDetails}
               Arrow={Arrow}
+              lang={lang}
             />
 
             {/* Spendy card */}
@@ -210,6 +213,7 @@ export function HomePage() {
               ]}
               viewLabel={t.spotlight.viewDetails}
               Arrow={Arrow}
+              lang={lang}
             />
           </div>
         </div>
@@ -228,7 +232,7 @@ export function HomePage() {
             className="mx-auto max-w-2xl text-center"
           >
             <span className="badge-soon">{t.services.eyebrow}</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-[1.2] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
               {t.services.title}
             </h2>
             <p className="mt-4 text-lg text-ink-500 dark:text-ink-300">{t.services.desc}</p>
@@ -248,7 +252,8 @@ export function HomePage() {
                 >
                   <Link
                     href={`/services/${SERVICE_SLUGS[i]}`}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-200/80 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-200/80 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
+                    data-testid={`link-service-${key}`}
                   >
                     {/* Glow on hover */}
                     <div
@@ -290,7 +295,7 @@ export function HomePage() {
             className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-ink-200/80 bg-gradient-to-br from-ink-50 to-white p-10 shadow-soft dark:border-white/10 dark:from-white/[0.04] dark:to-white/[0.01] sm:p-14"
           >
             <div className="text-center">
-              <h2 className="text-2xl font-extrabold tracking-tight text-ink-900 dark:text-white sm:text-3xl">
+              <h2 className="text-2xl font-extrabold leading-[1.2] tracking-tight text-ink-900 dark:text-white sm:text-3xl">
                 {t.trust.title}
               </h2>
               <p className="mt-3 text-ink-500 dark:text-ink-400">{t.trust.desc}</p>
@@ -320,6 +325,90 @@ export function HomePage() {
   );
 }
 
+type HeroConsoleProps = {
+  t: ReturnType<typeof useLang>['t'];
+  lang: 'ar' | 'en';
+};
+
+function HeroConsole({ t, lang }: HeroConsoleProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: lang === 'ar' ? -24 : 24, scale: 0.97 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+      className="hero-console-wrap"
+      data-testid="hero-console"
+    >
+      <div className="hero-console-orbit hero-console-orbit-one" aria-hidden="true" />
+      <div className="hero-console-orbit hero-console-orbit-two" aria-hidden="true" />
+      <div className="hero-console-glow" aria-hidden="true" />
+
+      <div className="hero-console relative">
+        <div className="hero-console-topline">
+          <span className="inline-flex items-center gap-2">
+            <span className="hero-console-mark">
+              <span />
+              <span />
+              <span />
+            </span>
+            {t.homeConsole.systemLabel}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="hero-live-dot" />
+            {t.homeConsole.liveStatus}
+          </span>
+        </div>
+
+        <div className="hero-console-heading">
+          <div>
+            <p className="hero-console-kicker">{t.homeConsole.kicker}</p>
+            <h2>{t.homeConsole.title}</h2>
+          </div>
+          <span className="hero-console-arrow" aria-hidden="true">
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
+        </div>
+
+        <div className="hero-console-chart" aria-hidden="true">
+          <div className="hero-chart-labels">
+            {t.homeConsole.series.map((label) => <span key={label}>{label}</span>)}
+          </div>
+          <div className="hero-chart-lines">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+          <svg className="hero-chart-line" viewBox="0 0 420 120" fill="none" preserveAspectRatio="none">
+            <path d="M0 102 C38 96, 42 80, 76 87 S115 103, 142 66 S176 83, 208 56 S248 62, 276 35 S315 54, 342 25 S385 28, 420 8" />
+            <path className="hero-chart-line-soft" d="M0 110 C38 104, 42 92, 76 98 S115 110, 142 78 S176 94, 208 67 S248 75, 276 46 S315 66, 342 37 S385 42, 420 20" />
+          </svg>
+          <span className="hero-chart-point" />
+        </div>
+
+        <div className="hero-console-metrics">
+          <div className="hero-console-metric">
+            <span>{t.hero.stat1}</span>
+            <strong>{t.hero.stat1val}</strong>
+            <i className="hero-metric-pulse hero-metric-pulse-purple" />
+          </div>
+          <div className="hero-console-metric">
+            <span>{t.hero.stat2}</span>
+            <strong>{t.hero.stat2val}</strong>
+            <i className="hero-metric-pulse hero-metric-pulse-cyan" />
+          </div>
+        </div>
+
+        <div className="hero-console-footer">
+          <span>{t.homeConsole.longTerm}</span>
+          <span className="hero-console-footer-track"><span /></span>
+          <span>{t.homeConsole.readyToScale}</span>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 /* ─── Product Spotlight Card ─── */
 type ProductCardProps = {
   href: string;
@@ -332,9 +421,10 @@ type ProductCardProps = {
   features: { icon: typeof MapPin; key: string }[];
   viewLabel: string;
   Arrow: typeof ArrowRight;
+  lang: 'ar' | 'en';
 };
 
-function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo, features, viewLabel, Arrow }: ProductCardProps) {
+function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo, features, viewLabel, Arrow, lang }: ProductCardProps) {
   const featureLabels: Record<string, { ar: string; en: string }> = {
     GPS: { ar: 'تحديد الموقع', en: 'Geo-location' },
     Connect: { ar: 'ربط العملاء بالفنيين', en: 'Connect customers & pros' },
@@ -343,8 +433,6 @@ function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo,
     Reports: { ar: 'تقارير مالية تفاعلية', en: 'Interactive reports' },
     Secure: { ar: 'أمان وسهولة', en: 'Secure & simple' },
   };
-  const lang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar';
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 28 }}
@@ -352,6 +440,7 @@ function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo,
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
       className="group relative overflow-hidden rounded-3xl border border-ink-200/80 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
+      data-testid={`card-product-${name}`}
     >
       {/* Accent glow */}
       <div
@@ -392,7 +481,8 @@ function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo,
       <div className="relative mt-7 flex flex-wrap items-center gap-3">
         <Link
           href={href}
-          className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white transition-all hover:scale-[1.03]"
+          className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:brightness-110 focus-visible:-translate-y-0.5"
+          data-testid={`link-product-details-${name}`}
           style={{ background: `linear-gradient(135deg, ${accentFrom}, ${accentTo})` }}
         >
           {viewLabel}

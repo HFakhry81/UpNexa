@@ -31,6 +31,7 @@ import {
 import { useLang } from '@/context/LanguageContext';
 
 type ServiceMode = 'smart' | 'infrastructure' | 'cybersecurity' | 'digital' | 'training';
+type ServiceUi = ReturnType<typeof useLang>['t']['serviceUi'];
 
 const SERVICE_MAP: Record<string, { key: string; mode: ServiceMode; icon: LucideIcon }> = {
   'smart-cities': { key: 'smartBuildings', mode: 'smart', icon: Building2 },
@@ -111,13 +112,13 @@ function MetricStrip({ metrics }: { metrics: ReadonlyArray<{ readonly value: str
   );
 }
 
-function StoryTimeline({ detail }: { detail: any }) {
+function StoryTimeline({ detail, ui }: { detail: any; ui: ServiceUi }) {
   return (
     <section className="container-px py-20 sm:py-28">
       <Reveal>
         <div className="mb-12 max-w-2xl">
-          <p className="service-kicker text-xs font-bold">MASTER PLAN / 04TH GENERATION</p>
-          <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">من الفكرة إلى مدينة تعمل</h2>
+           <p className="service-kicker text-xs font-bold">{ui.masterPlan}</p>
+           <h2 className="mt-3 text-3xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl">{ui.smartStoryTitle}</h2>
           <p className="service-muted mt-4 leading-8">{detail.intro}</p>
         </div>
       </Reveal>
@@ -150,18 +151,18 @@ function StoryTimeline({ detail }: { detail: any }) {
   );
 }
 
-function ArchitectureSection({ detail }: { detail: any }) {
+function ArchitectureSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
   const [activeCase, setActiveCase] = useState(0);
   return (
     <section className="container-px py-20 sm:py-28">
       <Reveal>
         <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <p className="service-kicker text-xs font-bold">SYSTEM ARCHITECTURE / LIVE MAP</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">شبكة واحدة، مسارات واضحة</h2>
+             <p className="service-kicker text-xs font-bold">{ui.systemArchitecture}</p>
+             <h2 className="mt-3 text-3xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl">{ui.architectureTitle}</h2>
           </div>
           <span className="service-chip inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold">
-            <Activity className="h-3.5 w-3.5" /> 99.9% monitored
+             <Activity className="h-3.5 w-3.5" /> {ui.monitored}
           </span>
         </div>
       </Reveal>
@@ -170,13 +171,13 @@ function ArchitectureSection({ detail }: { detail: any }) {
           <div className="absolute inset-0 opacity-50" style={{ background: 'radial-gradient(circle at center, var(--service-accent-soft), transparent 45%)' }} />
           <div className="relative flex h-full min-h-[345px] flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">CORE TO EDGE</span>
+               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">{ui.coreToEdge}</span>
               <CloudCog className="h-5 w-5" style={{ color: 'var(--service-accent)' }} />
             </div>
             <div className="relative mx-auto flex w-full max-w-[260px] flex-col items-center gap-8 py-5">
               <div className="service-panel relative grid h-20 w-32 place-items-center rounded-xl border-white/20 bg-[#172435]">
                 <Server className="h-8 w-8" style={{ color: 'var(--service-accent)' }} />
-                <span className="absolute -bottom-6 text-[10px] uppercase tracking-widest text-slate-500">DATA CORE</span>
+                 <span className="absolute -bottom-6 text-[10px] uppercase tracking-widest text-slate-500">{ui.dataCore}</span>
               </div>
               <div className="h-8 w-px bg-gradient-to-b from-transparent via-[var(--service-accent)] to-transparent" />
               <div className="grid w-full grid-cols-3 gap-2">
@@ -184,14 +185,14 @@ function ArchitectureSection({ detail }: { detail: any }) {
                   <div key={label} className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-3 text-center">
                     <Network className="mx-auto h-4 w-4" style={{ color: 'var(--service-accent)' }} />
                     <span className="mt-2 block text-[9px] font-bold tracking-widest text-slate-500">{label}</span>
-                    <span className="mt-1 block text-[10px] text-emerald-300">ONLINE</span>
+                    <span className="mt-1 block text-[10px] text-emerald-300">{ui.online}</span>
                     {index < 2 && <span className="absolute" />}
                   </div>
                 ))}
               </div>
             </div>
             <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">
-              <span>Failover ready</span><span className="text-emerald-300">Operational</span>
+               <span>{ui.failoverReady}</span><span className="text-emerald-300">{ui.operational}</span>
             </div>
           </div>
         </Reveal>
@@ -218,7 +219,7 @@ function ArchitectureSection({ detail }: { detail: any }) {
       <Reveal className="mt-16">
         <div className="mb-5 flex items-center gap-3">
           <span className="h-px w-8" style={{ background: 'var(--service-accent)' }} />
-          <p className="service-kicker text-xs font-bold">CASE STUDIES / FIELD NOTES</p>
+           <p className="service-kicker text-xs font-bold">{ui.caseStudies}</p>
         </div>
         <div className="grid gap-5 lg:grid-cols-[0.42fr_0.58fr]">
           <div className="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-2">
@@ -236,10 +237,10 @@ function ArchitectureSection({ detail }: { detail: any }) {
             ))}
           </div>
           <div className="service-panel rounded-2xl p-6 sm:p-8">
-            <p className="service-kicker text-xs font-bold">SELECTED SCENARIO</p>
+             <p className="service-kicker text-xs font-bold">{ui.selectedScenario}</p>
             <h3 className="mt-3 text-2xl font-bold text-white">{detail.cases[activeCase].title}</h3>
             <p className="service-muted mt-3 max-w-xl leading-7">{detail.cases[activeCase].body}</p>
-            <div className="mt-7 flex items-center gap-2 text-xs font-bold text-emerald-300"><Check className="h-4 w-4" /> Documented handover and monitoring plan</div>
+             <div className="mt-7 flex items-center gap-2 text-xs font-bold text-emerald-300"><Check className="h-4 w-4" /> {ui.documentedPlan}</div>
           </div>
         </div>
       </Reveal>
@@ -247,13 +248,13 @@ function ArchitectureSection({ detail }: { detail: any }) {
   );
 }
 
-function DefenseSection({ detail }: { detail: any }) {
+function DefenseSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
   const [activeLayer, setActiveLayer] = useState(0);
   return (
     <section className="container-px py-20 sm:py-28">
       <Reveal className="mb-12 max-w-2xl">
-        <p className="service-kicker text-xs font-bold">DEFENSE-IN-DEPTH / FIVE LAYERS</p>
-        <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">لا توجد نقطة فشل واحدة</h2>
+         <p className="service-kicker text-xs font-bold">{ui.defenseInDepth}</p>
+         <h2 className="mt-3 text-3xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl">{ui.defenseTitle}</h2>
         <p className="service-muted mt-4 leading-8">{detail.intro}</p>
       </Reveal>
       <div className="grid gap-8 lg:grid-cols-[0.52fr_0.48fr] lg:items-center">
@@ -263,10 +264,10 @@ function DefenseSection({ detail }: { detail: any }) {
           <div className="absolute inset-32 rounded-full border border-[var(--service-accent-border)]" />
           <div className="relative grid h-36 w-36 place-items-center rounded-full border border-[var(--service-accent-border)] bg-[var(--service-accent-soft)]">
             <ShieldCheck className="h-16 w-16" style={{ color: 'var(--service-accent)' }} />
-            <span className="absolute -bottom-8 text-[10px] font-bold tracking-[0.2em] text-slate-500">UPNEXA SHIELD</span>
+             <span className="absolute -bottom-8 text-[10px] font-bold tracking-[0.2em] text-slate-500">{ui.shieldLabel}</span>
           </div>
-          <div className="absolute left-5 top-5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-[10px] font-bold text-slate-400">THREAT MAP <span className="ms-2 text-emerald-300">CLEAR</span></div>
-          <div className="absolute bottom-5 right-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500"><span className="h-2 w-2 rounded-full bg-emerald-300" /> Policy engine live</div>
+           <div className="absolute left-5 top-5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-[10px] font-bold text-slate-400">{ui.threatMap} <span className="ms-2 text-emerald-300">{ui.clear}</span></div>
+           <div className="absolute bottom-5 right-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500"><span className="h-2 w-2 rounded-full bg-emerald-300" /> {ui.policyEngine}</div>
         </Reveal>
         <div className="space-y-2">
           {detail.layers.map((layer: { label: string; title: string; body: string }, index: number) => (
@@ -299,20 +300,20 @@ function DefenseSection({ detail }: { detail: any }) {
   );
 }
 
-function DashboardSection({ detail }: { detail: any }) {
+function DashboardSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
   const [showAfter, setShowAfter] = useState(true);
   const dashboard = detail.dashboard;
   const content = showAfter ? dashboard.afterItems : dashboard.beforeItems;
   return (
     <section className="container-px py-20 sm:py-28">
       <Reveal className="mb-10 max-w-2xl">
-        <p className="service-kicker text-xs font-bold">EXECUTIVE VIEW / BEFORE → AFTER</p>
-        <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">القرار يبدأ عندما تتصل البيانات</h2>
+         <p className="service-kicker text-xs font-bold">{ui.executiveView}</p>
+         <h2 className="mt-3 text-3xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl">{ui.executiveTitle}</h2>
         <p className="service-muted mt-4 leading-8">{detail.intro}</p>
       </Reveal>
       <Reveal className="service-panel service-dash-grid overflow-hidden rounded-3xl p-4 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-          <div className="flex items-center gap-3"><LayoutDashboard className="h-5 w-5" style={{ color: 'var(--service-accent)' }} /><span className="text-sm font-bold text-white">Executive control / 09:42</span></div>
+           <div className="flex items-center gap-3"><LayoutDashboard className="h-5 w-5" style={{ color: 'var(--service-accent)' }} /><span className="text-sm font-bold text-white">{ui.executiveControl}</span></div>
           <div className="flex rounded-lg border border-white/10 bg-black/20 p-1">
             <button type="button" onClick={() => setShowAfter(false)} className={`rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${!showAfter ? 'service-tab-active' : 'text-slate-500'}`} data-testid="button-dashboard-before">{dashboard.before}</button>
             <button type="button" onClick={() => setShowAfter(true)} className={`rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${showAfter ? 'service-tab-active' : 'text-slate-500'}`} data-testid="button-dashboard-after">{dashboard.after}</button>
@@ -320,7 +321,7 @@ function DashboardSection({ detail }: { detail: any }) {
         </div>
         <div className="grid gap-5 py-7 md:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-2xl border border-white/10 bg-[#0d1520] p-5 sm:p-7">
-            <p className="service-kicker text-[10px] font-bold uppercase">LIVE WORKFLOW MAP</p>
+             <p className="service-kicker text-[10px] font-bold uppercase">{ui.workflowMap}</p>
             <div className="mt-7 flex items-center gap-2">
               {[0, 1, 2, 3].map((step) => <span className="flex items-center" key={step}><span className="grid h-10 w-10 place-items-center rounded-lg border border-[var(--service-accent-border)] bg-[var(--service-accent-soft)] text-xs font-bold" style={{ color: 'var(--service-accent)' }}>{String(step + 1).padStart(2, '0')}</span>{step < 3 && <span className="h-px w-7 bg-white/15 sm:w-14" />}</span>)}
             </div>
@@ -329,7 +330,7 @@ function DashboardSection({ detail }: { detail: any }) {
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
-            {detail.metrics.map((metric: { value: string; label: string }, index: number) => <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5" key={metric.label}><span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">KPI / 0{index + 1}</span><strong className="service-stat-number mt-2 block text-3xl font-black">{metric.value}</strong><span className="mt-1 block text-xs text-slate-400">{metric.label}</span></div>)}
+             {detail.metrics.map((metric: { value: string; label: string }, index: number) => <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5" key={metric.label}><span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{ui.kpi} 0{index + 1}</span><strong className="service-stat-number mt-2 block text-3xl font-black">{metric.value}</strong><span className="mt-1 block text-xs text-slate-400">{metric.label}</span></div>)}
           </div>
         </div>
       </Reveal>
@@ -340,18 +341,18 @@ function DashboardSection({ detail }: { detail: any }) {
   );
 }
 
-function TrainingSection({ detail }: { detail: any }) {
+function TrainingSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
   const [activeRoadmap, setActiveRoadmap] = useState(0);
   return (
     <section className="container-px py-20 sm:py-28">
       <Reveal className="mb-10 max-w-2xl">
-        <p className="service-kicker text-xs font-bold">SKILL ROADMAP / HANDS-ON LABS</p>
+         <p className="service-kicker text-xs font-bold">{ui.skillRoadmap}</p>
         <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">مسار واضح من المعرفة إلى القدرة</h2>
         <p className="service-muted mt-4 leading-8">{detail.intro}</p>
       </Reveal>
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <Reveal className="service-panel rounded-3xl p-5 sm:p-8">
-          <div className="mb-8 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">TRACK PROGRESS</span><span className="service-chip rounded-full px-3 py-1 text-xs font-bold">{String(activeRoadmap + 1).padStart(2, '0')} / {String(detail.roadmap.length).padStart(2, '0')}</span></div>
+           <div className="mb-8 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{ui.trackProgress}</span><span className="service-chip rounded-full px-3 py-1 text-xs font-bold">{String(activeRoadmap + 1).padStart(2, '0')} / {String(detail.roadmap.length).padStart(2, '0')}</span></div>
           <div className="grid gap-3 sm:grid-cols-2">
             {detail.roadmap.map((step: { label: string; title: string; body: string }, index: number) => (
               <button type="button" key={step.label} onClick={() => setActiveRoadmap(index)} className={`rounded-2xl border p-5 text-start transition-all ${activeRoadmap === index ? 'service-tab-active' : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20'}`} data-testid={`button-training-step-${index}`}>
@@ -364,10 +365,10 @@ function TrainingSection({ detail }: { detail: any }) {
           <div className="absolute -end-10 -top-10 h-40 w-40 rounded-full border border-[var(--service-accent-border)]" />
           <div className="absolute -end-1 -top-1 h-24 w-24 rounded-full border border-white/10" />
           <FlaskConical className="h-8 w-8" style={{ color: 'var(--service-accent)' }} />
-          <p className="service-kicker mt-12 text-[10px] font-bold">HANDS-ON LAB / SELECTED</p>
+           <p className="service-kicker mt-12 text-[10px] font-bold">{ui.handsOnLab} {ui.selected}</p>
           <h3 className="mt-3 text-2xl font-bold text-white">{detail.roadmap[activeRoadmap].title}</h3>
           <p className="service-muted mt-3 leading-7">{detail.roadmap[activeRoadmap].body}</p>
-          <div className="mt-10 space-y-3">{['Environment ready', 'Mentor review', 'Proof of work'].map((item) => <div className="flex items-center gap-3 text-sm text-slate-300" key={item}><span className="grid h-6 w-6 place-items-center rounded-full bg-[var(--service-accent-soft)]"><Check className="h-3.5 w-3.5" style={{ color: 'var(--service-accent)' }} /></span>{item}</div>)}</div>
+           <div className="mt-10 space-y-3">{[ui.environmentReady, ui.mentorReview, ui.proofOfWork].map((item) => <div className="flex items-center gap-3 text-sm text-slate-300" key={item}><span className="grid h-6 w-6 place-items-center rounded-full bg-[var(--service-accent-soft)]"><Check className="h-3.5 w-3.5" style={{ color: 'var(--service-accent)' }} /></span>{item}</div>)}</div>
         </Reveal>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -391,6 +392,7 @@ export function ServicePage({ slug }: { slug?: string }) {
   const Icon = entry.icon;
   const Arrow = isRTL ? ArrowLeft : ArrowUpRight;
   const theme = SERVICE_THEMES[entry.mode];
+  const ui = t.serviceUi;
   return (
     <main className={`enterprise-page ${theme} min-h-[100dvh] overflow-hidden pt-24 sm:pt-28`} data-testid={`service-page-${slug}`}>
       <section className="relative pb-16 sm:pb-20">
@@ -398,17 +400,17 @@ export function ServicePage({ slug }: { slug?: string }) {
         <div className="container-px">
           <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
             <Reveal>
-              <p className="service-kicker text-[11px] font-black uppercase">{t.servicePage.eyebrow} <span className="mx-2 text-slate-600">/</span> {MODE_LABELS[entry.mode]}</p>
+              <p className="service-kicker text-[11px] font-black uppercase">{t.servicePage.eyebrow} <span className="mx-2 text-slate-600">/</span> {ui.modeLabels[entry.mode]}</p>
               <div className="mt-7 flex items-start gap-4">
                 <span className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[var(--service-accent-border)] bg-[var(--service-accent-soft)] sm:h-14 sm:w-14"><Icon className="h-6 w-6" style={{ color: 'var(--service-accent)' }} /></span>
-                <h1 className="max-w-3xl text-4xl font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">{detail.title}</h1>
+                <h1 className="max-w-3xl text-4xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-6xl">{detail.title}</h1>
               </div>
               <p className="mt-7 max-w-2xl text-lg font-semibold leading-8 text-slate-200 sm:text-xl">{detail.subtitle}</p>
               <p className="service-muted mt-5 max-w-2xl leading-8">{detail.intro}</p>
               <div className="mt-7 flex flex-wrap gap-2">{detail.chips.map((chip: string) => <span className="service-chip rounded-full px-3 py-1.5 text-[11px] font-bold" key={chip}>{chip}</span>)}</div>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Link href="/contact" className="service-cta inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-black transition-all" data-testid="link-service-contact">{t.servicePage.learnMore}<Arrow className="h-4 w-4" /></Link>
-                <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-500"><span className="h-2 w-2 rounded-full bg-emerald-300" /> {isRTL ? 'استجابة مؤسسية واضحة' : 'Enterprise response, clearly'}</span>
+                <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-500"><span className="h-2 w-2 rounded-full bg-emerald-300" /> {ui.enterpriseResponse}</span>
               </div>
             </Reveal>
             <Reveal delay={0.12} className="relative">
@@ -424,27 +426,27 @@ export function ServicePage({ slug }: { slug?: string }) {
                     className="h-full w-full object-cover opacity-80 grayscale-[15%] transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#090d16] via-transparent to-[var(--service-accent-soft)]" />
-                  <div className="absolute bottom-5 start-5 end-5 flex items-end justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">UPNEXA / FIELD SYSTEM</p><p className="mt-1 text-sm font-bold text-white">{detail.title}</p></div><span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/20 backdrop-blur"><ArrowRight className="h-4 w-4 text-white" /></span></div>
+                  <div className="absolute bottom-5 start-5 end-5 flex items-end justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">{ui.fieldSystem}</p><p className="mt-1 text-sm font-bold text-white">{detail.title}</p></div><span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/20 backdrop-blur"><ArrowRight className="h-4 w-4 text-white" /></span></div>
                 </div>
               </div>
-              <div className="service-panel absolute -bottom-5 -start-3 hidden rounded-xl px-4 py-3 sm:block"><span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">SYSTEM STATUS</span><div className="mt-1 flex items-center gap-2 text-xs font-bold text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-300" /> Operational / monitored</div></div>
+              <div className="service-panel absolute -bottom-5 -start-3 hidden rounded-xl px-4 py-3 sm:block"><span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{ui.systemStatus}</span><div className="mt-1 flex items-center gap-2 text-xs font-bold text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-300" /> {ui.operationalMonitored}</div></div>
             </Reveal>
           </div>
           <MetricStrip metrics={detail.metrics} />
         </div>
       </section>
 
-      {entry.mode === 'smart' && <StoryTimeline detail={detail} />}
-      {entry.mode === 'infrastructure' && <ArchitectureSection detail={detail} />}
-      {entry.mode === 'cybersecurity' && <DefenseSection detail={detail} />}
-      {entry.mode === 'digital' && <DashboardSection detail={detail} />}
-      {entry.mode === 'training' && <TrainingSection detail={detail} />}
+      {entry.mode === 'smart' && <StoryTimeline detail={detail} ui={ui} />}
+      {entry.mode === 'infrastructure' && <ArchitectureSection detail={detail} ui={ui} />}
+      {entry.mode === 'cybersecurity' && <DefenseSection detail={detail} ui={ui} />}
+      {entry.mode === 'digital' && <DashboardSection detail={detail} ui={ui} />}
+      {entry.mode === 'training' && <TrainingSection detail={detail} ui={ui} />}
 
       <section className="container-px pb-20 sm:pb-28">
         <Reveal className="service-panel relative overflow-hidden rounded-3xl p-7 sm:p-12">
           <div className="pointer-events-none absolute -end-20 -top-24 h-72 w-72 rounded-full border border-[var(--service-accent-border)]" />
           <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div className="max-w-2xl"><p className="service-kicker text-xs font-bold">NEXT MOVE / UPNEXA</p><h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">{detail.closingTitle}</h2><p className="service-muted mt-4 leading-7">{detail.closingDesc}</p></div>
+            <div className="max-w-2xl"><p className="service-kicker text-xs font-bold">{ui.nextMove}</p><h2 className="mt-3 text-3xl font-black leading-[1.2] tracking-tight text-white sm:text-4xl">{detail.closingTitle}</h2><p className="service-muted mt-4 leading-7">{detail.closingDesc}</p></div>
             <Link href="/contact" className="service-cta inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-black transition-all" data-testid="link-service-bottom-contact">{t.contact.title}<Arrow className="h-4 w-4" /></Link>
           </div>
         </Reveal>
