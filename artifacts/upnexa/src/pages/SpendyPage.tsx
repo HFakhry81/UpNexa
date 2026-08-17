@@ -177,7 +177,7 @@ export function SpendyPage() {
               </span>
 
               {/* Headline */}
-              <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.15] tracking-tight text-white md:text-5xl lg:text-6xl">
+              <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">
                 اعرف بالضبط{' '}
                 <br />
                 <span

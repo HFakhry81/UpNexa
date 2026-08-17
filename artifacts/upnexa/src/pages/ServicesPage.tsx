@@ -39,7 +39,7 @@ export function ServicesPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
-              className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-ink-900 dark:text-white sm:text-5xl"
+              className="mt-6 text-4xl font-extrabold leading-[1.3] tracking-tight text-ink-900 dark:text-white sm:text-5xl"
             >
               {t.servicesIndex.title}
             </motion.h1>
