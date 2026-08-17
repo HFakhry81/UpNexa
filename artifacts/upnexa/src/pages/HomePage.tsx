@@ -19,11 +19,8 @@ import {
   Users,
   Zap,
   MapPin,
-  Wrench,
-  TrendingUp,
-  Target,
-  Bell,
   BarChart3,
+  Target,
 } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 
@@ -221,7 +218,6 @@ export function HomePage() {
 
       {/* ── ENTERPRISE SERVICES ── */}
       <section className="relative py-20 sm:py-28">
-        {/* Subtle background shift */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-ink-50/50 to-transparent dark:via-white/[0.02]" />
         <div className="container-px">
           <motion.div
@@ -255,7 +251,6 @@ export function HomePage() {
                     className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-200/80 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
                     data-testid={`link-service-${key}`}
                   >
-                    {/* Glow on hover */}
                     <div
                       className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                       style={{
@@ -336,7 +331,7 @@ function HeroConsole({ t, lang }: HeroConsoleProps) {
       initial={{ opacity: 0, x: lang === 'ar' ? -24 : 24, scale: 0.97 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-      className="hero-console-wrap"
+      className="hero-console-wrap self-center my-auto"
       data-testid="hero-console"
     >
       <div className="hero-console-orbit hero-console-orbit-one" aria-hidden="true" />
@@ -390,12 +385,10 @@ function HeroConsole({ t, lang }: HeroConsoleProps) {
           <div className="hero-console-metric">
             <span>{t.hero.stat1}</span>
             <strong>{t.hero.stat1val}</strong>
-            <i className="hero-metric-pulse hero-metric-pulse-purple" />
           </div>
           <div className="hero-console-metric">
             <span>{t.hero.stat2}</span>
             <strong>{t.hero.stat2val}</strong>
-            <i className="hero-metric-pulse hero-metric-pulse-cyan" />
           </div>
         </div>
 
