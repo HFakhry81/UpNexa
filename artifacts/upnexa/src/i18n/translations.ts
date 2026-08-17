@@ -42,7 +42,7 @@ export const translations = {
       systemLabel: 'UPNEXA / SYSTEMS',
       liveStatus: 'متصل الآن',
       kicker: 'لوحة الرؤية',
-      title: 'نبني ما يتكيّف',
+      title:' حلول رقمية مرنة',
       series: ['AI', 'Cloud', 'Mobile'],
       longTerm: 'هندسة طويلة المدى',
       readyToScale: 'جاهز للتوسع',
@@ -118,7 +118,7 @@ export const translations = {
       sendMsg: 'أرسل رسالة',
       soon: 'قريباً',
       rights: '© 2026 UpNexa. جميع الحقوق محفوظة.',
-      tagline: 'شركة برمجيات أونلاين. تستعد للإطلاق.',
+      tagline: 'شركة انظمة ذكية، وحلول رقمية متكاملة.',
     },
     // About page
     about: {

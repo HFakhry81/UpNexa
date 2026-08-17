@@ -3,11 +3,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ChevronDown,
-  HardHat,
   Menu,
   Moon,
   Sun,
-  Wallet,
   X,
   Building2,
   Network,
@@ -22,8 +20,16 @@ import { useLang } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 
 const PRODUCT_ITEMS = [
-  { slug: 'fanni', icon: HardHat, color: '#FF9F1C' },
-  { slug: 'spendy', icon: Wallet, color: '#10B981' },
+  {
+    slug: 'fanni',
+    imgSrc: '/assets/icons/Fanni_Clean_Icon.png',
+    color: '#FF9F1C',
+  },
+  {
+    slug: 'spendy',
+    imgSrc: '/assets/icons/Spendy_Clean_Icon.png',
+    color: '#10B981',
+  },
 ];
 
 const SERVICE_ITEMS = [
@@ -65,7 +71,9 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [mobileOpen]);
 
   const handleDropdownEnter = (id: string) => {
@@ -78,7 +86,11 @@ export function Navbar() {
 
   const isSubpage = location !== '/' && location !== '';
 
-  const arrowBack = isRTL ? <ArrowRight className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5 rotate-180" />;
+  const arrowBack = isRTL ? (
+    <ArrowRight className="h-3.5 w-3.5" />
+  ) : (
+    <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+  );
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -167,19 +179,27 @@ export function Navbar() {
                           <Link
                             key={item.slug}
                             href={`/products/${item.slug}`}
-                            className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/10"
+                            className="group flex items-center gap-3.5 rounded-xl p-2.5 transition-colors hover:bg-white/10"
                           >
-                            <span
-                              className="grid h-9 w-9 place-items-center rounded-lg"
-                              style={{ background: `${item.color}20`, color: item.color }}
+                            <div
+                              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border p-1.5 shadow-sm transition-transform group-hover:scale-105"
+                              style={{
+                                backgroundColor: `${item.color}15`,
+                                borderColor: `${item.color}35`,
+                              }}
                             >
-                              <item.icon className="h-4.5 w-4.5" />
-                            </span>
-                            <div>
-                              <p className="text-sm font-bold text-white">
+                              <img
+                                src={item.imgSrc}
+                                alt={item.slug}
+                                className="h-full w-full object-contain"
+                                draggable={false}
+                              />
+                            </div>
+                            <div className="flex flex-col">
+                              <p className="text-sm font-bold text-white transition-colors group-hover:text-brand-300">
                                 {item.slug === 'fanni' ? t.products.fanni : t.products.spendy}
                               </p>
-                              <p className="text-xs text-white/50">
+                              <p className="text-xs font-medium text-white/50">
                                 {item.slug === 'fanni' ? 'Fanni' : 'Spendy'}
                               </p>
                             </div>
@@ -291,16 +311,22 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-3 mt-2 overflow-hidden rounded-3xl glass p-3 shadow-soft lg:hidden"
+              className="glass mx-3 mt-2 overflow-hidden rounded-3xl p-3 shadow-soft lg:hidden"
               aria-label="Mobile"
             >
               <ul className="flex flex-col">
                 <li>
-                  <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5">
+                  <Link
+                    href="/"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5"
+                  >
                     {t.nav.home}
                   </Link>
                 </li>
-                <li className="mt-1 px-4 py-1 text-xs font-bold uppercase tracking-wider text-ink-400">{t.nav.products}</li>
+                <li className="mt-1 px-4 py-1 text-xs font-bold uppercase tracking-wider text-ink-400">
+                  {t.nav.products}
+                </li>
                 {PRODUCT_ITEMS.map((item) => (
                   <li key={item.slug}>
                     <Link
@@ -308,12 +334,27 @@ export function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center gap-3 rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5"
                     >
-                      <item.icon className="h-4 w-4" style={{ color: item.color }} />
+                      <div
+                        className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border p-1"
+                        style={{
+                          backgroundColor: `${item.color}15`,
+                          borderColor: `${item.color}35`,
+                        }}
+                      >
+                        <img
+                          src={item.imgSrc}
+                          alt={item.slug}
+                          className="h-full w-full object-contain"
+                          draggable={false}
+                        />
+                      </div>
                       {item.slug === 'fanni' ? t.products.fanni : t.products.spendy}
                     </Link>
                   </li>
                 ))}
-                <li className="mt-3 px-4 py-1 text-xs font-bold uppercase tracking-wider text-ink-400">{t.nav.services}</li>
+                <li className="mt-3 px-4 py-1 text-xs font-bold uppercase tracking-wider text-ink-400">
+                  {t.nav.services}
+                </li>
                 {SERVICE_ITEMS.map((item, i) => (
                   <li key={item.slug}>
                     <Link
@@ -327,12 +368,20 @@ export function Navbar() {
                   </li>
                 ))}
                 <li className="mt-3">
-                  <Link href="/about" onClick={() => setMobileOpen(false)} className="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5">
+                  <Link
+                    href="/about"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5"
+                  >
                     {t.nav.about}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" onClick={() => setMobileOpen(false)} className="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5">
+                  <Link
+                    href="/contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5"
+                  >
                     {t.nav.contact}
                   </Link>
                 </li>
