@@ -13,6 +13,8 @@ import {
   Smartphone,
   Users,
   HeadphonesIcon,
+  Globe,
+  Download,
 } from 'lucide-react';
 import { Footer } from '@/components/layout/Footer';
 
@@ -131,6 +133,9 @@ export function FanniPage() {
     setSlide((s) => (s + 1) % SCREENSHOTS.length);
   };
 
+  const webAppUrl = import.meta.env.VITE_APP_URL || 'https://app.upnexa-eg.com';
+  const apkDownloadUrl = import.meta.env.VITE_APK_DOWNLOAD_URL || 'https://app.upnexa-eg.com/downloads/fanni.apk';
+
   return (
     <div
       className="min-h-screen"
@@ -207,11 +212,21 @@ export function FanniPage() {
             {/* CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href="#تحميل-التطبيق"
+                href={webAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-7 py-3.5 text-sm font-extrabold text-[#1A0B2E] shadow-[0_0_30px_-5px_rgba(255,159,28,0.7)] transition-all hover:scale-105 hover:shadow-[0_0_40px_-5px_rgba(255,159,28,0.9)]"
               >
-                <Smartphone className="h-4 w-4" />
-                حمّل التطبيق الآن
+                <Globe className="h-4 w-4" />
+                دخول منصة الويب
+              </a>
+              <a
+                href={apkDownloadUrl}
+                download="fanni.apk"
+                className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-7 py-3.5 text-sm font-bold text-amber-300 transition-all hover:bg-amber-400/20"
+              >
+                <Download className="h-4 w-4" />
+                تحميل APK المباشر
               </a>
               <a
                 href="#لقطات-الشاشة"
@@ -416,35 +431,34 @@ export function FanniPage() {
             جاهز تجرب فني؟
           </p>
           <p className="font-cairo relative mt-3 text-base text-white/60">
-            حمّل التطبيق الآن — مجاناً على iOS و Android
+            استخدم التطبيق الآن عبر منصة الويب أو حمّل ملف APK المباشر
           </p>
 
           <div className="relative mt-8 flex flex-wrap justify-center gap-4">
-            {/* App Store */}
+            {/* Web Platform Button */}
             <a
-              href="#"
+              href={webAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-3 rounded-2xl bg-white px-6 py-3.5 font-bold text-[#1A0B2E] shadow-[0_0_30px_-5px_rgba(255,255,255,0.3)] transition-all hover:scale-105 hover:shadow-[0_0_40px_-5px_rgba(255,255,255,0.5)]"
             >
-              <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-              </svg>
+              <Globe className="h-6 w-6 text-amber-500" />
               <div className="text-right">
-                <p className="text-xs font-normal opacity-70">تحميل من</p>
-                <p className="text-sm font-extrabold">App Store</p>
+                <p className="text-xs font-normal opacity-70">استخدم بدون تثبيت</p>
+                <p className="text-sm font-extrabold">منصة الويب المباشرة</p>
               </div>
             </a>
 
-            {/* Google Play */}
+            {/* Direct APK Download Button */}
             <a
-              href="#"
+              href={apkDownloadUrl}
+              download="fanni.apk"
               className="inline-flex items-center gap-3 rounded-2xl bg-amber-400 px-6 py-3.5 font-bold text-[#1A0B2E] shadow-[0_0_30px_-5px_rgba(255,159,28,0.7)] transition-all hover:scale-105 hover:shadow-[0_0_40px_-5px_rgba(255,159,28,0.9)]"
             >
-              <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3.18 23.76c.37.21.8.22 1.21.04l13.1-7.57-2.86-2.86-11.45 10.39zM.64 1.27C.24 1.7 0 2.35 0 3.19v17.62c0 .84.24 1.49.64 1.92l.1.1 9.87-9.87v-.23L.74 1.17l-.1.1zM20.65 10.48l-2.77-1.6-3.15 3.15 3.15 3.15 2.78-1.61c.79-.46.79-1.63-.01-2.09zM4.39.2L17.49 7.77l-2.86 2.86-3.15-3.15L14.63 6l-2.86-2.86L4.39.2z" />
-              </svg>
+              <Download className="h-6 w-6" />
               <div className="text-right">
-                <p className="text-xs font-normal opacity-70">تحميل من</p>
-                <p className="text-sm font-extrabold">Google Play</p>
+                <p className="text-xs font-normal opacity-70">تحميل مباشر لأجهزة Android</p>
+                <p className="text-sm font-extrabold">تنزيل ملف APK</p>
               </div>
             </a>
           </div>
