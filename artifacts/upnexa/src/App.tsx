@@ -10,6 +10,7 @@ import { AboutPage } from '@/pages/AboutPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { ServicePage } from '@/pages/ServicePage';
 import { FanniPage } from '@/pages/FanniPage';
+import { FanniDownloadPage } from '@/pages/FanniDownloadPage';
 import { SpendyPage } from '@/pages/SpendyPage';
 import NotFound from '@/pages/not-found';
 import { useLang } from '@/context/LanguageContext';
@@ -92,6 +93,7 @@ export default function App() {
             {(params) => <ServicePage slug={params.slug} />}
           </Route>
           <Route path="/products/fanni" component={FanniPage} />
+          <Route path="/products/fanni/download" component={FanniDownloadPage} />
           <Route path="/products/spendy" component={SpendyPage} />
           <Route component={NotFound} />
         </Switch>
