@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'wouter';
 import {
   Star,
   Shield,
@@ -134,7 +135,7 @@ export function FanniPage() {
   };
 
   const webAppUrl = import.meta.env.VITE_APP_URL || 'https://app.upnexa-eg.com';
-  const apkDownloadUrl = import.meta.env.VITE_APK_DOWNLOAD_URL || 'https://app.upnexa-eg.com/downloads/fanni.apk';
+  const apkDownloadUrl = import.meta.env.VITE_APK_DOWNLOAD_URL || 'https://api.upnexa-eg.com/download/fanni.apk';
 
   return (
     <div
@@ -220,14 +221,13 @@ export function FanniPage() {
                 <Globe className="h-4 w-4" />
                 دخول منصة الويب
               </a>
-              <a
-                href={apkDownloadUrl}
-                download="fanni.apk"
+              <Link
+                href="/products/fanni/download"
                 className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-7 py-3.5 text-sm font-bold text-amber-300 transition-all hover:bg-amber-400/20"
               >
                 <Download className="h-4 w-4" />
-                تحميل APK المباشر
-              </a>
+                صفحة التحميل
+              </Link>
               <a
                 href="#لقطات-الشاشة"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10"
