@@ -171,12 +171,12 @@ export function FanniPage() {
       <div className="relative z-10">
 
         {/* ── Hero ── */}
-        <section className="px-5 pb-12 pt-10 md:px-12 md:pt-14 max-w-5xl mx-auto">
+        <section className="mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-12 md:pt-32">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05, duration: 0.6 }}>
 
             {/* Logo + name */}
-            <div className="flex items-center gap-3 mb-8">
-              <div className="h-14 w-14 overflow-hidden rounded-2xl border border-amber-400/30 bg-white/5 p-1.5 shadow-lg">
+            <div className="mb-8 flex items-center gap-3">
+              <div className="flex h-14 w-20 items-center justify-center overflow-hidden rounded-2xl border border-amber-400/30 bg-white/5 p-2 shadow-lg">
                 <img src="/fanni_screenshots/logo.png" alt="فني" className="h-full w-full object-contain" draggable="false" />
               </div>
               <div>
@@ -192,7 +192,7 @@ export function FanniPage() {
             </span>
 
             {/* Headline */}
-            <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.3] text-white md:text-5xl lg:text-6xl">
+            <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">
               في أقل من{' '}
               <span className="relative inline-block">
                 <span className="relative z-10 text-amber-400">دقيقة،</span>
