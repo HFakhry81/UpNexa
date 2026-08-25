@@ -84,6 +84,24 @@
       linear-gradient(180deg, rgba(30, 24, 73, 0.2), transparent 38rem);
   }
 
+  .product-page-surface {
+    background:
+      radial-gradient(ellipse 70% 42% at 50% -8%, rgba(103, 87, 239, 0.2), transparent 72%),
+      linear-gradient(160deg, #12102f 0%, #1b1744 48%, #241c5c 100%);
+  }
+
+  .site-index-page {
+    background:
+      radial-gradient(ellipse 70% 42% at 50% -8%, rgba(103, 87, 239, 0.14), transparent 72%),
+      linear-gradient(180deg, rgba(20, 16, 54, 0.24), transparent 34rem);
+  }
+
+  .site-index-title,
+  .product-detail-title,
+  .detail-page-title {
+    text-wrap: balance;
+  }
+
   .home-page h1,
   .home-page h2 {
     text-wrap: balance;
@@ -694,51 +712,67 @@
     --service-accent-border: rgba(85, 216, 230, 0.3);
     background:
       radial-gradient(circle at 78% 5%, var(--service-accent-soft), transparent 30rem),
-      #090d16;
+      radial-gradient(ellipse 70% 42% at 50% -8%, rgba(103, 87, 239, 0.16), transparent 72%),
+      linear-gradient(160deg, var(--service-canvas-start) 0%, var(--service-canvas-mid) 48%, var(--service-canvas-end) 100%);
     color: #f3f6fa;
   }
   .enterprise-page.service-theme-smart-cities {
     --service-accent: #a7dc65;
     --service-accent-soft: rgba(167, 220, 101, 0.14);
     --service-accent-border: rgba(167, 220, 101, 0.3);
+    --service-canvas-start: #071b1b;
+    --service-canvas-mid: #0e2b2b;
+    --service-canvas-end: #123a35;
   }
   .enterprise-page.service-theme-infrastructure {
     --service-accent: #55d8e6;
     --service-accent-soft: rgba(85, 216, 230, 0.14);
     --service-accent-border: rgba(85, 216, 230, 0.3);
+    --service-canvas-start: #071522;
+    --service-canvas-mid: #0b2635;
+    --service-canvas-end: #10384a;
   }
   .enterprise-page.service-theme-cybersecurity {
     --service-accent: #ff667e;
     --service-accent-soft: rgba(255, 102, 126, 0.14);
     --service-accent-border: rgba(255, 102, 126, 0.3);
+    --service-canvas-start: #1b0b1b;
+    --service-canvas-mid: #301329;
+    --service-canvas-end: #45182d;
   }
   .enterprise-page.service-theme-digital {
     --service-accent: #b99bff;
     --service-accent-soft: rgba(185, 155, 255, 0.14);
     --service-accent-border: rgba(185, 155, 255, 0.3);
+    --service-canvas-start: #120b26;
+    --service-canvas-mid: #24134a;
+    --service-canvas-end: #351d5e;
   }
   .enterprise-page.service-theme-training {
     --service-accent: #ffc769;
     --service-accent-soft: rgba(255, 199, 105, 0.14);
     --service-accent-border: rgba(255, 199, 105, 0.3);
+    --service-canvas-start: #211208;
+    --service-canvas-mid: #3a2110;
+    --service-canvas-end: #523016;
   }
   .enterprise-page .container-px { position: relative; z-index: 1; }
   .service-grid {
-    background-image: linear-gradient(rgba(147, 165, 190, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(147, 165, 190, 0.055) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(196, 191, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196, 191, 255, 0.045) 1px, transparent 1px);
     background-size: 42px 42px;
   }
   .service-panel {
-    border: 1px solid rgba(177, 197, 220, 0.15);
-    background: linear-gradient(145deg, rgba(28, 39, 56, 0.88), rgba(13, 19, 30, 0.92));
+    border: 1px solid rgba(191, 184, 255, 0.14);
+    background: linear-gradient(145deg, rgba(47, 40, 105, 0.72), rgba(22, 19, 58, 0.84));
     box-shadow: 0 22px 70px -36px rgba(0, 0, 0, 0.95), inset 0 1px rgba(255,255,255,0.06);
   }
   .service-kicker {
     color: var(--service-accent);
     letter-spacing: 0.18em;
   }
-  .service-muted { color: #9eabc0; }
-  .service-rule { border-color: rgba(177, 197, 220, 0.15); }
+  .service-muted { color: #b7b3d2; }
+  .service-rule { border-color: rgba(191, 184, 255, 0.14); }
   .service-metric {
     border-inline-start: 2px solid var(--service-accent);
     background: rgba(255,255,255,0.035);

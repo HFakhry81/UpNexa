@@ -46,7 +46,7 @@ export function ProductsPage() {
   const lang = isRTL ? 'ar' : 'en';
 
   return (
-    <main className="overflow-hidden pt-28 sm:pt-32">
+    <main className="site-index-page overflow-hidden pt-28 sm:pt-32">
       <section className="relative isolate pb-16">
         <div className="aurora-wrap" aria-hidden="true">
           <div className="aurora aurora-1" />
@@ -61,7 +61,7 @@ export function ProductsPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
-              className="mt-6 text-4xl font-extrabold leading-[1.3] tracking-tight text-ink-900 dark:text-white sm:text-5xl"
+              className="site-index-title mt-6 text-4xl font-extrabold leading-[1.3] tracking-tight text-ink-900 dark:text-white sm:text-5xl"
             >
               {t.productsIndex.title}
             </motion.h1>
