@@ -45,7 +45,9 @@ export function Footer() {
 
           {/* Products */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">{t.footer.productsCol}</h3>
+            <Link href="/products" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-400 transition-colors hover:text-brand-700 dark:hover:text-brand-300">
+              {t.footer.productsCol}
+            </Link>
             <ul className="mt-5 space-y-3">
               {PRODUCT_LINKS.map((p) => (
                 <li key={p.slug}>
