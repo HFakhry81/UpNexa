@@ -403,7 +403,7 @@ export function ServicePage({ slug }: { slug?: string }) {
               <p className="service-kicker text-[11px] font-black uppercase">{t.servicePage.eyebrow} <span className="mx-2 text-slate-600">/</span> {ui.modeLabels[entry.mode]}</p>
               <div className="mt-7 flex items-start gap-4">
                 <span className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[var(--service-accent-border)] bg-[var(--service-accent-soft)] sm:h-14 sm:w-14"><Icon className="h-6 w-6" style={{ color: 'var(--service-accent)' }} /></span>
-                <h1 className="max-w-3xl text-4xl font-black leading-[1.3] tracking-tight text-white sm:text-5xl lg:text-6xl">{detail.title}</h1>
+                <h1 className="font-cairo max-w-3xl text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">{detail.title}</h1>
               </div>
               <p className="mt-7 max-w-2xl text-lg font-semibold leading-8 text-slate-200 sm:text-xl">{detail.subtitle}</p>
               <p className="service-muted mt-5 max-w-2xl leading-8">{detail.intro}</p>
