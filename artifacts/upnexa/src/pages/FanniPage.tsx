@@ -222,11 +222,11 @@ export function FanniPage() {
                 دخول منصة الويب
               </a>
               <Link
-                href="/products/fanni/download"
+                href="/products/fanni/appdownload"
                 className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-7 py-3.5 text-sm font-bold text-amber-300 transition-all hover:bg-amber-400/20"
               >
                 <Download className="h-4 w-4" />
-                صفحة التحميل
+                صفحة تحميل التطبيق
               </Link>
               <a
                 href="#لقطات-الشاشة"

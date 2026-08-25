@@ -10,7 +10,7 @@ import { AboutPage } from '@/pages/AboutPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { ServicePage } from '@/pages/ServicePage';
 import { FanniPage } from '@/pages/FanniPage';
-import { FanniDownloadPage } from '@/pages/FanniDownloadPage';
+import { FanniAppDownloadPage } from '@/pages/FanniAppDownloadPage';
 import { SpendyPage } from '@/pages/SpendyPage';
 import NotFound from '@/pages/not-found';
 import { useLang } from '@/context/LanguageContext';
@@ -64,8 +64,17 @@ function PageMeta() {
   const serviceSlug = location.split('/')[2];
   const serviceDetails = t.serviceDetails as Record<string, { title: string; subtitle: string; intro: string }>;
   const servicePage = serviceSlug ? serviceDetails[serviceSlug] : undefined;
-  const title = servicePage?.title ?? (lang === 'ar' ? page.ar : page.en);
-  const description = servicePage
+  const fanniAppDownloadPage = location === '/products/fanni/appdownload';
+  const title = fanniAppDownloadPage
+    ? lang === 'ar'
+      ? 'تحميل تطبيق فني'
+      : 'Download Fanni App'
+    : servicePage?.title ?? (lang === 'ar' ? page.ar : page.en);
+  const description = fanniAppDownloadPage
+    ? lang === 'ar'
+      ? 'حمّل تطبيق فني أو استخدم منصة الويب لطلب خدمات الصيانة المنزلية بسهولة.'
+      : 'Download Fanni or use the web platform to request home maintenance services easily.'
+    : servicePage
     ? `${servicePage.subtitle} ${servicePage.intro}`
     : lang === 'ar'
       ? page.descriptionAr
@@ -93,7 +102,7 @@ export default function App() {
             {(params) => <ServicePage slug={params.slug} />}
           </Route>
           <Route path="/products/fanni" component={FanniPage} />
-          <Route path="/products/fanni/download" component={FanniDownloadPage} />
+          <Route path="/products/fanni/appdownload" component={FanniAppDownloadPage} />
           <Route path="/products/spendy" component={SpendyPage} />
           <Route component={NotFound} />
         </Switch>
