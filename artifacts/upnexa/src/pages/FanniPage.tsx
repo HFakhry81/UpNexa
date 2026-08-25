@@ -193,7 +193,7 @@ export function FanniPage() {
             </span>
 
             {/* Headline */}
-            <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">
+            <h1 className="product-detail-title font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">
               في أقل من{' '}
               <span className="relative inline-block">
                 <span className="relative z-10 text-amber-400">دقيقة،</span>
@@ -221,13 +221,15 @@ export function FanniPage() {
                 <Globe className="h-4 w-4" />
                 دخول منصة الويب
               </a>
-              <Link
-                href="/products/fanni/appdownload"
+              <a
+                href={webAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-7 py-3.5 text-sm font-bold text-amber-300 transition-all hover:bg-amber-400/20"
               >
                 <Download className="h-4 w-4" />
-                صفحة تحميل التطبيق
-              </Link>
+                تحميل تطبيق فني
+              </a>
               <a
                 href="#لقطات-الشاشة"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10"

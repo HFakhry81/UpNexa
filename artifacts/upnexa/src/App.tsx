@@ -10,7 +10,6 @@ import { AboutPage } from '@/pages/AboutPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { ServicePage } from '@/pages/ServicePage';
 import { FanniPage } from '@/pages/FanniPage';
-import { FanniAppDownloadPage } from '@/pages/FanniAppDownloadPage';
 import { SpendyPage } from '@/pages/SpendyPage';
 import NotFound from '@/pages/not-found';
 import { useLang } from '@/context/LanguageContext';
@@ -64,16 +63,20 @@ function PageMeta() {
   const serviceSlug = location.split('/')[2];
   const serviceDetails = t.serviceDetails as Record<string, { title: string; subtitle: string; intro: string }>;
   const servicePage = serviceSlug ? serviceDetails[serviceSlug] : undefined;
-  const fanniAppDownloadPage = location === '/products/fanni/appdownload';
-  const title = fanniAppDownloadPage
+  const productTitle = location === '/products/fanni'
+    ? lang === 'ar' ? 'تطبيق فني (Fanni)' : 'Fanni App'
+    : location === '/products/spendy'
+      ? lang === 'ar' ? 'تطبيق سبندي (Spendy)' : 'Spendy App'
+      : undefined;
+  const title = productTitle ?? servicePage?.title ?? (lang === 'ar' ? page.ar : page.en);
+  const description = productTitle
     ? lang === 'ar'
-      ? 'تحميل تطبيق فني'
-      : 'Download Fanni App'
-    : servicePage?.title ?? (lang === 'ar' ? page.ar : page.en);
-  const description = fanniAppDownloadPage
-    ? lang === 'ar'
-      ? 'حمّل تطبيق فني أو استخدم منصة الويب لطلب خدمات الصيانة المنزلية بسهولة.'
-      : 'Download Fanni or use the web platform to request home maintenance services easily.'
+      ? productTitle.includes('فني')
+        ? 'تطبيق فني لخدمات الصيانة المنزلية وطلب الفنيين الموثوقين بسهولة.'
+        : 'تطبيق سبندي لإدارة المصروفات والميزانية الشخصية بوضوح وذكاء.'
+      : productTitle.includes('Fanni')
+        ? 'Fanni is UpNexa\'s home maintenance and technician services app.'
+        : 'Spendy is UpNexa\'s personal finance and budgeting app.'
     : servicePage
     ? `${servicePage.subtitle} ${servicePage.intro}`
     : lang === 'ar'
@@ -102,7 +105,6 @@ export default function App() {
             {(params) => <ServicePage slug={params.slug} />}
           </Route>
           <Route path="/products/fanni" component={FanniPage} />
-          <Route path="/products/fanni/appdownload" component={FanniAppDownloadPage} />
           <Route path="/products/spendy" component={SpendyPage} />
           <Route component={NotFound} />
         </Switch>

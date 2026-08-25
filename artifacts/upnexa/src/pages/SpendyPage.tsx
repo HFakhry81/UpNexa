@@ -177,7 +177,7 @@ export function SpendyPage() {
               </span>
 
               {/* Headline */}
-              <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">
+              <h1 className="product-detail-title font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">
                 اعرف بالضبط{' '}
                 <br />
                 <span
@@ -568,7 +568,9 @@ export function SpendyPage() {
           <div className="relative mt-8 flex flex-wrap justify-center gap-4">
             {/* App Store */}
             <a
-              href="#"
+              href="https://www.apple.com/app-store/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-3 rounded-2xl bg-white px-6 py-3.5 font-bold text-[#0A1628] shadow-[0_0_30px_-5px_rgba(255,255,255,0.25)] transition-all hover:scale-105"
             >
               <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
@@ -581,7 +583,9 @@ export function SpendyPage() {
             </a>
             {/* Google Play */}
             <a
-              href="#"
+              href="https://play.google.com/store"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-3 rounded-2xl px-6 py-3.5 font-bold text-white transition-all hover:scale-105"
               style={{
                 background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
