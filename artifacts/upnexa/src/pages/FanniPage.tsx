@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'wouter';
 import {
   Star,
   Shield,
@@ -135,7 +134,8 @@ export function FanniPage() {
   };
 
   const webAppUrl = import.meta.env.VITE_APP_URL || 'https://app.upnexa-eg.com';
-  const apkDownloadUrl = import.meta.env.VITE_APK_DOWNLOAD_URL || 'https://api.upnexa-eg.com/download/fanni.apk';
+  const apkDownloadUrl = import.meta.env.VITE_APK_DOWNLOAD_URL || 'https://app.upnexa-eg.com/fanni.apk';
+  const apkFileSize = '100.3 ميجابايت';
 
   return (
     <div
@@ -222,9 +222,8 @@ export function FanniPage() {
                 دخول منصة الويب
               </a>
               <a
-                href={webAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={apkDownloadUrl}
+                download="fanni.apk"
                 className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-7 py-3.5 text-sm font-bold text-amber-300 transition-all hover:bg-amber-400/20"
               >
                 <Download className="h-4 w-4" />
@@ -433,7 +432,7 @@ export function FanniPage() {
             جاهز تجرب فني؟
           </p>
           <p className="font-cairo relative mt-3 text-base text-white/60">
-            استخدم التطبيق الآن عبر منصة الويب أو حمّل ملف APK المباشر
+            استخدم التطبيق الآن عبر منصة الويب أو حمّل ملف APK المباشر بحجم {apkFileSize}
           </p>
 
           <div className="relative mt-8 flex flex-wrap justify-center gap-4">
