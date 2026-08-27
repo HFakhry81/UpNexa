@@ -135,7 +135,9 @@ export function FanniPage() {
 
   const webAppUrl = import.meta.env.VITE_APP_URL || 'https://app.upnexa-eg.com';
   const apkDownloadUrl = import.meta.env.VITE_APK_DOWNLOAD_URL || 'https://app.upnexa-eg.com/fanni.apk';
-  const apkFileSize = '100.3 ميجابايت';
+  const apkVersion = 'v1.0.0';
+  const apkFileSizeAr = '100.3 ميجابايت';
+  const apkFileSizeEn = '100.3 MB';
 
   return (
     <div
@@ -191,6 +193,11 @@ export function FanniPage() {
               <Star className="h-3 w-3 fill-amber-400" />
               التطبيق الأكثر ثقة في مصر
             </span>
+
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-4 py-1.5 text-xs font-bold text-cyan-200">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+              <span>الإصدار الرسمي المعتمد (APK) {apkVersion} · Official APK {apkVersion}</span>
+            </div>
 
             {/* Headline */}
             <h1 className="product-detail-title font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">
@@ -432,7 +439,7 @@ export function FanniPage() {
             جاهز تجرب فني؟
           </p>
           <p className="font-cairo relative mt-3 text-base text-white/60">
-            استخدم التطبيق الآن عبر منصة الويب أو حمّل ملف APK المباشر بحجم {apkFileSize}
+            استخدم التطبيق الآن عبر منصة الويب أو حمّل ملف APK المباشر بحجم {apkFileSizeAr} ({apkFileSizeEn})
           </p>
 
           <div className="relative mt-8 flex flex-wrap justify-center gap-4">
@@ -458,8 +465,9 @@ export function FanniPage() {
             >
               <Download className="h-6 w-6" />
               <div className="text-right">
-                <p className="text-xs font-normal opacity-70">تحميل مباشر لأجهزة Android</p>
+                <p className="text-xs font-normal opacity-70">تحميل مباشر لأجهزة Android · Direct Android download</p>
                 <p className="text-sm font-extrabold">تنزيل ملف APK</p>
+                <p className="text-[11px] font-normal opacity-70">{apkVersion} · {apkFileSizeAr} / {apkFileSizeEn}</p>
               </div>
             </a>
           </div>
