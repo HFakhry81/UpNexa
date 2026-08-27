@@ -133,7 +133,7 @@ export function FanniPage() {
     setSlide((s) => (s + 1) % SCREENSHOTS.length);
   };
 
-  const webAppUrl = import.meta.env.VITE_APP_URL || 'https://app.upnexa-eg.com';
+  const webAppUrl = `${(import.meta.env.VITE_APP_URL || 'https://app.upnexa-eg.com').replace(/\/$/, '')}/login`;
   const apkDownloadUrl = import.meta.env.VITE_APK_DOWNLOAD_URL || 'https://app.upnexa-eg.com/fanni.apk';
   const apkVersion = 'v1.0.0';
   const apkFileSizeAr = '100.3 ميجابايت';
