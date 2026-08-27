@@ -40,7 +40,18 @@ coverage/
 # 5. Project Backup & Artifacts (الملفات الاحتياطية)
 # ==========================================
 .migration-backup/
-artifacts/
+artifacts/*
+!artifacts/mobile/
+!artifacts/mobile/**
+artifacts/mobile/node_modules/
+artifacts/mobile/.expo/
+artifacts/mobile/dist/
+artifacts/mobile/dist-web/
+artifacts/mobile/static-build/
+artifacts/mobile/.env
+artifacts/mobile/google-services.json
+artifacts/mobile/sentry.properties
+artifacts/mobile/*.log
 
 # ==========================================
 # 6. Mobile & Expo (تطبيقات المحمول ومفاتيح التوقيع)
