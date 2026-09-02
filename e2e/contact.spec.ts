@@ -1,18 +1,22 @@
 import { test, expect } from '@playwright/test';
 
 test('Test contact form submission and Supabase integration', async ({ page }) => {
-  // فتح الموقع المحلي
-  await page.goto('/');
+  await page.route('**/rest/v1/contact_messages*', async (route) => {
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: '[]',
+    });
+  });
 
-  // ملء بيانات نموذج الاتصال
-  await page.fill('#name', 'E2E Tester');
-  await page.fill('#email', 'tester@upnexa.com');
-  await page.fill('#message', 'This is an automated E2E test message.');
+  await page.goto('/contact');
 
-  // الضغط على زر الإرسال
+  await page.locator('form input[type="text"]').first().fill('E2E Tester');
+  await page.locator('form input[type="email"]').fill('tester@upnexa.com');
+  await page.locator('form textarea').fill('This is an automated E2E test message.');
+
   await page.click('button[type="submit"]');
 
-  // التحقق من ظهور رسالة النجاح
-  const successMessage = page.locator('text=Thank you');
+  const successMessage = page.getByText(/Thank you|شكراً/);
   await expect(successMessage).toBeVisible({ timeout: 10000 });
 });

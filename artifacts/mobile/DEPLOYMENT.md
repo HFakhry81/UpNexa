@@ -20,7 +20,7 @@ pnpm --filter @workspace/mobile run build:web
 ```
 
 The deployable files are generated in `artifacts/mobile/dist-web/`.
-Upload the contents of that directory to `/var/www/fanni-web/` on the server. Keep `index.html`, `_expo/`, `assets/`, `favicon.ico`, and `metadata.json` directly under that directory.
+Upload the contents of that directory to `/var/www/fanni-web/` on the server. Keep `index.html`, `fanni.apk`, `_expo/`, `assets/`, `favicon.ico`, and `metadata.json` directly under that directory.
 
 Nginx must serve the directory and provide the Expo Router fallback:
 

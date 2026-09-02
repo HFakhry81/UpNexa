@@ -8,7 +8,7 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'pnpm --filter upnexa dev',
+    command: 'pnpm --filter @workspace/upnexa dev',
     port: 3000,
     reuseExistingServer: true,
   },

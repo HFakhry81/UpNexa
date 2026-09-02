@@ -92,6 +92,18 @@ function prepareDirectories(timestamp) {
     fs.mkdirSync(dir, { recursive: true });
   }
 
+  const apkSource = process.env.FANNI_APK_PATH
+    ? path.resolve(workspaceRoot, process.env.FANNI_APK_PATH)
+    : path.join(workspaceRoot, "artifacts", "upnexa", "public", "fanni.apk");
+  const apkTarget = path.join(staticBuild, "fanni.apk");
+
+  if (!fs.existsSync(apkSource)) {
+    throw new Error(`Fanni APK not found: ${apkSource}`);
+  }
+
+  fs.copyFileSync(apkSource, apkTarget);
+  console.log(`Copied Fanni APK (${fs.statSync(apkTarget).size} bytes)`);
+
   console.log("Build:", timestamp);
 }
 
