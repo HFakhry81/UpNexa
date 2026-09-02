@@ -1,4 +1,5 @@
 {
+    "npm.packageManager": "npm",
     "chat.tools.terminal.autoApprove": {
         "/^Push-Location 'C:\\\\Users\\\\Sam\\\\Desktop\\\\فني\\\\Fanni-main\\\\Fanni-main'; pnpm install --ignore-scripts; Pop-Location$/": {
             "approve": true,

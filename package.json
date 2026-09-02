@@ -3,12 +3,20 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
+    "dev:api": "pnpm --filter @workspace/api-server run dev",
+    "dev:web": "pnpm --filter @workspace/upnexa run dev",
+    "dev:local": "node ./scripts/run-workspace.mjs local all",
+    "dev:prod": "node ./scripts/run-workspace.mjs production all",
     "build": "pnpm --filter @workspace/upnexa run typecheck && pnpm --filter @workspace/upnexa run build",
     "build:all": "pnpm run typecheck && pnpm -r --if-present run build",
+    "build:release": "node ./scripts/build-release.mjs",
+    "export:safe": "node ./scripts/export-safe.mjs",
+    "setup:env": "node ./scripts/setup-env.mjs",
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
   },
   "private": true,
+  "packageManager": "pnpm@9.15.4",
   "dependencies": {
     "@replit/connectors-sdk": "^0.4.1"
   },
