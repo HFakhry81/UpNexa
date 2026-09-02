@@ -33,6 +33,7 @@ const MIME_TYPES = {
   ".ttf": "font/ttf",
   ".otf": "font/otf",
   ".map": "application/json",
+  ".apk": "application/vnd.android.package-archive",
 };
 
 function getAppName() {
