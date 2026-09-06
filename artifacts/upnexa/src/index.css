@@ -46,6 +46,20 @@
     @apply text-ink-100;
   }
 
+  .site-surface {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 72% 30% at 14% 0%, rgba(120, 107, 255, 0.16), transparent 70%),
+      radial-gradient(ellipse 58% 28% at 92% 18%, rgba(45, 212, 191, 0.1), transparent 72%),
+      linear-gradient(180deg, #fbfaff 0%, #f2f1fb 48%, #dedcf0 100%);
+  }
+
+  .dark .site-surface {
+    background:
+      radial-gradient(ellipse 75% 34% at 50% -4%, rgba(120, 107, 255, 0.2), transparent 72%),
+      linear-gradient(180deg, #12102f 0%, #1e175a 100%);
+  }
+
   ::selection {
     @apply bg-brand-600/25 text-ink-900;
   }
@@ -84,6 +98,34 @@
       linear-gradient(180deg, rgba(30, 24, 73, 0.2), transparent 38rem);
   }
 
+  :root:not(.dark) .home-page {
+    background:
+      radial-gradient(ellipse 70% 36% at 50% -4%, rgba(103, 87, 239, 0.2), transparent 72%),
+      radial-gradient(ellipse 45% 28% at 12% 38%, rgba(45, 212, 191, 0.1), transparent 72%),
+      linear-gradient(180deg, #faf9ff 0%, #eeecfb 34%, #dcd9ef 72%, #c9c5e2 100%);
+  }
+
+  :root:not(.dark) .homepage-hero::before {
+    background:
+      linear-gradient(90deg, transparent 0%, rgba(91, 77, 255, 0.08) 50%, transparent 100%),
+      radial-gradient(circle at 50% 12%, rgba(96, 86, 226, 0.14), transparent 34rem);
+  }
+
+  :root:not(.dark) .hero-grid {
+    background-image:
+      linear-gradient(rgba(91, 77, 255, 0.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91, 77, 255, 0.075) 1px, transparent 1px);
+  }
+
+  :root:not(.dark) .aurora-wrap {
+    opacity: 0;
+  }
+
+  :root:not(.dark) .enterprise-page .absolute[class*="rounded-full"][class*="border"] {
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
   .product-page-surface {
     background:
       radial-gradient(ellipse 70% 42% at 50% -8%, rgba(103, 87, 239, 0.2), transparent 72%),
@@ -94,6 +136,13 @@
     background:
       radial-gradient(ellipse 70% 42% at 50% -8%, rgba(103, 87, 239, 0.14), transparent 72%),
       linear-gradient(180deg, rgba(20, 16, 54, 0.24), transparent 34rem);
+  }
+
+  :root:not(.dark) .site-index-page {
+    background:
+      radial-gradient(ellipse 70% 42% at 50% -8%, rgba(103, 87, 239, 0.18), transparent 72%),
+      radial-gradient(ellipse 42% 26% at 88% 42%, rgba(45, 212, 191, 0.08), transparent 72%),
+      linear-gradient(180deg, #faf9ff 0%, #efedfb 45%, #dedbed 100%);
   }
 
   .site-index-title,
@@ -597,6 +646,110 @@
     border-width: 1px;
   }
 
+  .dark .app-navbar.glass {
+    background: rgba(17, 13, 42, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .fanni-page {
+    background:
+      radial-gradient(ellipse 58% 34% at 82% 4%, rgba(255, 159, 28, 0.2), transparent 72%),
+      radial-gradient(ellipse 48% 30% at 8% 58%, rgba(120, 107, 255, 0.12), transparent 72%),
+      linear-gradient(160deg, #fffaf2 0%, #ffefd9 42%, #e7e2f5 100%);
+    color: #24123a;
+  }
+  .dark .fanni-page {
+    background: linear-gradient(160deg, #0b0518 0%, #1a0b2e 40%, #2a124a 100%);
+    color: #ffffff;
+  }
+  .spendy-page {
+    background:
+      radial-gradient(ellipse 58% 34% at 86% 4%, rgba(16, 185, 129, 0.18), transparent 72%),
+      radial-gradient(ellipse 52% 32% at 6% 62%, rgba(59, 130, 246, 0.14), transparent 72%),
+      linear-gradient(160deg, #f1fff9 0%, #e4f4fb 46%, #dcdcf2 100%);
+    color: #102a43;
+  }
+  .dark .spendy-page {
+    background: linear-gradient(160deg, #060e1f 0%, #0a1628 45%, #0c1e3d 100%);
+    color: #ffffff;
+  }
+  :root:not(.dark) .fanni-page [class~="text-white"],
+  :root:not(.dark) .fanni-page [class~="text-white/70"],
+  :root:not(.dark) .fanni-page [class~="text-white/60"],
+  :root:not(.dark) .fanni-page [class~="text-white/50"],
+  :root:not(.dark) .fanni-page [class~="text-white/40"],
+  :root:not(.dark) .fanni-page [class~="text-white/35"],
+  :root:not(.dark) .fanni-page [class~="text-white/25"],
+  :root:not(.dark) .spendy-page [class~="text-white"],
+  :root:not(.dark) .spendy-page [class~="text-white/70"],
+  :root:not(.dark) .spendy-page [class~="text-white/60"],
+  :root:not(.dark) .spendy-page [class~="text-white/50"],
+  :root:not(.dark) .spendy-page [class~="text-white/40"],
+  :root:not(.dark) .spendy-page [class~="text-white/35"],
+  :root:not(.dark) .spendy-page [class~="text-white/25"] {
+    color: #1e293b;
+  }
+  :root:not(.dark) .fanni-page [class*="text-white"],
+  :root:not(.dark) .spendy-page [class*="text-white"] {
+    color: #243047;
+  }
+  :root:not(.dark) .fanni-page [class*="text-amber-300"],
+  :root:not(.dark) .fanni-page [class*="text-amber-400"] {
+    color: #b45309;
+  }
+  :root:not(.dark) .fanni-page [class*="text-cyan-200"] {
+    color: #0e7490;
+  }
+  :root:not(.dark) .spendy-page [class*="text-emerald-300"],
+  :root:not(.dark) .spendy-page [class*="text-emerald-400"] {
+    color: #047857;
+  }
+  :root:not(.dark) .spendy-page [class*="text-blue-300"],
+  :root:not(.dark) .spendy-page [class*="text-blue-400"] {
+    color: #1d4ed8;
+  }
+  :root:not(.dark) .fanni-page [class*="border-white/"],
+  :root:not(.dark) .spendy-page [class*="border-white/"] {
+    border-color: rgba(71, 85, 105, 0.18);
+  }
+  :root:not(.dark) .fanni-page [class*="bg-white/"],
+  :root:not(.dark) .spendy-page [class*="bg-white/"] {
+    background-color: rgba(255, 255, 255, 0.48);
+  }
+  :root:not(.dark) .fanni-page .backdrop-blur-sm,
+  :root:not(.dark) .spendy-page .backdrop-blur-sm {
+    box-shadow: 0 18px 45px -30px rgba(30, 41, 59, 0.35), inset 0 1px rgba(255, 255, 255, 0.8);
+  }
+  :root:not(.dark) .spendy-page a.inline-flex[style*="background"] {
+    color: #ffffff;
+  }
+  :root:not(.dark) .fanni-page [class*="shadow-"],
+  :root:not(.dark) .spendy-page [class*="shadow-"] {
+    box-shadow: 0 12px 30px -26px rgba(30, 41, 59, 0.45);
+  }
+  :root:not(.dark) .fanni-page [style*="box-shadow"],
+  :root:not(.dark) .spendy-page [style*="box-shadow"] {
+    box-shadow: 0 12px 30px -26px rgba(30, 41, 59, 0.45) !important;
+  }
+  :root:not(.dark) .fanni-page .hero-cta,
+  :root:not(.dark) .spendy-page a.inline-flex[style*="background"] {
+    box-shadow: 0 12px 28px -18px rgba(30, 41, 59, 0.32);
+  }
+  :root:not(.dark) .enterprise-page [class*="text-white"] {
+    color: #1e293b;
+  }
+  :root:not(.dark) .app-navbar [class~="text-white"],
+  :root:not(.dark) .app-navbar [class~="text-white/70"],
+  :root:not(.dark) .app-navbar [class~="text-white/60"],
+  :root:not(.dark) .app-navbar [class*="text-white"] {
+    color: #334155;
+  }
+  :root:not(.dark) .app-navbar .btn-primary {
+    color: #ffffff;
+  }
+
   /* Card — white on light; subtle glass panel on dark purple canvas */
   .card {
     @apply rounded-3xl border border-ink-200/80 bg-white shadow-soft transition-all duration-300;
@@ -755,6 +908,93 @@
     --service-canvas-start: #211208;
     --service-canvas-mid: #3a2110;
     --service-canvas-end: #523016;
+  }
+
+  :root:not(.dark) .enterprise-page {
+    color: #1e293b;
+    background:
+      radial-gradient(circle at 78% 5%, var(--service-accent-soft), transparent 30rem),
+      radial-gradient(ellipse 70% 42% at 50% -8%, rgba(103, 87, 239, 0.14), transparent 72%),
+      linear-gradient(160deg, var(--service-canvas-start) 0%, var(--service-canvas-mid) 48%, var(--service-canvas-end) 100%);
+  }
+
+  :root:not(.dark) .enterprise-page.service-theme-smart-cities {
+    --service-accent: #15803d;
+    --service-accent-soft: rgba(22, 163, 74, 0.11);
+    --service-accent-border: rgba(22, 163, 74, 0.28);
+    --service-canvas-start: #f5fff7;
+    --service-canvas-mid: #dff7eb;
+    --service-canvas-end: #c5e8dc;
+  }
+  :root:not(.dark) .enterprise-page.service-theme-infrastructure {
+    --service-accent: #0369a1;
+    --service-accent-soft: rgba(14, 165, 233, 0.1);
+    --service-accent-border: rgba(14, 165, 233, 0.28);
+    --service-canvas-start: #f3fbff;
+    --service-canvas-mid: #dceff9;
+    --service-canvas-end: #c5e0ec;
+  }
+  :root:not(.dark) .enterprise-page.service-theme-cybersecurity {
+    --service-accent: #be123c;
+    --service-accent-soft: rgba(244, 63, 94, 0.09);
+    --service-accent-border: rgba(244, 63, 94, 0.26);
+    --service-canvas-start: #fff5f6;
+    --service-canvas-mid: #f7dfe8;
+    --service-canvas-end: #eed0d9;
+  }
+  :root:not(.dark) .enterprise-page.service-theme-digital {
+    --service-accent: #7e22ce;
+    --service-accent-soft: rgba(168, 85, 247, 0.1);
+    --service-accent-border: rgba(168, 85, 247, 0.28);
+    --service-canvas-start: #fcf8ff;
+    --service-canvas-mid: #ece3fb;
+    --service-canvas-end: #d8d0eb;
+  }
+  :root:not(.dark) .enterprise-page.service-theme-training {
+    --service-accent: #b45309;
+    --service-accent-soft: rgba(245, 158, 11, 0.11);
+    --service-accent-border: rgba(245, 158, 11, 0.3);
+    --service-canvas-start: #fffdf1;
+    --service-canvas-mid: #f9edc9;
+    --service-canvas-end: #eadcae;
+  }
+
+  :root:not(.dark) .enterprise-page .text-white,
+  :root:not(.dark) .enterprise-page .text-slate-200 {
+    color: #1e293b;
+  }
+  :root:not(.dark) .enterprise-page .text-slate-500,
+  :root:not(.dark) .enterprise-page .text-slate-600 {
+    color: #64748b;
+  }
+  :root:not(.dark) .enterprise-page .text-emerald-300 {
+    color: #047857;
+  }
+  :root:not(.dark) .enterprise-page .service-panel {
+    border-color: rgba(100, 116, 139, 0.2);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.82));
+    box-shadow: 0 22px 60px -36px rgba(30, 41, 59, 0.38), inset 0 1px rgba(255, 255, 255, 0.9);
+  }
+  :root:not(.dark) .enterprise-page .service-grid {
+    background-image: linear-gradient(rgba(71, 85, 105, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(71, 85, 105, 0.055) 1px, transparent 1px);
+  }
+  :root:not(.dark) .enterprise-page .service-muted {
+    color: #475569;
+  }
+  :root:not(.dark) .enterprise-page .service-rule {
+    border-color: rgba(100, 116, 139, 0.2);
+  }
+  :root:not(.dark) .enterprise-page .service-metric {
+    background: rgba(255, 255, 255, 0.58);
+  }
+  :root:not(.dark) .enterprise-page .service-image-frame {
+    border-color: rgba(100, 116, 139, 0.2);
+    background: #f8fafc;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 25px 60px -34px rgba(30, 41, 59, 0.35);
+  }
+  :root:not(.dark) .enterprise-page .service-timeline-dot {
+    border-color: #f8fafc;
   }
   .enterprise-page .container-px { position: relative; z-index: 1; }
   .service-grid {

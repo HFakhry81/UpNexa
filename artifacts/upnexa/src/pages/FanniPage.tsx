@@ -141,8 +141,7 @@ export function FanniPage() {
 
   return (
     <div
-      className="min-h-screen"
-      style={{ background: 'linear-gradient(160deg, #0B0518 0%, #1A0B2E 40%, #2A124A 100%)' }}
+      className="fanni-page min-h-screen"
       dir="rtl"
     >
       {/* Ambient background orbs */}
