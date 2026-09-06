@@ -10,10 +10,10 @@ const PRODUCT_LINKS = [
 ];
 
 const SERVICE_LINKS = [
-  { slug: 'smart-cities', key: 'smartBuildings' as const },
   { slug: 'infrastructure', key: 'networks' as const },
   { slug: 'cybersecurity', key: 'cybersecurity' as const },
   { slug: 'digital-transformation', key: 'digitalTransform' as const },
+  { slug: 'smart-cities', key: 'smartBuildings' as const },
   { slug: 'training', key: 'training' as const },
 ];
 
@@ -91,7 +91,7 @@ export function Footer() {
               {COMING_SOON_LINKS.map((label) => (
                 <li key={label} className="flex items-center gap-2">
                   <span className="text-sm text-ink-500 dark:text-ink-400">{label}</span>
-                  <span className="chip py-0.5 text-[10px]">{t.footer.soon || 'Soon'}</span>
+                  <span className="chip py-0.5 text-[10px]">{t.footer.soon}</span>
                 </li>
               ))}
             </ul>

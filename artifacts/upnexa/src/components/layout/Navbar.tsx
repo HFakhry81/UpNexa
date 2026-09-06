@@ -18,6 +18,7 @@ import { Link, useLocation } from 'wouter';
 import { Logo } from '@/components/primitives/Logo';
 import { useLang } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
+import { SITE_ROUTES } from '@/constants/siteRoutes';
 
 const PRODUCT_ITEMS = [
   {
@@ -99,7 +100,7 @@ export function Navbar() {
 
         {isSubpage ? (
           <>
-            <nav className="hidden items-center gap-2 lg:flex" aria-label="Breadcrumb">
+            <nav className="hidden items-center gap-2 lg:flex" aria-label={t.ui.breadcrumb}>
               <Link
                 href="/"
                 className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
@@ -111,7 +112,7 @@ export function Navbar() {
             <div className="flex items-center gap-2">
               <button
                 onClick={toggleLang}
-                aria-label="Switch language"
+                aria-label={t.ui.switchLanguage}
                 className="flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/15"
               >
                 <Languages className="h-3.5 w-3.5" />
@@ -119,7 +120,7 @@ export function Navbar() {
               </button>
               <button
                 onClick={toggleTheme}
-                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                aria-label={`${t.ui.switchTheme} ${theme === 'dark' ? (isRTL ? 'الفاتح' : 'light') : (isRTL ? 'الداكن' : 'dark')}`}
                 className="grid h-9 w-9 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
               >
                 {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
@@ -129,14 +130,14 @@ export function Navbar() {
                 className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15 lg:hidden"
               >
                 {arrowBack}
-                {isRTL ? 'رجوع' : 'Back'}
+                {t.nav.back}
               </Link>
             </div>
           </>
         ) : (
           <>
             {/* Desktop nav */}
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+            <nav className="hidden items-center gap-1 lg:flex" aria-label={t.ui.primaryNav}>
               <Link
                 href="/"
                 className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-white/5 dark:hover:text-white"
@@ -243,7 +244,7 @@ export function Navbar() {
               </div>
 
               <Link
-                href="/about"
+                href={SITE_ROUTES.about}
                 className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-white/5 dark:hover:text-white"
               >
                 {t.nav.about}
@@ -260,7 +261,7 @@ export function Navbar() {
               {/* Language switcher */}
               <button
                 onClick={toggleLang}
-                aria-label="Switch language"
+                aria-label={t.ui.switchLanguage}
                 className="flex items-center gap-1 rounded-full border border-ink-200 px-3 py-2 text-xs font-bold text-ink-600 transition-colors hover:bg-ink-100 dark:border-white/20 dark:text-ink-300 dark:hover:bg-white/5"
               >
                 <Languages className="h-3.5 w-3.5" />
@@ -269,7 +270,7 @@ export function Navbar() {
 
               <button
                 onClick={toggleTheme}
-                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                aria-label={`${t.ui.switchTheme} ${theme === 'dark' ? (isRTL ? 'الفاتح' : 'light') : (isRTL ? 'الداكن' : 'dark')}`}
                 className="grid h-9 w-9 place-items-center rounded-full text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-white/5 dark:hover:text-white"
               >
                 {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
@@ -281,7 +282,7 @@ export function Navbar() {
 
               <button
                 onClick={() => setMobileOpen((v) => !v)}
-                aria-label="Toggle menu"
+                aria-label={t.ui.toggleMenu}
                 aria-expanded={mobileOpen}
                 className="grid h-9 w-9 place-items-center rounded-full text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5 lg:hidden"
               >
@@ -302,7 +303,7 @@ export function Navbar() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="glass mx-3 mt-2 overflow-hidden rounded-3xl p-3 shadow-soft lg:hidden"
-              aria-label="Mobile"
+              aria-label={t.ui.mobileNav}
             >
               <ul className="flex flex-col">
                 <li>
@@ -359,7 +360,7 @@ export function Navbar() {
                 ))}
                 <li className="mt-3">
                   <Link
-                    href="/about"
+                    href={SITE_ROUTES.about}
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5"
                   >

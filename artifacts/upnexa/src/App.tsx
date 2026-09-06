@@ -14,6 +14,7 @@ import { SpendyPage } from '@/pages/SpendyPage';
 import NotFound from '@/pages/not-found';
 import { useLang } from '@/context/LanguageContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { SITE_ROUTES } from '@/constants/siteRoutes';
 
 function ScrollToTop() {
   useEffect(() => {
@@ -52,6 +53,12 @@ function PageMeta() {
       descriptionEn: 'UpNexa services for smart buildings, infrastructure, cybersecurity, digital transformation, and training.',
     },
     '/about': {
+      ar: 'عن UpNexa',
+      en: 'About UpNexa',
+      descriptionAr: 'تعرف على قصة UpNexa ورسالتها ورؤيتها وقيمها في بناء برمجيات تتكيف مع الأعمال.',
+      descriptionEn: 'Learn about UpNexa, its mission, vision, and values for building adaptable software.',
+    },
+    '/about-us': {
       ar: 'عن UpNexa',
       en: 'About UpNexa',
       descriptionAr: 'تعرف على قصة UpNexa ورسالتها ورؤيتها وقيمها في بناء برمجيات تتكيف مع الأعمال.',
@@ -106,7 +113,8 @@ export default function App() {
           <Switch>
             <Route path="/" component={HomePage} />
             <Route path="/products" component={ProductsPage} />
-            <Route path="/about" component={AboutPage} />
+            <Route path={SITE_ROUTES.about} component={AboutPage} />
+            <Route path={SITE_ROUTES.aboutLegacy} component={AboutPage} />
             <Route path="/contact" component={ContactPage} />
             <Route path="/services" component={ServicesPage} />
             <Route path="/services/:slug">

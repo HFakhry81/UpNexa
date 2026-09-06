@@ -12,10 +12,10 @@ import { Link } from 'wouter';
 import { useLang } from '@/context/LanguageContext';
 
 const SERVICES = [
-  { slug: 'smart-cities', key: 'smartBuildings' as const, icon: Building2, tone: 'from-emerald-500/15 to-teal-500/5' },
   { slug: 'infrastructure', key: 'networks' as const, icon: Network, tone: 'from-indigo-500/15 to-blue-500/5' },
   { slug: 'cybersecurity', key: 'cybersecurity' as const, icon: ShieldCheck, tone: 'from-cyan-500/15 to-indigo-500/5' },
   { slug: 'digital-transformation', key: 'digitalTransform' as const, icon: Workflow, tone: 'from-purple-500/15 to-fuchsia-500/5' },
+  { slug: 'smart-cities', key: 'smartBuildings' as const, icon: Building2, tone: 'from-emerald-500/15 to-teal-500/5' },
   { slug: 'training', key: 'training' as const, icon: GraduationCap, tone: 'from-amber-500/15 to-orange-500/5' },
 ];
 

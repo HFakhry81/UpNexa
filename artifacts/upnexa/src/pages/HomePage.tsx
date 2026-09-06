@@ -25,26 +25,26 @@ import {
 import { useLang } from '@/context/LanguageContext';
 
 const SERVICE_KEYS = [
-  'smartBuildings',
   'networks',
   'cybersecurity',
   'digitalTransform',
+  'smartBuildings',
   'training',
 ] as const;
 
 const SERVICE_ICONS = [
-  Building2,
   Network,
   ShieldCheck,
   Workflow,
+  Building2,
   GraduationCap,
 ];
 
 const SERVICE_SLUGS = [
-  'smart-cities',
   'infrastructure',
   'cybersecurity',
   'digital-transformation',
+  'smart-cities',
   'training',
 ];
 
@@ -52,6 +52,7 @@ const TRUST_STATS = [
   { icon: Star, key: 'stat1', labelKey: 'stat1label' },
   { icon: Shield, key: 'stat2', labelKey: 'stat2label' },
   { icon: Clock, key: 'stat3', labelKey: 'stat3label' },
+  { icon: Users, key: 'stat4', labelKey: 'stat4label' },
 ] as const;
 
 export function HomePage() {
@@ -295,7 +296,7 @@ export function HomePage() {
               </h2>
               <p className="mt-3 text-ink-500 dark:text-ink-400">{t.trust.desc}</p>
             </div>
-            <div className="mt-10 grid gap-8 sm:grid-cols-3">
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {TRUST_STATS.map((stat, i) => (
                 <motion.div
                   key={stat.key}

@@ -21,6 +21,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Footer } from '@/components/layout/Footer';
+import { useLang } from '@/context/LanguageContext';
 
 /* ─── Feature cards ────────────────────────────────── */
 const FEATURES = [
@@ -53,6 +54,12 @@ const FEATURES = [
     desc: 'اتنبّه قبل ما تزيد عن الميزانية — مش بعدها. إشعارات ذكية تحافظ على مصاريفك في المسار الصح.',
   },
 ];
+const FEATURES_EN = [
+  { icon: BarChart3, color: 'from-emerald-500/20 to-teal-500/10', iconBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25', title: 'Smart expense tracking', desc: 'Every transaction is categorized automatically so you can see where your money goes in real time.' },
+  { icon: Target, color: 'from-blue-500/20 to-indigo-500/10', iconBg: 'bg-blue-500/15 text-blue-400 border-blue-500/25', title: 'Smart budgets', desc: 'Set spending limits by category while Spendy adapts to your habits and lifestyle.' },
+  { icon: TrendingUp, color: 'from-violet-500/20 to-purple-500/10', iconBg: 'bg-violet-500/15 text-violet-400 border-violet-500/25', title: 'Deeper financial insight', desc: 'Monthly trends, saving opportunities, and spending anomalies surface automatically.' },
+  { icon: Bell, color: 'from-amber-500/15 to-orange-500/10', iconBg: 'bg-amber-500/15 text-amber-400 border-amber-500/25', title: 'Proactive alerts', desc: 'Get warned before you exceed a budget, not after, with alerts that keep spending on track.' },
+];
 
 /* ─── Spending categories ─────────────────────────── */
 const CATEGORIES = [
@@ -61,6 +68,13 @@ const CATEGORIES = [
   { icon: Car,         label: 'مواصلات',      pct: 16, color: '#8B5CF6', amount: '٥٨٢ ج'   },
   { icon: Coffee,      label: 'أكل ومشروبات', pct: 12, color: '#F59E0B', amount: '٤٣٧ ج'   },
   { icon: Zap,         label: 'فواتير',       pct: 10, color: '#EC4899', amount: '٣٦٤ ج'   },
+];
+const CATEGORIES_EN = [
+  { icon: ShoppingBag, label: 'Shopping', pct: 34, color: '#3B82F6', amount: '1,240 EGP' },
+  { icon: Home, label: 'Housing', pct: 28, color: '#10B981', amount: '1,020 EGP' },
+  { icon: Car, label: 'Transport', pct: 16, color: '#8B5CF6', amount: '582 EGP' },
+  { icon: Coffee, label: 'Food and drinks', pct: 12, color: '#F59E0B', amount: '437 EGP' },
+  { icon: Zap, label: 'Bills', pct: 10, color: '#EC4899', amount: '364 EGP' },
 ];
 
 /* ─── How it works ────────────────────────────────── */
@@ -84,6 +98,11 @@ const STEPS = [
     desc: 'حدد أهداف ادخار وميزانيات. Spendy بيتابع التقدم ويقولك امتى تعدّل — بوضوح تام، من غير تعقيد.',
   },
 ];
+const STEPS_EN = [
+  { n: '01', icon: Smartphone, title: 'Connect your accounts', desc: 'Connect your bank, cards, and wallets in seconds. Spendy reads transactions securely and always read-only.' },
+  { n: '02', icon: PieChart, title: 'Understand your spending', desc: 'Transactions are categorized automatically and the dashboard updates in real time.' },
+  { n: '03', icon: Target, title: 'Reach your financial goals', desc: 'Set saving goals and budgets. Spendy tracks progress and shows you when to adjust.' },
+];
 
 /* ─── Trust badges ────────────────────────────────── */
 const BADGES = [
@@ -91,6 +110,12 @@ const BADGES = [
   { icon: RefreshCw,  label: 'مزامنة فورية',    sub: 'تحديثات لحظية' },
   { icon: BarChart3,  label: 'تحليلات ذكية',    sub: 'مدعومة بالذكاء الاصطناعي' },
   { icon: Smartphone, label: 'iOS و Android',   sub: 'متاح على المنصتين' },
+];
+const BADGES_EN = [
+  { icon: Shield, label: 'Bank-grade security', sub: '256-bit encryption' },
+  { icon: RefreshCw, label: 'Instant sync', sub: 'Live updates' },
+  { icon: BarChart3, label: 'Smart analytics', sub: 'AI-powered insight' },
+  { icon: Smartphone, label: 'iOS and Android', sub: 'Available on both' },
 ];
 
 /* ─── Recent transactions ─────────────────────────── */
@@ -100,6 +125,13 @@ const TRANSACTIONS = [
   { icon: TrendingUp,  label: 'راتب',     sub: 'دخل',          amount: '+٣٬٢٠٠ ج', color: 'text-emerald-400', dir: 'in' },
   { icon: Home,        label: 'إيجار',    sub: 'سكن',          amount: '-١٬٠٢٠ ج', color: 'text-red-400',    dir: 'out' },
   { icon: Car,         label: 'Uber',      sub: 'مواصلات',      amount: '-١٢٫٨٠ ج', color: 'text-red-400',    dir: 'out' },
+];
+const TRANSACTIONS_EN = [
+  { icon: ShoppingBag, label: 'Shopping', sub: 'Shopping', amount: '-84.50 EGP', color: 'text-red-400', dir: 'out' },
+  { icon: Coffee, label: 'Coffee shop', sub: 'Food and drinks', amount: '-6.20 EGP', color: 'text-red-400', dir: 'out' },
+  { icon: TrendingUp, label: 'Salary', sub: 'Income', amount: '+3,200 EGP', color: 'text-emerald-400', dir: 'in' },
+  { icon: Home, label: 'Rent', sub: 'Housing', amount: '-1,020 EGP', color: 'text-red-400', dir: 'out' },
+  { icon: Car, label: 'Ride', sub: 'Transport', amount: '-12.80 EGP', color: 'text-red-400', dir: 'out' },
 ];
 
 /* ─── Value checklist ─────────────────────────────── */
@@ -113,9 +145,39 @@ const CHECKLIST = [
   'بنية بيانات صفرية المعرفة',
   'دعم متعدد العملات',
 ];
+const CHECKLIST_EN = [
+  'Automatic transaction import from 10,000+ banks', 'Custom categories and personal spending rules', 'Daily, weekly, and monthly reports', 'Saving goals with progress tracking',
+  'Shared budgets for couples and families', 'Export to CSV, PDF, or spreadsheets', 'Zero-knowledge data architecture', 'Multi-currency support',
+];
 
 /* ─── Component ───────────────────────────────────── */
 export function SpendyPage() {
+  const { lang, isRTL } = useLang();
+  const copy = lang === 'ar' ? {
+    subtitle: 'الشؤون المالية الشخصية', eyebrow: 'مالك، بوضوح تام',
+    headlineLead: 'اعرف بالضبط', headlineAccent: 'فين بتروح', headlineEnd: 'فلوسك.',
+    intro: 'Spendy بيحوّل معاملاتك اليومية لرؤية واضحة وقابلة للتنفيذ. ميزانيات تتكيّف، تقارير تهم، وتنبيهات بتساعدك فعلاً.',
+    earlyAccess: 'احجز وصولك المبكر', how: 'شوف كيف يشتغل', features: 'المميزات', featuresTitle: 'كل اللي تحتاجه عشان', featuresEnd: 'تتحكم في فلوسك.',
+    howTitle: 'كيف يشتغل', ready: 'جاهز في دقائق.', simple: 'لا إدخال يدوي. لا جداول. لا تعقيد.',
+    transactions: 'المعاملات الأخيرة', transparency: 'شفافية كاملة', counted: 'كل جنيه محسوب.',
+    checklistTitle: 'كل شيء في تطبيق واحد.', checklistDesc: 'لا باقة مدفوعة مطلوبة للمميزات اللي بتهم فعلاً.',
+    cta: 'مستعد تتحكم في مصاريفك؟', ctaDesc: 'انضم لقائمة الوصول المبكر — مجاناً على iOS و Android.', download: 'تحميل من', rights: 'جميع الحقوق محفوظة. مُطوَّر بواسطة UpNexa.',
+  } : {
+    subtitle: 'Personal finance', eyebrow: 'Own your money, clearly',
+    headlineLead: 'Know exactly', headlineAccent: 'where your', headlineEnd: 'money goes.',
+    intro: 'Spendy turns everyday transactions into clear, actionable insight. Adaptive budgets, useful reports, and alerts that help you act.',
+    earlyAccess: 'Reserve early access', how: 'See how it works', features: 'FEATURES', featuresTitle: 'Everything you need to', featuresEnd: 'control your money.',
+    howTitle: 'HOW IT WORKS', ready: 'Ready in minutes.', simple: 'No manual entry. No spreadsheets. No complexity.',
+    transactions: 'Recent transactions', transparency: 'FULL TRANSPARENCY', counted: 'Every pound accounted for.',
+    checklistTitle: 'Everything in one app.', checklistDesc: 'No paid plan required for the features that matter.',
+    cta: 'Ready to take control of your spending?', ctaDesc: 'Join early access — free on iOS and Android.', download: 'Download from', rights: 'All rights reserved. Developed by UpNexa.',
+  };
+  const features = isRTL ? FEATURES : FEATURES_EN;
+  const categories = isRTL ? CATEGORIES : CATEGORIES_EN;
+  const steps = isRTL ? STEPS : STEPS_EN;
+  const badges = isRTL ? BADGES : BADGES_EN;
+  const transactions = isRTL ? TRANSACTIONS : TRANSACTIONS_EN;
+  const checklist = isRTL ? CHECKLIST : CHECKLIST_EN;
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, []);
@@ -123,7 +185,7 @@ export function SpendyPage() {
   return (
     <div
       className="spendy-page min-h-screen"
-      dir="rtl"
+      dir={isRTL ? 'rtl' : 'ltr'}
     >
       {/* ── Ambient orbs ── */}
       <div className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
@@ -165,32 +227,31 @@ export function SpendyPage() {
                 </div>
                 <div>
                   <p className="font-cairo text-2xl font-extrabold leading-tight text-white">Spendy</p>
-                  <p className="font-cairo text-sm text-emerald-400/80">الشؤون المالية الشخصية</p>
+                  <p className="font-cairo text-sm text-emerald-400/80">{copy.subtitle}</p>
                 </div>
               </div>
 
               {/* Eyebrow */}
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-emerald-400">
                 <Sparkles className="h-3 w-3" />
-                مالك، بوضوح تام
+                {copy.eyebrow}
               </span>
 
               {/* Headline */}
               <h1 className="product-detail-title font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">
-                اعرف بالضبط{' '}
+                {copy.headlineLead}{' '}
                 <br />
                 <span
                   className="inline-block"
                   style={{ background: 'linear-gradient(90deg, #10B981, #3B82F6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
                 >
-                  فين بتروح
+                  {copy.headlineAccent}
                 </span>
-                {' '}فلوسك.
+                {' '}{copy.headlineEnd}
               </h1>
 
               <p className="font-cairo mt-5 max-w-lg text-lg leading-relaxed text-white/60">
-                Spendy بيحوّل معاملاتك اليومية لرؤية واضحة وقابلة للتنفيذ.
-                ميزانيات تتكيّف، تقارير تهم، وتنبيهات بتساعدك فعلاً.
+                {copy.intro}
               </p>
 
               {/* CTAs */}
@@ -204,14 +265,14 @@ export function SpendyPage() {
                   }}
                 >
                   <Smartphone className="h-4 w-4" />
-                  احجز وصولك المبكر
+                  {copy.earlyAccess}
                 </a>
                 <a
                   href="#كيف-يعمل"
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10"
                 >
                   <BarChart3 className="h-4 w-4 text-emerald-400" />
-                  شوف كيف يشتغل
+                  {copy.how}
                 </a>
               </div>
             </motion.div>
@@ -235,38 +296,38 @@ export function SpendyPage() {
                 {/* Dashboard header */}
                 <div className="mb-5 flex items-center justify-between">
                   <div>
-                    <p className="font-cairo text-xs font-semibold uppercase tracking-wider text-white/40">نظرة شهرية</p>
-                    <p className="font-cairo mt-0.5 text-2xl font-extrabold text-white">أغسطس ٢٠٢٦</p>
+                    <p className="font-cairo text-xs font-semibold uppercase tracking-wider text-white/40">{lang === 'ar' ? 'نظرة شهرية' : 'Monthly overview'}</p>
+                    <p className="font-cairo mt-0.5 text-2xl font-extrabold text-white">{lang === 'ar' ? 'أغسطس ٢٠٢٦' : 'August 2026'}</p>
                   </div>
                   <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-400">
-                    ↑ وفّرت ١٢٪
+                    {lang === 'ar' ? '↑ وفّرت ١٢٪' : '↑ Saved 12%'}
                   </div>
                 </div>
 
                 {/* Balance row */}
                 <div className="mb-5 grid grid-cols-2 gap-3">
                   <div className="rounded-2xl border border-white/[0.06] bg-white/[0.04] p-4">
-                    <p className="font-cairo text-xs text-white/40">إجمالي الدخل</p>
+                    <p className="font-cairo text-xs text-white/40">{lang === 'ar' ? 'إجمالي الدخل' : 'Total income'}</p>
                     <p className="font-cairo mt-1 text-xl font-extrabold text-emerald-400">٣٬٦٤٠ ج</p>
                     <div className="mt-1 flex items-center gap-1 text-xs text-emerald-400/70">
                       <ArrowDownLeft className="h-3 w-3" />
-                      +٢٤٠ ج عن الشهر اللي فات
+                      {lang === 'ar' ? '+٢٤٠ ج عن الشهر اللي فات' : '+240 EGP vs last month'}
                     </div>
                   </div>
                   <div className="rounded-2xl border border-white/[0.06] bg-white/[0.04] p-4">
-                    <p className="font-cairo text-xs text-white/40">إجمالي المصاريف</p>
+                    <p className="font-cairo text-xs text-white/40">{lang === 'ar' ? 'إجمالي المصاريف' : 'Total spending'}</p>
                     <p className="font-cairo mt-1 text-xl font-extrabold text-white">٢٬٦٤٠ ج</p>
                     <div className="mt-1 flex items-center gap-1 text-xs text-red-400/70">
                       <ArrowUpRight className="h-3 w-3" />
-                      -١٨٠ ج عن الشهر اللي فات
+                      {lang === 'ar' ? '-١٨٠ ج عن الشهر اللي فات' : '-180 EGP vs last month'}
                     </div>
                   </div>
                 </div>
 
                 {/* Category bars */}
-                <p className="font-cairo mb-3 text-xs font-semibold uppercase tracking-wider text-white/40">توزيع المصاريف</p>
+                <p className="font-cairo mb-3 text-xs font-semibold uppercase tracking-wider text-white/40">{lang === 'ar' ? 'توزيع المصاريف' : 'Spending breakdown'}</p>
                 <div className="space-y-2.5">
-                  {CATEGORIES.map((cat, i) => (
+                  {categories.map((cat, i) => (
                     <motion.div
                       key={cat.label}
                       initial={{ opacity: 0, x: 16 }}
@@ -302,7 +363,7 @@ export function SpendyPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Target className="h-4 w-4 text-emerald-400" />
-                      <p className="font-cairo text-xs font-semibold text-white/70">هدف الادخار — إجازة ٢٠٢٧</p>
+                      <p className="font-cairo text-xs font-semibold text-white/70">{lang === 'ar' ? 'هدف الادخار — إجازة ٢٠٢٧' : 'Savings goal — 2027 trip'}</p>
                     </div>
                     <p className="text-xs font-bold text-emerald-400">٦٨٪</p>
                   </div>
@@ -315,7 +376,7 @@ export function SpendyPage() {
                       transition={{ delay: 0.9, duration: 0.8, ease: 'easeOut' }}
                     />
                   </div>
-                  <p className="font-cairo mt-1.5 text-xs text-white/35">وفّرت ٢٬٠٤٠ ج من هدف ٣٬٠٠٠ ج</p>
+                  <p className="font-cairo mt-1.5 text-xs text-white/35">{lang === 'ar' ? 'وفّرت ٢٬٠٤٠ ج من هدف ٣٬٠٠٠ ج' : 'Saved 2,040 EGP of a 3,000 EGP goal'}</p>
                 </div>
               </div>
 
@@ -332,8 +393,8 @@ export function SpendyPage() {
                     <Bell className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="font-cairo text-xs font-bold text-white">تنبيه ميزانية</p>
-                    <p className="font-cairo text-xs text-white/50">التسوق ٨٥٪ من الحد</p>
+                    <p className="font-cairo text-xs font-bold text-white">{lang === 'ar' ? 'تنبيه ميزانية' : 'Budget alert'}</p>
+                    <p className="font-cairo text-xs text-white/50">{lang === 'ar' ? 'التسوق ٨٥٪ من الحد' : 'Shopping is at 85% of its limit'}</p>
                   </div>
                 </div>
               </motion.div>
@@ -349,8 +410,8 @@ export function SpendyPage() {
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-4 w-4 text-emerald-400" />
                   <div>
-                    <p className="font-cairo text-xs font-bold text-emerald-400">وفّرت ١٬٠٠٠ ج</p>
-                    <p className="font-cairo text-xs text-white/50">الشهر ده</p>
+                    <p className="font-cairo text-xs font-bold text-emerald-400">{lang === 'ar' ? 'وفّرت ١٬٠٠٠ ج' : 'Saved 1,000 EGP'}</p>
+                    <p className="font-cairo text-xs text-white/50">{lang === 'ar' ? 'الشهر ده' : 'This month'}</p>
                   </div>
                 </div>
               </motion.div>
@@ -361,7 +422,7 @@ export function SpendyPage() {
         {/* ── Trust badges ── */}
         <section className="mx-auto max-w-6xl px-5 pb-16 md:px-12">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {BADGES.map((b, i) => (
+            {badges.map((b, i) => (
               <motion.div
                 key={b.label}
                 initial={{ opacity: 0, y: 16 }}
@@ -383,13 +444,13 @@ export function SpendyPage() {
         {/* ── Features ── */}
         <section className="mx-auto max-w-6xl px-5 pb-20 md:px-12">
           <div className="mb-10 max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">المميزات</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">{copy.features}</p>
             <p className="font-cairo mt-2 text-3xl font-black text-white md:text-4xl">
-              كل اللي تحتاجه عشان<br />تتحكم في فلوسك.
+              {copy.featuresTitle}<br />{copy.featuresEnd}
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
-            {FEATURES.map((f, i) => (
+            {features.map((f, i) => (
               <motion.div
                 key={f.title}
                 initial={{ opacity: 0, y: 20 }}
@@ -416,12 +477,12 @@ export function SpendyPage() {
         {/* ── How it works ── */}
         <section id="كيف-يعمل" className="mx-auto max-w-6xl px-5 pb-20 md:px-12">
           <div className="mb-12 text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">كيف يشتغل</p>
-            <p className="font-cairo mt-2 text-3xl font-black text-white md:text-4xl">جاهز في دقائق.</p>
-            <p className="font-cairo mt-3 text-white/50">لا إدخال يدوي. لا جداول. لا تعقيد.</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">{copy.howTitle}</p>
+            <p className="font-cairo mt-2 text-3xl font-black text-white md:text-4xl">{copy.ready}</p>
+            <p className="font-cairo mt-3 text-white/50">{copy.simple}</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
-            {STEPS.map((step, i) => (
+            {steps.map((step, i) => (
               <motion.div
                 key={step.n}
                 initial={{ opacity: 0, y: 24 }}
@@ -466,11 +527,11 @@ export function SpendyPage() {
               style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)' }}
             >
               <div className="flex items-center justify-between border-b border-white/[0.06] px-6 py-4">
-                <p className="font-cairo font-bold text-white">المعاملات الأخيرة</p>
-                <span className="rounded-full bg-white/[0.06] px-3 py-1 text-xs text-white/40">أغسطس ٢٠٢٦</span>
+                <p className="font-cairo font-bold text-white">{copy.transactions}</p>
+                <span className="rounded-full bg-white/[0.06] px-3 py-1 text-xs text-white/40">{lang === 'ar' ? 'أغسطس ٢٠٢٦' : 'August 2026'}</span>
               </div>
               <ul className="divide-y divide-white/[0.04]">
-                {TRANSACTIONS.map((tx, i) => (
+                {transactions.map((tx, i) => (
                   <motion.li
                     key={tx.label + i}
                     initial={{ opacity: 0, x: 12 }}
@@ -500,9 +561,9 @@ export function SpendyPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">شفافية كاملة</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">{copy.transparency}</p>
               <p className="font-cairo mt-2 text-3xl font-black text-white md:text-4xl">
-                كل جنيه<br />محسوب.
+                {copy.counted}
               </p>
               <p className="font-cairo mt-4 leading-relaxed text-white/55">
                 Spendy بيجيب المعاملات من كل حساباتك في الوقت الفعلي.
@@ -510,7 +571,7 @@ export function SpendyPage() {
                 قصتك المالية، دايماً محدّثة.
               </p>
               <ul className="mt-6 space-y-3">
-                {['تصنيف تلقائي للمعاملات', 'إشعارات فورية', 'اكتشاف المدفوعات المتكررة', 'تقسيم المصاريف مع الآخرين'].map((item) => (
+                {(isRTL ? ['تصنيف تلقائي للمعاملات', 'إشعارات فورية', 'اكتشاف المدفوعات المتكررة', 'تقسيم المصاريف مع الآخرين'] : ['Automatic transaction categories', 'Instant alerts', 'Recurring payment detection', 'Split spending with others']).map((item) => (
                   <li key={item} className="flex items-center gap-2.5 text-sm text-white/70">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                     <span className="font-cairo">{item}</span>
@@ -531,11 +592,11 @@ export function SpendyPage() {
             }}
           >
             <div className="mb-8 text-center">
-              <p className="font-cairo text-2xl font-black text-white md:text-3xl">كل شيء في تطبيق واحد.</p>
-              <p className="font-cairo mt-2 text-sm text-white/45">لا باقة مدفوعة مطلوبة للمميزات اللي بتهم فعلاً.</p>
+              <p className="font-cairo text-2xl font-black text-white md:text-3xl">{copy.checklistTitle}</p>
+              <p className="font-cairo mt-2 text-sm text-white/45">{copy.checklistDesc}</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {CHECKLIST.map((item) => (
+              {checklist.map((item) => (
                 <div key={item} className="flex items-start gap-2.5 text-sm text-white/65">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <span className="font-cairo">{item}</span>
@@ -559,10 +620,10 @@ export function SpendyPage() {
             style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.07), 0 0 80px -20px rgba(16,185,129,0.25)' }}
           />
           <p className="font-cairo relative text-3xl font-black text-white md:text-4xl lg:text-5xl">
-            مستعد تتحكم<br />في مصاريفك؟
+            {copy.cta}
           </p>
           <p className="font-cairo relative mt-3 text-base text-white/50">
-            انضم لقائمة الوصول المبكر — مجاناً على iOS و Android عند الإطلاق.
+            {copy.ctaDesc}
           </p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-4">
             {/* App Store */}
@@ -576,7 +637,7 @@ export function SpendyPage() {
                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
               </svg>
               <div className="text-right">
-                <p className="text-xs font-normal opacity-60">تحميل من</p>
+                <p className="text-xs font-normal opacity-60">{copy.download}</p>
                 <p className="text-sm font-extrabold">App Store</p>
               </div>
             </a>
@@ -595,13 +656,13 @@ export function SpendyPage() {
                 <path d="M3.18 23.76c.37.21.8.22 1.21.04l13.1-7.57-2.86-2.86-11.45 10.39zM.64 1.27C.24 1.7 0 2.35 0 3.19v17.62c0 .84.24 1.49.64 1.92l.1.1 9.87-9.87v-.23L.74 1.17l-.1.1zM20.65 10.48l-2.77-1.6-3.15 3.15 3.15 3.15 2.78-1.61c.79-.46.79-1.63-.01-2.09zM4.39.2L17.49 7.77l-2.86 2.86-3.15-3.15L14.63 6l-2.86-2.86L4.39.2z" />
               </svg>
               <div className="text-right">
-                <p className="text-xs font-normal opacity-80">تحميل من</p>
+                <p className="text-xs font-normal opacity-80">{copy.download}</p>
                 <p className="text-sm font-extrabold">Google Play</p>
               </div>
             </a>
           </div>
           <p className="font-cairo relative mt-6 text-xs text-white/25">
-            © ٢٠٢٦ Spendy — جميع الحقوق محفوظة. مُطوَّر بواسطة UpNexa.
+            © 2026 Spendy — {copy.rights}
           </p>
         </section>
 
