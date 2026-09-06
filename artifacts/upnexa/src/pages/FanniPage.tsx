@@ -343,7 +343,8 @@ export function FanniPage() {
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
-                      <span className="text-xs font-bold text-white uppercase tracking-wider font-cairo">فني متاح الآن</span>
+                      {/* تم تغيير لون النص هنا ليكون مطابقاً للون الخلفية الداكنة */}
+                      <span className="text-xs font-bold text-[#0B0518] uppercase tracking-wider font-cairo">فني متاح الآن</span>
                     </div>
                   </motion.div>
 
@@ -611,4 +612,9 @@ export function FanniPage() {
       </div>
 
       {/* Footer */}
-      <div cl
+      <div className="border-t border-white/[0.06]">
+        <Footer />
+      </div>
+    </div>
+  );
+}
