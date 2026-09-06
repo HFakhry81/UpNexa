@@ -347,7 +347,7 @@ function TrainingSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
     <section className="container-px py-20 sm:py-28">
       <Reveal className="mb-10 max-w-2xl">
          <p className="service-kicker text-xs font-bold">{ui.skillRoadmap}</p>
-        <h2 className="mt-3 text-3xl font-black leading-[1.3] tracking-tight text-white sm:text-5xl">مسار واضح من المعرفة إلى القدرة</h2>
+        <h2 className="mt-3 text-3xl font-black leading-[1.3] tracking-tight text-white sm:text-5xl">{ui.trainingRoadmap}</h2>
         <p className="service-muted mt-4 leading-8">{detail.intro}</p>
       </Reveal>
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
@@ -386,7 +386,7 @@ export function ServicePage({ slug }: { slug?: string }) {
   const detailKey = slug ? DETAIL_KEY[slug] : undefined;
   const detail = detailKey ? t.serviceDetails[detailKey as keyof typeof t.serviceDetails] : undefined;
   if (!entry || !detail) {
-    return <main className="pt-40 text-center"><p className="text-2xl font-bold text-ink-900 dark:text-white">404</p><Link href="/" className="mt-4 inline-block text-brand-700 dark:text-brand-300" data-testid="link-service-not-found">{isRTL ? 'العودة للرئيسية' : 'Back home'}</Link></main>;
+    return <main className="pt-40 text-center"><p className="text-2xl font-bold text-ink-900 dark:text-white">404</p><Link href="/" className="mt-4 inline-block text-brand-700 dark:text-brand-300" data-testid="link-service-not-found">{t.ui.backHome}</Link></main>;
   }
 
   const Icon = entry.icon;

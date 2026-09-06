@@ -214,7 +214,7 @@ export function ContactPage() {
                       <Globe className="h-5 w-5" />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-ink-900 dark:text-white">Online-first</p>
+                      <p className="text-sm font-semibold text-ink-900 dark:text-white">{t.ui.onlineFirst}</p>
                       <p className="text-sm text-ink-500 dark:text-ink-400">UpNexa · 2026</p>
                     </div>
                   </div>
