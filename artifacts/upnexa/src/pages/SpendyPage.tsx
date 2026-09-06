@@ -122,9 +122,8 @@ export function SpendyPage() {
 
   return (
     <div
-      className="min-h-screen"
+      className="spendy-page min-h-screen"
       dir="rtl"
-      style={{ background: 'linear-gradient(160deg, #060E1F 0%, #0A1628 45%, #0C1E3D 100%)' }}
     >
       {/* ── Ambient orbs ── */}
       <div className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">

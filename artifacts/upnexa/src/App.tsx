@@ -22,6 +22,13 @@ function ScrollToTop() {
   return null;
 }
 
+function SiteSurface({ children }: { children: React.ReactNode }) {
+  const [location] = useLocation();
+  const isFanniTermsPage = location.startsWith('/products/fanni/');
+
+  return <div className={isFanniTermsPage ? undefined : 'site-surface'}>{children}</div>;
+}
+
 function PageMeta() {
   const { lang, t } = useLang();
   const [location] = useLocation();
@@ -94,21 +101,23 @@ export default function App() {
       <Router base={base}>
         <PageMeta />
         <ScrollToTop />
-        <Navbar />
-        <Switch>
-          <Route path="/" component={HomePage} />
-          <Route path="/products" component={ProductsPage} />
-          <Route path="/about" component={AboutPage} />
-          <Route path="/contact" component={ContactPage} />
-          <Route path="/services" component={ServicesPage} />
-          <Route path="/services/:slug">
-            {(params) => <ServicePage slug={params.slug} />}
-          </Route>
-          <Route path="/products/fanni" component={FanniPage} />
-          <Route path="/products/spendy" component={SpendyPage} />
-          <Route component={NotFound} />
-        </Switch>
-        <Footer />
+        <SiteSurface>
+          <Navbar />
+          <Switch>
+            <Route path="/" component={HomePage} />
+            <Route path="/products" component={ProductsPage} />
+            <Route path="/about" component={AboutPage} />
+            <Route path="/contact" component={ContactPage} />
+            <Route path="/services" component={ServicesPage} />
+            <Route path="/services/:slug">
+              {(params) => <ServicePage slug={params.slug} />}
+            </Route>
+            <Route path="/products/fanni" component={FanniPage} />
+            <Route path="/products/spendy" component={SpendyPage} />
+            <Route component={NotFound} />
+          </Switch>
+          <Footer />
+        </SiteSurface>
       </Router>
     </ThemeProvider>
   );
