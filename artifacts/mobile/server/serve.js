@@ -1,12 +1,12 @@
-/**
+﻿/**
  * Standalone production server for Expo static builds.
  *
  * Serves the output of build.js (static-build/) with two special routes:
- * - GET / or /manifest with expo-platform header → platform manifest JSON
- * - GET / without expo-platform → landing page HTML
+ * - GET / or /manifest with expo-platform header â†’ platform manifest JSON
+ * - GET / without expo-platform â†’ landing page HTML
  * Everything else falls through to static file serving from ./static-build/.
  *
- * Zero external dependencies — uses only Node.js built-ins (http, fs, path).
+ * Zero external dependencies â€” uses only Node.js built-ins (http, fs, path).
  */
 
 const http = require("http");
@@ -130,7 +130,7 @@ const server = http.createServer((req, res) => {
   serveStaticFile(pathname, res);
 });
 
-const port = parseInt(process.env.PORT || "3000", 10);
+const port = parseInt(process.env.PORT || "5000", 10);
 server.listen(port, "0.0.0.0", () => {
   console.log(`Serving static Expo build on port ${port}`);
 });
