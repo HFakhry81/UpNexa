@@ -12,7 +12,9 @@ echo ======================================================================
 echo.
 echo   Project : %PROJECT_ROOT%
 echo   Frontend: http://localhost:5173
-echo   API     : http://localhost:3000
+echo   API     : http://localhost:5000
+echo   Metro   : http://localhost:8083
+echo   DB      : PostgreSQL localhost:5432 / upnexa_db
 echo.
 
 if not exist "%PROJECT_ROOT%\package.json" (
@@ -92,7 +94,7 @@ echo   UPDATE, MIGRATE, SEED & BUILD COMPLETED SUCCESSFULLY
 echo  Start API     : Start_Website_Server.bat
 echo  Start frontend: Strat_Website_Mobile.bat
 echo  Frontend URL  : http://localhost:5173
-echo  API URL       : http://localhost:3000
+echo  API URL       : http://localhost:5000
 echo ======================================================================
 goto done
 

@@ -1,11 +1,11 @@
-/**
+﻿/**
  * Smart Expo dev launcher.
  *
- * Replit:  REPLIT_DEV_DOMAIN is set → uses EXPO_PACKAGER_PROXY_URL so that
+ * Replit:  REPLIT_DEV_DOMAIN is set â†’ uses EXPO_PACKAGER_PROXY_URL so that
  *          the QR code points to the public Replit domain (accessible from any
  *          phone) and binds Metro to localhost only (--localhost).
  *
- * Local:   REPLIT_DEV_DOMAIN is NOT set → lets Metro auto-detect the local
+ * Local:   REPLIT_DEV_DOMAIN is NOT set â†’ lets Metro auto-detect the local
  *          network IP so the QR code works on phones on the same Wi-Fi.
  */
 
@@ -14,7 +14,7 @@ const path = require("path");
 
 const projectRoot = path.resolve(__dirname, "..");
 const isReplit = !!process.env.REPLIT_DEV_DOMAIN;
-const port = process.env.EXPO_PORT || process.env.METRO_PORT || "8081";
+const port = process.env.EXPO_PORT || process.env.METRO_PORT || "8083";
 
 const env = { ...process.env, EXPO_OFFLINE: "1" };
 
@@ -31,8 +31,8 @@ if (isReplit) {
   env.EXPO_PUBLIC_API_URL =
     env.EXPO_PUBLIC_API_URL || `https://${devDomain}`;
 
-  console.log(`[Replit] Expo proxy → https://${expoDomain}`);
-  console.log(`[Replit] API base   → ${env.EXPO_PUBLIC_API_URL}`);
+  console.log(`[Replit] Expo proxy â†’ https://${expoDomain}`);
+  console.log(`[Replit] API base   â†’ ${env.EXPO_PUBLIC_API_URL}`);
 } else {
   console.log("[Local] Using local network IP for QR code");
   if (!env.EXPO_PUBLIC_API_URL && !env.EXPO_PUBLIC_DOMAIN) {
