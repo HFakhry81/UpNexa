@@ -1,1 +1,2 @@
 - [UpNexa preview setup](upnexa-preview.md) — imported web folder needs an explicit port-aware workflow and project-pinned pnpm command.
+- [Fanni mobile preview](fanni-mobile-preview.md) — Expo SDK 54 dependencies and the pinned pnpm workflow must stay aligned for Metro to start.
