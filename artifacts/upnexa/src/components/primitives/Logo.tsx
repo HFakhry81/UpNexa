@@ -1,0 +1,41 @@
+import { motion } from 'framer-motion';
+
+type LogoProps = {
+  className?: string;
+  withWordmark?: boolean;
+};
+
+/**
+ * UpNexa brand mark.
+ * Uses the official UpNexa_Symbol.jpg (512×512, white bg).
+ * Displayed at 36×36 with `object-contain` so the purple network
+ * shape fills the frame cleanly without distortion.
+ * In the Navbar a subtle white pill behind it makes it pop on
+ * any background (scrolled glass or transparent).
+ */
+export function Logo({ className = '', withWordmark = true }: LogoProps) {
+  return (
+    <div className={`flex items-center gap-2.5 ${className}`}>
+      <motion.span
+        whileHover={{ scale: 1.07 }}
+        transition={{ type: 'spring', stiffness: 340, damping: 20 }}
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white shadow-soft"
+      >
+        <img
+          src="/assets/icons/UpNexa_Symbol.jpg"
+          alt="UpNexa"
+          width={36}
+          height={36}
+          className="h-[30px] w-[30px] rounded-lg object-contain"
+          draggable="false"
+        />
+      </motion.span>
+
+      {withWordmark && (
+        <span className="font-display text-xl font-extrabold tracking-tightish text-ink-900 dark:text-white">
+          Up<span className="gradient-text">Nexa</span>
+        </span>
+      )}
+    </div>
+  );
+}
