@@ -16,7 +16,7 @@ paths = [ "/" ]
 localPort = 18115
 
 [services.development]
-run = "pnpm --filter @workspace/mobile run dev"
+run = "npx --yes pnpm@9.15.4 --filter @workspace/mobile run dev"
 
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/mobile", "run", "build" ]
