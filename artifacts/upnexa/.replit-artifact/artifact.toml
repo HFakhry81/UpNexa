@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "UpNexa"
+description = "A professional marketing website for UpNexa, a software engineering company specializing in AI, cloud platforms, automation, and mobile applications. The site showcases the company's capabilities, products, process, and industry expertise with an animated, modern design."
+version = "1.0.0"
+id = "artifacts/upnexa"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23251
+
+[services.development]
+run = "pnpm --filter @workspace/upnexa run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/upnexa", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/upnexa/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23251"
+BASE_PATH = "/"
