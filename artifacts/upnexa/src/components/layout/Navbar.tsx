@@ -31,6 +31,11 @@ const PRODUCT_ITEMS = [
     imgSrc: '/assets/icons/Spendy_Clean_Icon.png',
     color: '#10B981',
   },
+  {
+    slug: 'maw3ed',
+    imgSrc: '/maw3ed/logo.png',
+    color: '#1769D8',
+  },
 ];
 
 const SERVICE_ITEMS = [
@@ -188,10 +193,10 @@ export function Navbar() {
                             </div>
                             <div className="flex flex-col">
                               <p className="text-sm font-bold text-ink-900 transition-colors group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">
-                                {item.slug === 'fanni' ? t.products.fanni : t.products.spendy}
+                                {item.slug === 'fanni' ? t.products.fanni : item.slug === 'spendy' ? t.products.spendy : t.products.maw3ed}
                               </p>
                               <p className="text-xs font-medium text-ink-500 dark:text-white/50">
-                                {item.slug === 'fanni' ? 'Fanni' : 'Spendy'}
+                                {item.slug === 'fanni' ? 'Fanni' : item.slug === 'spendy' ? 'Spendy' : 'Maw3ed'}
                               </p>
                             </div>
                           </Link>

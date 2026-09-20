@@ -1,0 +1,1 @@
+- [UpNexa preview setup](upnexa-preview.md) — imported web folder needs an explicit port-aware workflow and project-pinned pnpm command.
