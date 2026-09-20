@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, HardHat, Wallet } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, HardHat, Wallet } from 'lucide-react';
 import { Link } from 'wouter';
 import { useLang } from '@/context/LanguageContext';
 
@@ -36,6 +36,23 @@ const PRODUCTS = [
       tagline: 'Keep your personal budget and expenses intelligently under control.',
       description: 'Understand daily spending, plan your budget, and make calmer financial decisions with clear insight.',
       highlights: ['Expense and budget tracking', 'Interactive financial reports', 'High data security'],
+    },
+  },
+  {
+    slug: 'maw3ed',
+    icon: CalendarDays,
+    logo: '/maw3ed/logo.png',
+    accent: '#1769D8',
+    titleKey: 'maw3ed',
+    ar: {
+      tagline: 'منصة تشغيل متكاملة لكل نشاط يعيش على المواعيد.',
+      description: 'اجمع الحجوزات والخدمات والموظفين والعملاء والتقارير في مكان واحد، وامنح فريقك وقتاً أكبر للعمل الحقيقي.',
+      highlights: ['تقويم وحجز عام بهويتك', 'إدارة الخدمات والموظفين والعملاء', 'تقارير وإشعارات تساعدك على النمو'],
+    },
+    en: {
+      tagline: 'The operating platform for every appointment-led business.',
+      description: 'Bring bookings, services, staff, customers, and reporting into one place, so your team has more time for real work.',
+      highlights: ['Calendar and branded public booking', 'Services, staff, and customer management', 'Reports and notifications built for growth'],
     },
   },
 ] as const;

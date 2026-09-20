@@ -11,6 +11,27 @@ env = { "CI" = "true" }
 [workflows]
 runButton = "Project"
 
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "UpNexa web"
+
+[[workflows.workflow]]
+name = "UpNexa web"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=23251 BASE_PATH=/ npx --yes pnpm@9.15.4 --filter @workspace/upnexa run dev"
+waitForPort = 23251
+
 [agent]
 stack = "PNPM_WORKSPACE"
 expertMode = true

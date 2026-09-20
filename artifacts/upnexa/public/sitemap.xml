@@ -24,6 +24,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://upnexa.com/products/maw3ed</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://upnexa.com/services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

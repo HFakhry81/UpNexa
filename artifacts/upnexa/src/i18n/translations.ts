@@ -28,6 +28,7 @@ export const translations = {
     products: {
       fanni: 'تطبيق فني',
       spendy: 'تطبيق سبندي',
+      maw3ed: 'منصة موعد',
     },
     productsIndex: {
       eyebrow: 'منتجات UpNexa',
@@ -431,6 +432,7 @@ export const translations = {
     products: {
       fanni: 'Fanni App',
       spendy: 'Spendy App',
+      maw3ed: 'Maw3ed Platform',
     },
     productsIndex: {
       eyebrow: 'UpNexa Products',

@@ -11,6 +11,7 @@ import { ContactPage } from '@/pages/ContactPage';
 import { ServicePage } from '@/pages/ServicePage';
 import { FanniPage } from '@/pages/FanniPage';
 import { SpendyPage } from '@/pages/SpendyPage';
+import { Maw3edPage } from '@/pages/Maw3edPage';
 import NotFound from '@/pages/not-found';
 import { useLang } from '@/context/LanguageContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -43,8 +44,8 @@ function PageMeta() {
     '/products': {
       ar: 'منتجات UpNexa وتطبيقاتها الذكية',
       en: 'UpNexa products and smart apps',
-      descriptionAr: 'اكتشف تطبيق فني وسبندي، حلول UpNexa الذكية للخدمات المنزلية والإدارة المالية الشخصية.',
-      descriptionEn: 'Discover Fanni and Spendy, UpNexa apps for home services and personal finance.',
+      descriptionAr: 'اكتشف منتجات UpNexa: فني وسبندي وموعد، حلول ذكية للخدمات المنزلية والمالية وإدارة المواعيد.',
+      descriptionEn: 'Discover UpNexa products: Fanni, Spendy, and Maw3ed for services, finance, and appointment operations.',
     },
     '/services': {
       ar: 'خدمات المؤسسات والتحول الرقمي',
@@ -81,16 +82,22 @@ function PageMeta() {
     ? lang === 'ar' ? 'تطبيق فني (Fanni)' : 'Fanni App'
     : location === '/products/spendy'
       ? lang === 'ar' ? 'تطبيق سبندي (Spendy)' : 'Spendy App'
+      : location === '/products/maw3ed'
+        ? lang === 'ar' ? 'منصة موعد (Maw3ed)' : 'Maw3ed Platform'
       : undefined;
   const title = productTitle ?? servicePage?.title ?? (lang === 'ar' ? page.ar : page.en);
   const description = productTitle
     ? lang === 'ar'
       ? productTitle.includes('فني')
         ? 'تطبيق فني لخدمات الصيانة المنزلية وطلب الفنيين الموثوقين بسهولة.'
-        : 'تطبيق سبندي لإدارة المصروفات والميزانية الشخصية بوضوح وذكاء.'
+        : productTitle.includes('سبندي')
+          ? 'تطبيق سبندي لإدارة المصروفات والميزانية الشخصية بوضوح وذكاء.'
+          : 'منصة موعد لإدارة الحجوزات والخدمات والموظفين والعملاء من مكان واحد.'
       : productTitle.includes('Fanni')
         ? 'Fanni is UpNexa\'s home maintenance and technician services app.'
-        : 'Spendy is UpNexa\'s personal finance and budgeting app.'
+        : productTitle.includes('Spendy')
+          ? 'Spendy is UpNexa\'s personal finance and budgeting app.'
+          : 'Maw3ed is UpNexa\'s appointment and service operations platform.'
     : servicePage
     ? `${servicePage.subtitle} ${servicePage.intro}`
     : lang === 'ar'
@@ -122,6 +129,7 @@ export default function App() {
             </Route>
             <Route path="/products/fanni" component={FanniPage} />
             <Route path="/products/spendy" component={SpendyPage} />
+            <Route path="/products/maw3ed" component={Maw3edPage} />
             <Route component={NotFound} />
           </Switch>
           <Footer />

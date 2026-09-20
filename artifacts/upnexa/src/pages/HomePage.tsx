@@ -21,6 +21,7 @@ import {
   MapPin,
   BarChart3,
   Target,
+  CalendarDays,
 } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 
@@ -208,6 +209,23 @@ export function HomePage() {
                 { icon: BarChart3, key: 'Track' },
                 { icon: Target, key: 'Reports' },
                 { icon: Shield, key: 'Secure' },
+              ]}
+              viewLabel={t.spotlight.viewDetails}
+              Arrow={Arrow}
+              lang={lang}
+            />
+            <ProductCard
+              href="/products/maw3ed"
+              name={t.products.maw3ed}
+              tagline={lang === 'ar' ? 'منصة تشغيل متكاملة لكل نشاط يعيش على المواعيد.' : 'The operating platform for appointment-led businesses.'}
+              desc={lang === 'ar' ? 'اجمع الحجوزات والخدمات والموظفين والعملاء والتقارير في مكان واحد، وامنح فريقك وقتاً أكبر للعمل الحقيقي.' : 'Bring bookings, services, staff, customers, and reporting into one connected platform.'}
+              logoSrc="/maw3ed/logo.png"
+              accentFrom="#1769D8"
+              accentTo="#0B8FC4"
+              features={[
+                { icon: CalendarDays, key: 'Calendar' },
+                { icon: Users, key: 'Team' },
+                { icon: BarChart3, key: 'Insights' },
               ]}
               viewLabel={t.spotlight.viewDetails}
               Arrow={Arrow}
@@ -426,6 +444,9 @@ function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo,
     Track: { ar: 'تتبع النفقات', en: 'Expense tracking' },
     Reports: { ar: 'تقارير مالية تفاعلية', en: 'Interactive reports' },
     Secure: { ar: 'أمان وسهولة', en: 'Secure & simple' },
+    Calendar: { ar: 'تقويم وحجوزات', en: 'Calendar & booking' },
+    Team: { ar: 'إدارة الفريق', en: 'Team management' },
+    Insights: { ar: 'رؤى تشغيلية', en: 'Operational insight' },
   };
   return (
     <motion.div
