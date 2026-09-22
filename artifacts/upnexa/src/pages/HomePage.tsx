@@ -25,30 +25,15 @@ import {
   BarChart3,
 } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
+import { ENTERPRISE_SERVICES } from '@/constants/enterpriseServices';
 
-const SERVICE_KEYS = [
-  'smartBuildings',
-  'networks',
-  'cybersecurity',
-  'digitalTransform',
-  'training',
-] as const;
-
-const SERVICE_ICONS = [
-  Building2,
+const SERVICE_ICON_MAP = {
   Network,
   ShieldCheck,
   Workflow,
+  Building2,
   GraduationCap,
-];
-
-const SERVICE_SLUGS = [
-  'smart-cities',
-  'infrastructure',
-  'cybersecurity',
-  'digital-transformation',
-  'training',
-];
+} as const;
 
 const TRUST_STATS = [
   { icon: Star, key: 'stat1', labelKey: 'stat1label' },
@@ -213,8 +198,8 @@ export function HomePage() {
               tagline={t.spotlight.fanniTagline}
               desc={t.spotlight.fanniDesc}
               logoSrc="/assets/icons/Fanni_Clean_Icon.png"
-              accentFrom="#FF9F1C"
-              accentTo="#F6730B"
+              accentFrom="#F5A623"
+              accentTo="#E8940F"
               features={[
                 { icon: MapPin, key: 'GPS' },
                 { icon: Users, key: 'Connect' },
@@ -267,21 +252,21 @@ export function HomePage() {
           </motion.div>
 
           <div className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICE_KEYS.map((key, i) => {
-              const Icon = SERVICE_ICONS[i];
-              const service = t.services[key];
+            {ENTERPRISE_SERVICES.map((item, i) => {
+              const Icon = SERVICE_ICON_MAP[item.iconName];
+              const service = t.services[item.key];
               return (
                 <motion.div
-                  key={key}
+                  key={item.key}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
                 >
                   <Link
-                    href={`/services/${SERVICE_SLUGS[i]}`}
+                    href={`/services/${item.slug}`}
                     className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-200/80 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
-                    data-testid={`link-service-${key}`}
+                    data-testid={`link-service-${item.key}`}
                   >
                     {/* Glow on hover */}
                     <div

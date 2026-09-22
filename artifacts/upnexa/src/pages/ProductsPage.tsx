@@ -8,7 +8,7 @@ const PRODUCTS = [
     slug: 'fanni',
     icon: HardHat,
     logo: '/assets/icons/Fanni_Clean_Icon.png',
-    accent: '#FF9F1C',
+    accent: '#F5A623',
     titleKey: 'fanni',
     ar: {
       tagline: 'شريكك الموثوق في الخدمات والصيانة المنزلية المباشرة.',
