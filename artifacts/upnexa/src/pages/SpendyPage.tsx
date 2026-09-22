@@ -161,9 +161,9 @@ export function SpendyPage() {
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               {/* Logo */}
               <div className="mb-8 flex items-center gap-3">
-                <div className="flex h-14 w-20 items-center justify-center overflow-hidden rounded-2xl border border-emerald-500/25 bg-white/5 p-2 shadow-lg">
-                  <img src="/assets/icons/Spendy_Clean_Icon.png" alt="Spendy" className="h-full w-full object-contain" draggable="false" />
-                </div>
+              <div className="flex h-14 w-20 items-center justify-center overflow-hidden rounded-2xl border border-emerald-500/25 bg-white p-2 shadow-lg">
+                <img src="/assets/icons/Spendy_Clean_Icon.png" alt="Spendy" className="h-full w-full object-contain" draggable="false" />
+              </div>
                 <div>
                   <p className="font-cairo text-2xl font-extrabold leading-tight text-white">Spendy</p>
                   <p className="font-cairo text-sm text-emerald-400/80">الشؤون المالية الشخصية</p>

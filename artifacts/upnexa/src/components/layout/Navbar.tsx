@@ -8,6 +8,7 @@ import {
   Moon,
   Sun,
   Wallet,
+  CalendarDays,
   X,
   Building2,
   Network,
@@ -22,8 +23,30 @@ import { useLang } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 
 const PRODUCT_ITEMS = [
-  { slug: 'fanni', icon: HardHat, color: '#FF9F1C' },
-  { slug: 'spendy', icon: Wallet, color: '#10B981' },
+  {
+    slug: 'fanni',
+    logo: '/assets/icons/Fanni_Clean_Icon.png',
+    icon: HardHat,
+    color: '#FF9F1C',
+    subAr: 'خدمات وصيانة منزلية',
+    subEn: 'Home Maintenance',
+  },
+  {
+    slug: 'spendy',
+    logo: '/assets/icons/Spendy_Clean_Icon.png',
+    icon: Wallet,
+    color: '#10B981',
+    subAr: 'إدارة المصروفات والميزانية',
+    subEn: 'Expense & Budgeting',
+  },
+  {
+    slug: 'mawsed',
+    logo: '/assets/icons/Mawsed_Clean_Icon.png',
+    icon: CalendarDays,
+    color: '#2563EB',
+    subAr: 'موظف حجز ذكي 24/7',
+    subEn: '24/7 Booking Assistant',
+  },
 ];
 
 const SERVICE_ITEMS = [
@@ -162,25 +185,33 @@ export function Navbar() {
                       className="absolute top-full pt-2"
                       style={{ [isRTL ? 'right' : 'left']: 0 } as React.CSSProperties}
                     >
-                      <div className="glass w-64 rounded-2xl p-2 shadow-soft">
+                      <div className="glass w-72 rounded-2xl p-2 shadow-soft border border-white/10">
                         {PRODUCT_ITEMS.map((item) => (
                           <Link
                             key={item.slug}
                             href={`/products/${item.slug}`}
-                            className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/10"
+                            className="group flex items-center gap-3.5 rounded-xl p-2.5 transition-all duration-200 hover:bg-white/10"
                           >
-                            <span
-                              className="grid h-9 w-9 place-items-center rounded-lg"
-                              style={{ background: `${item.color}20`, color: item.color }}
+                            <div
+                              className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl overflow-hidden p-1 transition-transform duration-200 group-hover:scale-105 bg-white"
+                              style={{
+                                border: `1px solid ${item.color}35`,
+                                boxShadow: `0 0 15px -3px ${item.color}25`,
+                              }}
                             >
-                              <item.icon className="h-4.5 w-4.5" />
-                            </span>
-                            <div>
-                              <p className="text-sm font-bold text-white">
-                                {item.slug === 'fanni' ? t.products.fanni : t.products.spendy}
+                              <img
+                                src={item.logo}
+                                alt=""
+                                className="h-full w-full object-contain rounded-lg"
+                                draggable="false"
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm font-bold text-white transition-colors">
+                                {item.slug === 'fanni' ? t.products.fanni : item.slug === 'spendy' ? t.products.spendy : t.products.mawsed}
                               </p>
-                              <p className="text-xs text-white/50">
-                                {item.slug === 'fanni' ? 'Fanni' : 'Spendy'}
+                              <p className="text-xs text-white/60 truncate transition-colors">
+                                {lang === 'ar' ? item.subAr : item.subEn}
                               </p>
                             </div>
                           </Link>
@@ -306,10 +337,22 @@ export function Navbar() {
                     <Link
                       href={`/products/${item.slug}`}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-3 rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5"
+                      className="flex items-center gap-3.5 rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5"
                     >
-                      <item.icon className="h-4 w-4" style={{ color: item.color }} />
-                      {item.slug === 'fanni' ? t.products.fanni : t.products.spendy}
+                      <div
+                        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl p-1 overflow-hidden bg-white"
+                        style={{ border: `1px solid ${item.color}35` }}
+                      >
+                        <img src={item.logo} alt="" className="h-full w-full object-contain rounded-md" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-bold text-ink-900 dark:text-white leading-tight">
+                          {item.slug === 'fanni' ? t.products.fanni : item.slug === 'spendy' ? t.products.spendy : t.products.mawsed}
+                        </p>
+                        <p className="text-xs text-ink-500 dark:text-ink-400 mt-0.5">
+                          {lang === 'ar' ? item.subAr : item.subEn}
+                        </p>
+                      </div>
                     </Link>
                   </li>
                 ))}

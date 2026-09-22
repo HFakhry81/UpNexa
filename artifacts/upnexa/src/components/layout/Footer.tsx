@@ -5,6 +5,7 @@ import { useLang } from '@/context/LanguageContext';
 const COMING_SOON_LINKS = ['LinkedIn', 'X', 'GitHub', 'Instagram'] as const;
 
 const PRODUCT_LINKS = [
+  { slug: 'mawsed', key: 'mawsed' as const },
   { slug: 'fanni', key: 'fanni' as const },
   { slug: 'spendy', key: 'spendy' as const },
 ];
