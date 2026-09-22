@@ -21,13 +21,14 @@ import { Link, useLocation } from 'wouter';
 import { Logo } from '@/components/primitives/Logo';
 import { useLang } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
+import { ENTERPRISE_SERVICES } from '@/constants/enterpriseServices';
 
 const PRODUCT_ITEMS = [
   {
     slug: 'fanni',
     logo: '/assets/icons/Fanni_Clean_Icon.png',
     icon: HardHat,
-    color: '#FF9F1C',
+    color: '#F5A623',
     subAr: 'خدمات وصيانة منزلية',
     subEn: 'Home Maintenance',
   },
@@ -49,21 +50,19 @@ const PRODUCT_ITEMS = [
   },
 ];
 
-const SERVICE_ITEMS = [
-  { slug: 'smart-cities', icon: Building2 },
-  { slug: 'infrastructure', icon: Network },
-  { slug: 'cybersecurity', icon: ShieldCheck },
-  { slug: 'digital-transformation', icon: Workflow },
-  { slug: 'training', icon: GraduationCap },
-];
+const SERVICE_ICONS = {
+  Network,
+  ShieldCheck,
+  Workflow,
+  Building2,
+  GraduationCap,
+} as const;
 
-const SERVICE_KEYS = [
-  'smartBuildings',
-  'networks',
-  'cybersecurity',
-  'digitalTransform',
-  'training',
-] as const;
+const SERVICE_ITEMS = ENTERPRISE_SERVICES.map((item) => ({
+  slug: item.slug,
+  key: item.key,
+  icon: SERVICE_ICONS[item.iconName],
+}));
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -243,7 +242,7 @@ export function Navbar() {
                       style={{ [isRTL ? 'right' : 'left']: 0 } as React.CSSProperties}
                     >
                       <div className="glass w-72 rounded-2xl p-2 shadow-soft">
-                        {SERVICE_ITEMS.map((item, i) => (
+                        {SERVICE_ITEMS.map((item) => (
                           <Link
                             key={item.slug}
                             href={`/services/${item.slug}`}
@@ -253,7 +252,7 @@ export function Navbar() {
                               <item.icon className="h-4.5 w-4.5" />
                             </span>
                             <span className="text-sm font-medium text-white/80">
-                              {t.services[SERVICE_KEYS[i]].title}
+                              {t.services[item.key].title}
                             </span>
                           </Link>
                         ))}
@@ -357,7 +356,7 @@ export function Navbar() {
                   </li>
                 ))}
                 <li className="mt-3 px-4 py-1 text-xs font-bold uppercase tracking-wider text-ink-400">{t.nav.services}</li>
-                {SERVICE_ITEMS.map((item, i) => (
+                {SERVICE_ITEMS.map((item) => (
                   <li key={item.slug}>
                     <Link
                       href={`/services/${item.slug}`}
@@ -365,7 +364,7 @@ export function Navbar() {
                       className="flex items-center gap-3 rounded-2xl px-4 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/5"
                     >
                       <item.icon className="h-4 w-4 text-ink-400" />
-                      {t.services[SERVICE_KEYS[i]].title}
+                      {t.services[item.key].title}
                     </Link>
                   </li>
                 ))}

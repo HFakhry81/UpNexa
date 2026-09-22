@@ -10,14 +10,30 @@ import {
 } from 'lucide-react';
 import { Link } from 'wouter';
 import { useLang } from '@/context/LanguageContext';
+import { ENTERPRISE_SERVICES } from '@/constants/enterpriseServices';
 
-const SERVICES = [
-  { slug: 'smart-cities', key: 'smartBuildings' as const, icon: Building2, tone: 'from-emerald-500/15 to-teal-500/5' },
-  { slug: 'infrastructure', key: 'networks' as const, icon: Network, tone: 'from-indigo-500/15 to-blue-500/5' },
-  { slug: 'cybersecurity', key: 'cybersecurity' as const, icon: ShieldCheck, tone: 'from-cyan-500/15 to-indigo-500/5' },
-  { slug: 'digital-transformation', key: 'digitalTransform' as const, icon: Workflow, tone: 'from-purple-500/15 to-fuchsia-500/5' },
-  { slug: 'training', key: 'training' as const, icon: GraduationCap, tone: 'from-amber-500/15 to-orange-500/5' },
-];
+const SERVICE_ICON_MAP = {
+  Network,
+  ShieldCheck,
+  Workflow,
+  Building2,
+  GraduationCap,
+} as const;
+
+const SERVICE_TONES = {
+  infrastructure: 'from-indigo-500/15 to-blue-500/5',
+  cybersecurity: 'from-cyan-500/15 to-indigo-500/5',
+  'digital-transformation': 'from-purple-500/15 to-fuchsia-500/5',
+  'smart-cities': 'from-emerald-500/15 to-teal-500/5',
+  training: 'from-amber-500/15 to-orange-500/5',
+} as const;
+
+const SERVICES = ENTERPRISE_SERVICES.map((item) => ({
+  slug: item.slug,
+  key: item.key,
+  icon: SERVICE_ICON_MAP[item.iconName],
+  tone: SERVICE_TONES[item.slug],
+}));
 
 export function ServicesPage() {
   const { t, isRTL } = useLang();

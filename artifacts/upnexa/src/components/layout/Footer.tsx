@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { useLang } from '@/context/LanguageContext';
+import { ENTERPRISE_SERVICES } from '@/constants/enterpriseServices';
 
 const COMING_SOON_LINKS = ['LinkedIn', 'X', 'GitHub', 'Instagram'] as const;
 
@@ -10,13 +11,7 @@ const PRODUCT_LINKS = [
   { slug: 'spendy', key: 'spendy' as const },
 ];
 
-const SERVICE_LINKS = [
-  { slug: 'smart-cities', key: 'smartBuildings' as const },
-  { slug: 'infrastructure', key: 'networks' as const },
-  { slug: 'cybersecurity', key: 'cybersecurity' as const },
-  { slug: 'digital-transformation', key: 'digitalTransform' as const },
-  { slug: 'training', key: 'training' as const },
-];
+const SERVICE_LINKS = ENTERPRISE_SERVICES.map(({ slug, key }) => ({ slug, key }));
 
 export function Footer() {
   const { t, isRTL } = useLang();
