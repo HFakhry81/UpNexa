@@ -11,6 +11,7 @@ import { ContactPage } from '@/pages/ContactPage';
 import { ServicePage } from '@/pages/ServicePage';
 import { FanniPage } from '@/pages/FanniPage';
 import { SpendyPage } from '@/pages/SpendyPage';
+import { MawsedPage } from '@/pages/MawsedPage';
 import NotFound from '@/pages/not-found';
 import { useLang } from '@/context/LanguageContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -35,8 +36,14 @@ function PageMeta() {
     '/products': {
       ar: 'منتجات UpNexa وتطبيقاتها الذكية',
       en: 'UpNexa products and smart apps',
-      descriptionAr: 'اكتشف تطبيق فني وسبندي، حلول UpNexa الذكية للخدمات المنزلية والإدارة المالية الشخصية.',
-      descriptionEn: 'Discover Fanni and Spendy, UpNexa apps for home services and personal finance.',
+      descriptionAr: 'اكتشف منصة موعد، وتطبيق فني وسبندي — حلول UpNexa الذكية لإدارة المواعيد والخدمات والمالية.',
+      descriptionEn: 'Discover Maw3ed platform, Fanni, and Spendy — UpNexa smart solutions for appointment management, home services, and personal finance.',
+    },
+    '/products/mawsed': {
+      ar: 'منصة موعد (Maw3ed) — نظام إدارة الحجوزات والمواعيد 24/7',
+      en: 'Maw3ed Platform — 24/7 Booking & Appointment Management System',
+      descriptionAr: 'موعد (Maw3ed) — نظام SaaS متكامل وإدارة مواعيد وحجوزات ذكية للعيادات والمستشفيات والمراكز التعليمية والصالونات وكافة الأنشطة الخدمية.',
+      descriptionEn: 'Maw3ed — An all-in-one SaaS booking and appointment management system for clinics, hospitals, training centers, salons, and all service-based businesses.',
     },
     '/services': {
       ar: 'خدمات المؤسسات والتحول الرقمي',
@@ -58,8 +65,8 @@ function PageMeta() {
     },
   } as const;
   const base = location.split('/').slice(0, 2).join('/') || '/';
-  const fallback = location.startsWith('/products/') ? metaByPath['/products'] : location.startsWith('/services/') ? metaByPath['/services'] : metaByPath['/'];
-  const page = metaByPath[base as keyof typeof metaByPath] ?? fallback;
+  const fallback = location.startsWith('/products/') ? (metaByPath[location as keyof typeof metaByPath] ?? metaByPath['/products']) : location.startsWith('/services/') ? metaByPath['/services'] : metaByPath['/'];
+  const page = metaByPath[location as keyof typeof metaByPath] ?? metaByPath[base as keyof typeof metaByPath] ?? fallback;
   const serviceSlug = location.split('/')[2];
   const serviceDetails = t.serviceDetails as Record<string, { title: string; subtitle: string; intro: string }>;
   const servicePage = serviceSlug ? serviceDetails[serviceSlug] : undefined;
@@ -93,6 +100,7 @@ export default function App() {
           </Route>
           <Route path="/products/fanni" component={FanniPage} />
           <Route path="/products/spendy" component={SpendyPage} />
+          <Route path="/products/mawsed" component={MawsedPage} />
           <Route component={NotFound} />
         </Switch>
         <Footer />

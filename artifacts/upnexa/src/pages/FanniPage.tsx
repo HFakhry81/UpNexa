@@ -171,8 +171,8 @@ export function FanniPage() {
 
             {/* Logo + name */}
             <div className="flex items-center gap-3 mb-8">
-              <div className="h-14 w-14 overflow-hidden rounded-2xl border border-amber-400/30 bg-white/5 p-1.5 shadow-lg">
-                <img src="/fanni_screenshots/logo.png" alt="فني" className="h-full w-full object-contain" draggable="false" />
+              <div className="h-14 w-14 overflow-hidden rounded-2xl border border-amber-400/30 bg-white p-1.5 shadow-lg">
+                <img src="/assets/icons/Fanni_Clean_Icon.png" alt="فني" className="h-full w-full object-contain" draggable="false" />
               </div>
               <div>
                 <p className="font-cairo text-2xl font-extrabold leading-tight text-white">فني</p>

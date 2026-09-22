@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, HardHat, Wallet } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, HardHat, Wallet, CalendarDays } from 'lucide-react';
 import { Link } from 'wouter';
 import { useLang } from '@/context/LanguageContext';
 
@@ -36,6 +36,23 @@ const PRODUCTS = [
       tagline: 'Keep your personal budget and expenses intelligently under control.',
       description: 'Understand daily spending, plan your budget, and make calmer financial decisions with clear insight.',
       highlights: ['Expense and budget tracking', 'Interactive financial reports', 'High data security'],
+    },
+  },
+  {
+    slug: 'mawsed',
+    icon: CalendarDays,
+    logo: '/assets/icons/Mawsed_Clean_Icon.png',
+    accent: '#2563EB',
+    titleKey: 'mawsed',
+    ar: {
+      tagline: 'موظف حجز 24/7 ونظام ERP مصغر لإدارة المواعيد والخدمات.',
+      description: 'منصة SaaS ذكية متكاملة لإدارة الحجوزات والمواعيد للعيادات، المستشفيات، الصالونات، المراكز التعليمية، ولكل نشاط قائم على حجز الخدمات.',
+      highlights: ['موظف حجز آلي 24/7 وتأكيد فوري', 'إدارة تقويم متعدد للموظفين والأطباء', 'تقارير مالية وتتبع الأرباح وبوابات دفع'],
+    },
+    en: {
+      tagline: 'Your 24/7 booking assistant and mini ERP for appointments & services.',
+      description: 'An all-in-one SaaS platform for booking and scheduling across clinics, hospitals, salons, training centers, and every appointment-based business.',
+      highlights: ['24/7 automated booking & instant confirmation', 'Multi-staff & doctors smart calendar', 'Financial analytics, profit tracking & payments'],
     },
   },
 ] as const;
@@ -79,7 +96,7 @@ export function ProductsPage() {
 
       <section className="pb-24">
         <div className="container-px">
-          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-3">
             {PRODUCTS.map((product, index) => {
               const copy = product[lang];
               const Icon = product.icon;
@@ -103,7 +120,7 @@ export function ProductsPage() {
                       >
                         <Icon className="h-7 w-7" />
                       </span>
-                      <img src={product.logo} alt={product.slug} className="h-14 w-14 rounded-2xl object-contain" />
+                      <img src={product.logo} alt={product.slug} className="h-14 w-14 rounded-2xl bg-white object-contain p-1.5 shadow-sm" />
                     </div>
                     <h2 className="mt-7 text-2xl font-extrabold text-ink-900 dark:text-white">
                       {t.products[product.titleKey]}

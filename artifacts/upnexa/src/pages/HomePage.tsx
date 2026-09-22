@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 import {
-  HardHat,
-  Wallet,
+  CalendarDays,
   ArrowRight,
   ArrowUpRight,
   Building2,
@@ -115,20 +114,30 @@ export function HomePage() {
                 className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
               >
                 <Link
+                  href="/products/mawsed"
+                  className="hero-cta group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98]"
+                  style={{ background: 'linear-gradient(135deg, #2563EB, #1D4ED8)' }}
+                  data-testid="link-hero-mawsed"
+                >
+                  <img src="/assets/icons/Mawsed_Small_Icon.png" alt="" className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
+                  {t.products.mawsed}
+                  <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
                   href="/products/fanni"
-                  className="hero-cta hero-cta-fanni group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98]"
+                  className="hero-cta hero-cta-fanni group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98]"
                   data-testid="link-hero-fanni"
                 >
-                  <HardHat className="h-4.5 w-4.5" />
+                  <img src="/assets/icons/Fanni_Clean_Icon.png" alt="" className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
                   {t.hero.ctaFanni}
                   <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/products/spendy"
-                  className="hero-cta hero-cta-spendy group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98]"
+                  className="hero-cta hero-cta-spendy group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98]"
                   data-testid="link-hero-spendy"
                 >
-                  <Wallet className="h-4.5 w-4.5" />
+                  <img src="/assets/icons/Spendy_Clean_Icon.png" alt="" className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
                   {t.hero.ctaSpendy}
                   <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
@@ -177,7 +186,26 @@ export function HomePage() {
             <p className="mt-4 text-lg text-ink-500 dark:text-ink-300">{t.spotlight.desc}</p>
           </motion.div>
 
-          <div className="mx-auto mt-14 grid max-w-6xl gap-6 lg:grid-cols-2">
+          <div className="mx-auto mt-14 grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {/* Maw3ed card */}
+            <ProductCard
+              href="/products/mawsed"
+              name={t.products.mawsed}
+              tagline={t.spotlight.mawsedTagline}
+              desc={t.spotlight.mawsedDesc}
+              logoSrc="/assets/icons/Mawsed_Clean_Icon.png"
+              accentFrom="#2563EB"
+              accentTo="#1D4ED8"
+              features={[
+                { icon: Clock, key: 'Booking247' },
+                { icon: CalendarDays, key: 'MultiStaff' },
+                { icon: Building2, key: 'AllSectors' },
+              ]}
+              viewLabel={t.spotlight.viewDetails}
+              Arrow={Arrow}
+              lang={lang}
+            />
+
             {/* Fanni card */}
             <ProductCard
               href="/products/fanni"
@@ -418,7 +446,7 @@ type ProductCardProps = {
   logoSrc: string;
   accentFrom: string;
   accentTo: string;
-  features: { icon: typeof MapPin; key: string }[];
+  features: { icon: React.ComponentType<{ className?: string }>; key: string }[];
   viewLabel: string;
   Arrow: typeof ArrowRight;
   lang: 'ar' | 'en';
@@ -432,6 +460,9 @@ function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo,
     Track: { ar: 'تتبع النفقات', en: 'Expense tracking' },
     Reports: { ar: 'تقارير مالية تفاعلية', en: 'Interactive reports' },
     Secure: { ar: 'أمان وسهولة', en: 'Secure & simple' },
+    Booking247: { ar: 'موظف حجز 24/7', en: '24/7 Booking Assistant' },
+    MultiStaff: { ar: 'تقويم متعدد الموظفين', en: 'Multi-Staff Calendar' },
+    AllSectors: { ar: 'عيادات ومراكز وخدمات', en: 'Clinics & Services' },
   };
   return (
     <motion.div
@@ -450,8 +481,7 @@ function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo,
 
       <div className="relative flex items-center gap-4">
         <div
-          className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border p-2"
-          style={{ borderColor: `${accentFrom}40`, background: `${accentFrom}15` }}
+          className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-ink-200/60 bg-white p-2 dark:border-white/15"
         >
           <img src={logoSrc} alt={name} className="h-full w-full object-contain" draggable="false" />
         </div>
