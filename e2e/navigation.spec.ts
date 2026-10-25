@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('About Us navigation opens the About page', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const aboutLink = page.getByRole('link', { name: /عن الشركة|About Us/ }).first();
   await expect(aboutLink).toHaveAttribute('href', /about$/);
@@ -12,7 +12,7 @@ test('About Us navigation opens the About page', async ({ page }) => {
 });
 
 test('service links use the canonical company order', async ({ page }) => {
-  await page.goto('/services');
+  await page.goto('/services', { waitUntil: 'domcontentloaded' });
 
   const serviceLinks = page.locator('main a[href^="/services/"]');
   await expect(serviceLinks).toHaveCount(5);
