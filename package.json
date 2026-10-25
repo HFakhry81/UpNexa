@@ -9,12 +9,13 @@
     "dev:prod": "node ./scripts/run-workspace.mjs production all",
     "test": "playwright test",
     "build": "pnpm --filter @workspace/upnexa run typecheck && pnpm --filter @workspace/upnexa run build",
-    "build:all": "pnpm run typecheck && pnpm -r --if-present run build",
+    "build:all": "pnpm run typecheck && pnpm -r --filter \"!@workspace/mobile\" --if-present run build",
     "build:release": "node ./scripts/build-release.mjs",
     "export:safe": "node ./scripts/export-safe.mjs",
     "setup:env": "node ./scripts/setup-env.mjs",
     "typecheck:libs": "tsc --build",
-    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --filter \"!@workspace/mobile\" --if-present run typecheck",
+    "typecheck:mobile": "pnpm --filter @workspace/mobile run typecheck"
   },
   "private": true,
   "packageManager": "pnpm@9.15.4",

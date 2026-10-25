@@ -1,8 +1,16 @@
-import {
+﻿import {
   KeyboardAwareScrollView,
   KeyboardAwareScrollViewProps,
 } from "react-native-keyboard-controller";
-import { Platform, ScrollView, ScrollViewProps } from "react-native";
+import {
+  Platform,
+  ScrollView,
+  ScrollViewProps,
+  KeyboardAvoidingView,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native";
+import type React from "react";
 
 type Props = KeyboardAwareScrollViewProps & ScrollViewProps;
 
@@ -27,3 +35,31 @@ export function KeyboardAwareScrollViewCompat({
     </KeyboardAwareScrollView>
   );
 }
+
+/** Bottom-sheet / modal wrapper that lifts content above the keyboard. */
+export function KeyboardAvoidingSheet({
+  children,
+  style,
+  contentPosition = "end",
+}: {
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+  contentPosition?: "end" | "center";
+}) {
+  return (
+    <KeyboardAvoidingView
+      behavior="padding"
+      style={[
+        {
+          flex: 1,
+          justifyContent: contentPosition === "center" ? "center" : "flex-end",
+        },
+        style,
+      ]}
+    >
+      {children}
+    </KeyboardAvoidingView>
+  );
+}
+
+export default KeyboardAwareScrollViewCompat;

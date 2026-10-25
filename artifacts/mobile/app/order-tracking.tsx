@@ -1359,12 +1359,13 @@ function WebMapView({ order, techLat, techLng, clientLat, clientLng, routeCoords
   );
 }
 
+// react-native-maps 1.20 typings omit several prop exports; keep dynamic import loosely typed.
 type MapComponents = {
-  MapView: React.ComponentType<import("react-native-maps").MapViewProps>;
-  Marker: React.ComponentType<import("react-native-maps").MarkerProps>;
-  Polyline: React.ComponentType<import("react-native-maps").PolylineProps>;
-  UrlTile: React.ComponentType<import("react-native-maps").UrlTileProps>;
-  Circle: React.ComponentType<import("react-native-maps").CircleProps>;
+  MapView: React.ComponentType<any>;
+  Marker: React.ComponentType<any>;
+  Polyline: React.ComponentType<any>;
+  UrlTile: React.ComponentType<any>;
+  Circle: React.ComponentType<any>;
 };
 
 function NativeMapView({ order, techLat, techLng, clientLat, clientLng, routeCoords, routeColors }: MapProps) {

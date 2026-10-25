@@ -142,7 +142,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             code_verifier: request.codeVerifier,
             redirect_uri: redirectUri,
             state,
-            nonce: request.nonce,
+            nonce: (request as { nonce?: string }).nonce,
           }),
         });
         if (!exchangeRes.ok) {
