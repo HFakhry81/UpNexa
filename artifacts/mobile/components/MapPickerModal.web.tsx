@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Modal,
@@ -23,6 +23,8 @@ export interface PickedLocation {
   suburbEn?: string;
   cityAr?: string;
   cityEn?: string;
+  stateAr?: string;
+  stateEn?: string;
   street?: string;
 }
 
@@ -93,7 +95,7 @@ export default function MapPickerModal({
             <VectorIcon name="x" size={22} color={colors.mutedForeground} />
           </TouchableOpacity>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            {isRTL ? "تحديد الموقع" : "Pin Location"}
+            {isRTL ? "طھط­ط¯ظٹط¯ ط§ظ„ظ…ظˆظ‚ط¹" : "Pin Location"}
           </Text>
           <TouchableOpacity
             onPress={confirmLocation}
@@ -112,7 +114,7 @@ export default function MapPickerModal({
           <VectorIcon name="map" size={52} color={colors.mutedForeground} />
           <Text style={[styles.message, { color: colors.foreground }]}>
             {isRTL
-              ? "حدد عنوانك لإكمال الطلب"
+              ? "ط­ط¯ط¯ ط¹ظ†ظˆط§ظ†ظƒ ظ„ط¥ظƒظ…ط§ظ„ ط§ظ„ط·ظ„ط¨"
               : "Enter your address to continue"}
           </Text>
           <Text style={[styles.coordinates, { color: colors.mutedForeground }]}>
@@ -121,7 +123,7 @@ export default function MapPickerModal({
           <TextInput
             value={address}
             onChangeText={setAddress}
-            placeholder={isRTL ? "العنوان أو اسم الشارع" : "Address or street"}
+            placeholder={isRTL ? "ط§ظ„ط¹ظ†ظˆط§ظ† ط£ظˆ ط§ط³ظ… ط§ظ„ط´ط§ط±ط¹" : "Address or street"}
             placeholderTextColor={colors.mutedForeground}
             style={[
               styles.input,
@@ -139,7 +141,7 @@ export default function MapPickerModal({
             disabled={loading}
           >
             <Text style={styles.confirmText}>
-              {isRTL ? "تأكيد الموقع" : "Confirm location"}
+              {isRTL ? "طھط£ظƒظٹط¯ ط§ظ„ظ…ظˆظ‚ط¹" : "Confirm location"}
             </Text>
           </TouchableOpacity>
         </View>

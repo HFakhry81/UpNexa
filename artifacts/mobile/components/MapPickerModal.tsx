@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+﻿import React, { useState, useRef, useEffect, useCallback } from "react";
 import {
   View, Text, Modal, TouchableOpacity, TextInput,
   StyleSheet, FlatList, ActivityIndicator, Platform,
@@ -26,6 +26,8 @@ export interface PickedLocation {
   suburbEn?: string;
   cityAr?: string;
   cityEn?: string;
+  stateAr?: string;
+  stateEn?: string;
   street?: string;
 }
 
@@ -36,10 +38,12 @@ interface MapPickerModalProps {
   onClose: () => void;
 }
 
+// react-native-maps 1.20 typings omit MarkerProps/UrlTileProps and ComponentType drops ref;
+// keep dynamic import loosely typed so MapView ref and tiles typecheck.
 type MapComponents = {
-  MapView: React.ComponentType<import("react-native-maps").MapViewProps>;
-  Marker: React.ComponentType<import("react-native-maps").MarkerProps>;
-  UrlTile: React.ComponentType<import("react-native-maps").UrlTileProps>;
+  MapView: React.ComponentType<any>;
+  Marker: React.ComponentType<any>;
+  UrlTile: React.ComponentType<any>;
 };
 
 interface SearchResult {
@@ -57,6 +61,8 @@ interface BilingualGeo {
   suburbEn?: string;
   cityAr?: string;
   cityEn?: string;
+  stateAr?: string;
+  stateEn?: string;
   street?: string;
 }
 
@@ -212,7 +218,7 @@ export default function MapPickerModal({
             <VectorIcon name="x" size={22} color={colors.mutedForeground} />
           </TouchableOpacity>
           <Text style={[styles.headerTitle, { color: colors.foreground }]}>
-            {isRTL ? "تحديد الموقع" : "Pin Location"}
+            {isRTL ? "طھط­ط¯ظٹط¯ ط§ظ„ظ…ظˆظ‚ط¹" : "Pin Location"}
           </Text>
           <TouchableOpacity
             onPress={handleConfirm}
@@ -228,7 +234,7 @@ export default function MapPickerModal({
           <TextInput
             value={searchQ}
             onChangeText={onSearchChange}
-            placeholder={isRTL ? "ابحث عن عنوان..." : "Search address..."}
+            placeholder={isRTL ? "ط§ط¨ط­ط« ط¹ظ† ط¹ظ†ظˆط§ظ†..." : "Search address..."}
             placeholderTextColor={colors.mutedForeground}
             style={[styles.searchInput, { color: colors.foreground, textAlign: isRTL ? "right" : "left" }]}
           />
@@ -263,7 +269,7 @@ export default function MapPickerModal({
             <View style={[styles.webFallback, { backgroundColor: colors.muted }]}>
               <VectorIcon name="map" size={48} color={colors.border} />
               <Text style={{ color: colors.mutedForeground, marginTop: 12, fontSize: 14, textAlign: "center" }}>
-                {isRTL ? "الخريطة التفاعلية متاحة على تطبيق الهاتف فقط" : "Interactive map is available on the mobile app"}
+                {isRTL ? "ط§ظ„ط®ط±ظٹط·ط© ط§ظ„طھظپط§ط¹ظ„ظٹط© ظ…طھط§ط­ط© ط¹ظ„ظ‰ طھط·ط¨ظٹظ‚ ط§ظ„ظ‡ط§طھظپ ظپظ‚ط·" : "Interactive map is available on the mobile app"}
               </Text>
               {displayName ? (
                 <Text style={{ color: colors.foreground, marginTop: 8, fontSize: 12, textAlign: "center", paddingHorizontal: 24 }}>
@@ -312,7 +318,7 @@ export default function MapPickerModal({
             </Text>
           ) : (
             <Text style={{ color: colors.mutedForeground, fontSize: 12 }}>
-              {isRTL ? "اسحب الدبوس أو انقر على الخريطة لتحديد الموقع" : "Drag the pin or tap to set exact location"}
+              {isRTL ? "ط§ط³ط­ط¨ ط§ظ„ط¯ط¨ظˆط³ ط£ظˆ ط§ظ†ظ‚ط± ط¹ظ„ظ‰ ط§ظ„ط®ط±ظٹط·ط© ظ„طھط­ط¯ظٹط¯ ط§ظ„ظ…ظˆظ‚ط¹" : "Drag the pin or tap to set exact location"}
             </Text>
           )}
           <TouchableOpacity
@@ -320,7 +326,7 @@ export default function MapPickerModal({
             onPress={handleConfirm}
           >
             <Text style={styles.confirmBarText}>
-              {isRTL ? "تأكيد الموقع" : "Confirm Location"}
+              {isRTL ? "طھط£ظƒظٹط¯ ط§ظ„ظ…ظˆظ‚ط¹" : "Confirm Location"}
             </Text>
           </TouchableOpacity>
         </View>

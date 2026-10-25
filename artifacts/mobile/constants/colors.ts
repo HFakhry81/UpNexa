@@ -22,6 +22,8 @@ const colors = {
     // Muted
     muted: "#DDE8F5",
     mutedForeground: "#6B7D8E",
+    textMuted: "#6B7D8E",
+    textSecondary: "#6B7D8E",
 
     // Accent backgrounds
     accent: "#FFF3DC",
@@ -31,6 +33,8 @@ const colors = {
 
     // Semantic
     destructive: "#E53E3E",
+    error: "#E53E3E",
+    warning: "#F5A623",
     destructiveForeground: "#FFFFFF",
     success: "#22A36B",
     successForeground: "#FFFFFF",
