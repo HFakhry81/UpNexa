@@ -68,6 +68,7 @@ catalog:
 autoInstallPeers: false
 
 overrides:
+  http-cache-semantics: ^4.3.0
   zod: ^4.6.6
   zod@<4.6.6: ^4.6.6
   "vite@>=7.0.0 <=7.3.6": "^7.3.7"
