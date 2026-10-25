@@ -12,11 +12,14 @@ import {
 } from "react-native";
 import type React from "react";
 
-type Props = KeyboardAwareScrollViewProps & ScrollViewProps;
+type Props = KeyboardAwareScrollViewProps & ScrollViewProps & {
+  enableAvoidingView?: boolean;
+};
 
 export function KeyboardAwareScrollViewCompat({
   children,
   keyboardShouldPersistTaps = "handled",
+  enableAvoidingView = true,
   ...props
 }: Props) {
   if (Platform.OS === "web") {
@@ -29,6 +32,7 @@ export function KeyboardAwareScrollViewCompat({
   return (
     <KeyboardAwareScrollView
       keyboardShouldPersistTaps={keyboardShouldPersistTaps}
+      enabled={enableAvoidingView}
       {...props}
     >
       {children}

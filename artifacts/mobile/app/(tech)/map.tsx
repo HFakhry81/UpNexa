@@ -91,6 +91,7 @@ export default function TechMapScreen() {
       return () => clearInterval(intervalId);
     } else {
       setServerPendingOrders(null);
+      return undefined;
     }
   }, [isOnline, sessionToken, user?.governorate, user?.area]);
 

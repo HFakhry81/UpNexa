@@ -1,0 +1,24 @@
+{
+  "installDirectory": "UpNexa",
+  "project": "UpNexa",
+  "tests": {
+    "default": {
+      "name": "Playwright tests",
+      "script": "test",
+      "target": ""
+    }
+  },
+  "checks": [
+    {
+      "name": "TypeScript typecheck",
+      "script": "typecheck",
+      "target": ""
+    },
+    {
+      "name": "Mobile typecheck",
+      "script": "typecheck:mobile",
+      "target": ""
+    }
+  ],
+  "packageManager": "pnpm"
+}

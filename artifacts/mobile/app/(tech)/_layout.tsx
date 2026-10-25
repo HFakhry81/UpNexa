@@ -1,7 +1,7 @@
 import { Tabs } from "expo-router";
 import { BlurView } from "expo-blur";
 import { isLiquidGlassAvailable } from "expo-glass-effect";
-import { NativeTabs, Icon, Label } from "expo-router/unstable-native-tabs";
+import { NativeTabs, Icon, Label, Badge } from "expo-router/unstable-native-tabs";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Platform, StyleSheet, View, Text, useColorScheme, Animated } from "react-native";
 import { useColors } from "@/hooks/useColors";
@@ -48,21 +48,24 @@ function NativeTechTabs({ availablePendingCount, unreadCompletedCount, profileSe
         <Icon sf={{ default: "map", selected: "map.fill" }} />
         <Label>Map</Label>
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="available-orders" badge={badgeValue}>
+      <NativeTabs.Trigger name="available-orders">
         <Icon sf={{ default: "tray", selected: "tray.fill" }} />
         <Label>Available</Label>
+        <Badge>{badgeValue}</Badge>
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="orders" badge={ordersBadgeValue}>
-        <Icon sf={{ default: "list.bullet", selected: "list.bullet.fill" }} />
+      <NativeTabs.Trigger name="orders">
+        <Icon sf={{ default: "list.bullet", selected: "list.bullet" }} />
         <Label>Orders</Label>
+        <Badge>{ordersBadgeValue}</Badge>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="invoices">
         <Icon sf={{ default: "doc.text", selected: "doc.text.fill" }} />
         <Label>Invoices</Label>
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="profile" badge={profileBadge}>
+      <NativeTabs.Trigger name="profile">
         <Icon sf={{ default: "person", selected: "person.fill" }} />
         <Label>Profile</Label>
+        <Badge hidden={!profileSetupIncomplete}>•</Badge>
       </NativeTabs.Trigger>
     </NativeTabs>
   );

@@ -180,7 +180,7 @@ export default function ClientProfileScreen() {
     }
 
     setEditSaveLoading(true);
-    const result = await saveProfile(body, { address: editStreet.trim() }).finally(() => {
+    const result = await saveProfile({ ...body, address: editStreet.trim() }).finally(() => {
       setEditSaveLoading(false);
     });
 
