@@ -579,7 +579,7 @@ export default function WalletScreen() {
               >
                 <View style={[styles.txIcon, { backgroundColor: txColor(tx.pointsAmount) + "18" }]}>
                   <VectorIcon
-                    name={tx.pointsAmount > 0 ? "arrow-down-left" : "arrow-up-right"}
+                    name={tx.pointsAmount > 0 ? "download" : "send"}
                     size={16}
                     color={txColor(tx.pointsAmount)}
                   />

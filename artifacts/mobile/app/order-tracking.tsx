@@ -1601,7 +1601,6 @@ function NativeMapView({ order, techLat, techLng, clientLat, clientLng, routeCoo
           activeOpacity={1}
           onPress={() => setSegmentTooltip(null)}
           style={styles.nativeTooltipBackdrop}
-          pointerEvents="box-only"
         >
           <View style={[styles.nativeTooltipCard, { backgroundColor: "rgba(255,255,255,0.95)", borderColor: segmentTooltip.color }]}>
             <View style={[styles.trafficTooltipDot, { backgroundColor: segmentTooltip.color }]} />

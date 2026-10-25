@@ -20,6 +20,7 @@ interface FanniInputProps {
   keyboardType?: "default" | "email-address" | "numeric" | "phone-pad";
   multiline?: boolean;
   numberOfLines?: number;
+  maxLength?: number;
   error?: string;
   style?: ViewStyle;
   disabled?: boolean;
@@ -36,6 +37,7 @@ export default function FanniInput({
   keyboardType = "default",
   multiline = false,
   numberOfLines = 1,
+  maxLength,
   error,
   style,
   disabled = false,
@@ -98,6 +100,7 @@ export default function FanniInput({
           keyboardType={keyboardType}
           multiline={multiline}
           numberOfLines={numberOfLines}
+          maxLength={maxLength}
           editable={!disabled}
           autoCapitalize={autoCapitalize}
           onFocus={() => setFocused(true)}

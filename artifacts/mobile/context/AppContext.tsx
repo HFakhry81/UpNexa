@@ -29,6 +29,8 @@ export interface User {
   serviceCategories?: string[];
   serviceStart?: string;
   serviceEnd?: string;
+  isApproved?: boolean;
+  approvalStatus?: "pending_review" | "not_submitted" | "needs_correction" | "approved" | "rejected";
 }
 
 interface AppContextType {

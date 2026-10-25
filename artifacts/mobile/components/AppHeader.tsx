@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Platform } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter, type Href } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useColors } from "@/hooks/useColors";
 import { useApp } from "@/context/AppContext";
@@ -12,6 +12,7 @@ interface AppHeaderProps {
   showHome?: boolean;
   showLogout?: boolean;
   showLangToggle?: boolean;
+  homeHref?: Href;
   rightElement?: React.ReactNode;
   onBack?: () => void;
 }
@@ -23,6 +24,7 @@ export default function AppHeader({
   showHome = false,
   showLogout = false,
   showLangToggle = false,
+  homeHref = "/welcome",
   rightElement,
   onBack,
 }: AppHeaderProps) {
@@ -39,13 +41,13 @@ export default function AppHeader({
   };
 
   const handleHome = () => {
-    router.replace("/welcome");
+    router.replace(homeHref);
   };
 
   const handleBack = () => {
     if (onBack) onBack();
     else if (router.canGoBack()) router.back();
-    else router.replace("/welcome");
+    else router.replace(homeHref);
   };
 
   return (
