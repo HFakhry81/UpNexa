@@ -8,8 +8,8 @@ const __dirname =
   import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.url));
 
 // 2. تعيين القيم الافتراضية للبورت والمسار
-const rawPort = process.env.PORT || '3000';
-const port = Number(rawPort) > 0 ? Number(rawPort) : 3000;
+const rawPort = process.env.PORT || '5173';
+const port = Number(rawPort) > 0 ? Number(rawPort) : 5173;
 
 const basePath = process.env.BASE_PATH || '/';
 const isReplit = process.env.REPL_ID !== undefined;
@@ -55,7 +55,7 @@ export default defineConfig(async (): Promise<UserConfig> => {
     },
     server: {
       port,
-      strictPort: false,
+      strictPort: Boolean(process.env.PORT),
       host: '0.0.0.0',
       allowedHosts: true,
       fs: {

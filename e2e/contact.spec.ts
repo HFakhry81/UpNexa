@@ -9,7 +9,7 @@ test('Test contact form submission and Supabase integration', async ({ page }) =
     });
   });
 
-  await page.goto('/contact');
+  await page.goto('/contact', { waitUntil: 'domcontentloaded' });
 
   await page.locator('form input[type="text"]').first().fill('E2E Tester');
   await page.locator('form input[type="email"]').fill('tester@upnexa.com');
