@@ -781,32 +781,10 @@
 
 @layer utilities {
 
-  /* Comfortable multi-line display titles — room for Arabic descenders */
+  /* Comfortable multi-line display titles (golden-ratio-ish leading) */
   .page-title {
-    line-height: 1.65;
+    line-height: 1.55;
     text-wrap: balance;
-    overflow: visible;
-    padding-block: 0.1em 0.22em;
-  }
-
-  /* Product / service hero display titles */
-  .hero-display-title {
-    font-size: clamp(1.65rem, 3.6vw, 2.75rem) !important;
-    line-height: 1.65 !important;
-    overflow: visible;
-    padding-block: 0.12em 0.28em;
-    text-wrap: balance;
-    word-break: normal;
-    overflow-wrap: break-word;
-  }
-
-  .hero-display-title .title-grad,
-  .hero-display-title [style*="background-clip"],
-  .hero-display-title .gradient-text-fanni {
-    display: inline;
-    padding-bottom: 0.12em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
   }
 
   /* Card / badge body copy: dark ink in light mode, light ink in dark */
