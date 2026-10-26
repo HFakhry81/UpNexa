@@ -165,7 +165,7 @@ export function FanniPage() {
       <div className="relative z-10">
 
         {/* ── Hero ── */}
-        <section className="px-5 pb-12 pt-10 md:px-12 md:pt-14 max-w-5xl mx-auto">
+        <section className="mx-auto grid max-w-screen-2xl items-center gap-12 px-5 pb-12 pt-10 md:px-12 md:pt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05, duration: 0.6 }}>
 
             {/* Logo + name */}
@@ -186,7 +186,7 @@ export function FanniPage() {
             </span>
 
             {/* Headline */}
-            <h1 className="font-cairo mt-5 text-4xl font-black page-title leading-[1.55] text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
+            <h1 className="font-cairo mt-5 text-4xl font-black page-title leading-[1.618] text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
               في أقل من{' '}
               <span className="relative inline-block">
                 <span className="relative z-10 text-amber-400">دقيقة،</span>
@@ -219,6 +219,28 @@ export function FanniPage() {
                 <Star className="h-4 w-4 text-amber-400" />
                 شاهد لقطات الشاشة
               </a>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: -28 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.12 }}
+            className="relative flex min-w-0 justify-center"
+            aria-label="معاينة تطبيق فني"
+          >
+            <div className="absolute inset-x-10 top-12 h-3/4 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-[2.25rem] border border-amber-300/20 bg-[#0b1727] p-2 shadow-[0_28px_80px_-32px_rgba(245,158,11,0.55)]">
+              <img
+                src="/fanni_screenshots/app-hero.png"
+                alt="واجهة تطبيق فني لتحديد الموقع ومتابعة طلبات الصيانة"
+                className="max-h-[34rem] w-auto max-w-full rounded-[1.75rem] object-contain"
+                draggable="false"
+              />
+            </div>
+            <div className="absolute bottom-7 start-1 rounded-2xl border border-amber-300/20 bg-[#101c2b]/95 px-4 py-3 shadow-xl backdrop-blur-md sm:start-6">
+              <p className="font-cairo text-xs font-bold text-amber-200">فني موثوق قريب منك</p>
+              <p className="font-cairo mt-1 text-[11px] text-white/55">تابع طلب الصيانة خطوة بخطوة</p>
             </div>
           </motion.div>
         </section>

@@ -169,7 +169,7 @@ export function MawsedPage() {
         {/* ══════════════════════════════════════
             HERO
         ══════════════════════════════════════ */}
-        <section className="px-5 pb-12 pt-14 md:px-12 md:pt-20 max-w-6xl mx-auto">
+        <section className="mx-auto grid max-w-screen-2xl items-center gap-12 px-5 pb-12 pt-14 md:px-12 md:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
 
             {/* Logo + name */}
@@ -190,7 +190,7 @@ export function MawsedPage() {
             </span>
 
             {/* Headline */}
-            <h1 className="font-cairo mt-5 text-4xl font-black page-title leading-[1.55] text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
+            <h1 className="font-cairo mt-5 text-4xl font-black page-title leading-[1.618] text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
               {m.heroTitle}{' '}
               <span className="relative inline-block">
                 <span className="relative z-10 text-blue-400">{m.heroTitleAccent}</span>
@@ -229,6 +229,34 @@ export function MawsedPage() {
                   </span>
                 );
               })}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: isRTL ? -28 : 28 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.12 }}
+            className="relative min-w-0"
+            aria-label="معاينة لوحة موعد"
+          >
+            <div className="absolute -inset-5 rounded-[2.5rem] bg-blue-500/10 blur-2xl" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-blue-400/20 bg-[#071027] p-2 shadow-[0_25px_70px_-30px_rgba(37,99,235,0.65)]">
+              <div className="flex items-center gap-2 rounded-t-[1.25rem] bg-[#0d1830] px-4 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-300/80" />
+                <span className="mx-2 flex-1 rounded-full bg-white/[0.06] px-3 py-1 text-center text-[10px] text-white/45">maw3ed.upnexa.com</span>
+              </div>
+              <img
+                src="/mawsed_screenshots/dashboard2.png"
+                alt="لوحة تحكم موعد وإدارة الحجوزات"
+                className="aspect-[4/3] w-full rounded-b-[1.1rem] object-cover object-top"
+                draggable="false"
+              />
+            </div>
+            <div className="absolute -bottom-5 -start-3 rounded-2xl border border-blue-300/20 bg-[#101d3d]/95 px-4 py-3 shadow-xl backdrop-blur-md sm:-start-5">
+              <p className="font-cairo text-xs font-bold text-blue-200">الحجوزات في مكان واحد</p>
+              <p className="font-cairo mt-1 text-[11px] text-white/55">إدارة سهلة من لوحة تحكم واحدة</p>
             </div>
           </motion.div>
         </section>

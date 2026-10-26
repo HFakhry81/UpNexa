@@ -326,7 +326,7 @@
     font-size: clamp(1.7rem, 3vw, 2.35rem);
     font-weight: 800;
     letter-spacing: -0.05em;
-    line-height: 1.5;
+    line-height: 1.618;
   }
 
   .hero-console-arrow {
@@ -781,10 +781,10 @@
 
 @layer utilities {
 
-  /* Comfortable multi-line display titles (golden-ratio-ish leading).
+  /* Comfortable multi-line display titles using the golden ratio for line spacing.
      Keep type scale untouched — give descenders room via padding/overflow. */
   .page-title {
-    line-height: 1.55;
+    line-height: 1.618 !important;
     text-wrap: balance;
     overflow: visible;
     padding-block: 0.08em 0.2em;
