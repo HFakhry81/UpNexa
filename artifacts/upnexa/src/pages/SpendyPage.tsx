@@ -315,7 +315,7 @@ export function SpendyPage() {
                       transition={{ delay: 0.9, duration: 0.8, ease: 'easeOut' }}
                     />
                   </div>
-                  <p className="font-cairo mt-1.5 text-xs text-white/35">وفّرت ٢٬٠٤٠ ج من هدف ٣٬٠٠٠ ج</p>
+                  <p className="font-cairo mt-1.5 text-xs text-ink-500 dark:text-white/35">وفّرت ٢٬٠٤٠ ج من هدف ٣٬٠٠٠ ج</p>
                 </div>
               </div>
 
@@ -504,7 +504,7 @@ export function SpendyPage() {
               <p className="font-cairo mt-2 text-3xl font-black text-ink-900 dark:text-white md:text-4xl">
                 كل جنيه<br />محسوب.
               </p>
-              <p className="font-cairo mt-4 leading-relaxed text-white/55">
+              <p className="font-cairo mt-4 leading-relaxed text-ink-600 dark:text-white/55">
                 Spendy بيجيب المعاملات من كل حساباتك في الوقت الفعلي.
                 الفئات بتتطبق تلقائياً — وتقدر تعدّلها بضغطة واحدة.
                 قصتك المالية، دايماً محدّثة.
@@ -532,11 +532,11 @@ export function SpendyPage() {
           >
             <div className="mb-8 text-center">
               <p className="font-cairo text-2xl font-black text-ink-900 dark:text-white md:text-3xl">كل شيء في تطبيق واحد.</p>
-              <p className="font-cairo mt-2 text-sm text-white/45">لا باقة مدفوعة مطلوبة للمميزات اللي بتهم فعلاً.</p>
+              <p className="font-cairo mt-2 text-sm text-ink-500 dark:text-white/45">لا باقة مدفوعة مطلوبة للمميزات اللي بتهم فعلاً.</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {CHECKLIST.map((item) => (
-                <div key={item} className="flex items-start gap-2.5 text-sm text-white/65">
+                <div key={item} className="flex items-start gap-2.5 text-sm text-ink-700 dark:text-white/65">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <span className="font-cairo">{item}</span>
                 </div>

@@ -175,12 +175,12 @@ export function FanniPage() {
               </div>
               <div>
                 <p className="font-cairo text-2xl font-extrabold leading-tight text-ink-900 dark:text-white">فني</p>
-                <p className="text-sm text-amber-400/80">خدمات الصيانة المنزلية</p>
+                <p className="text-sm text-amber-700 dark:text-amber-400/80">خدمات الصيانة المنزلية</p>
               </div>
             </div>
 
             {/* Eyebrow */}
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-amber-400">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
               <Star className="h-3 w-3 fill-amber-400" />
               التطبيق الأكثر ثقة في مصر
             </span>
@@ -269,7 +269,7 @@ export function FanniPage() {
                   </span>
                   <div>
                     <h3 className="font-cairo text-base font-bold text-ink-900 dark:text-white">{f.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-white/55">{f.desc}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-600 dark:text-white/55">{f.desc}</p>
                   </div>
                 </div>
               </motion.div>
@@ -281,7 +281,7 @@ export function FanniPage() {
             <p className="font-cairo mb-4 text-center text-sm font-bold text-ink-600 dark:text-white/70">الخدمات المتاحة</p>
             <div className="flex flex-wrap justify-center gap-2">
               {['⚡ كهرباء', '🔧 سباكة', '❄️ تكييف', '🪵 نجارة', '🎨 دهانات', '🏠 أجهزة منزلية', '🐛 مكافحة حشرات', '🧱 أرضيات'].map((s) => (
-                <span key={s} className="rounded-full border border-amber-400/20 bg-amber-400/[0.08] px-4 py-1.5 text-xs font-semibold text-amber-300">
+                <span key={s} className="rounded-full border border-amber-400/20 bg-amber-400/[0.08] px-4 py-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
                   {s}
                 </span>
               ))}
@@ -388,7 +388,7 @@ export function FanniPage() {
                 'خدمة عملاء متاحة على مدار الساعة',
                 'فنيون معتمدون ومُقيَّمون من عملاء حقيقيين',
               ].map((item) => (
-                <div key={item} className="flex items-center gap-3 text-sm text-white/75">
+                <div key={item} className="flex items-center gap-3 text-sm text-ink-700 dark:text-white/75">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-400" />
                   {item}
                 </div>
@@ -448,7 +448,7 @@ export function FanniPage() {
             </a>
           </div>
 
-          <p className="relative mt-6 text-xs text-white/35">
+          <p className="relative mt-6 text-xs text-ink-500 dark:text-white/35">
             © 2026 Fanni App — جميع الحقوق محفوظة. مُطوَّر بواسطة UpNexa.
           </p>
         </section>

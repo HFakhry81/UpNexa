@@ -185,14 +185,14 @@ function ArchitectureSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
                   <div key={label} className="rounded-lg border border-ink-200/70 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] px-2 py-3 text-center">
                     <Network className="mx-auto h-4 w-4" style={{ color: 'var(--service-accent)' }} />
                     <span className="mt-2 block text-[9px] font-bold tracking-widest text-ink-400 dark:text-slate-500">{label}</span>
-                    <span className="mt-1 block text-[10px] text-emerald-300">{ui.online}</span>
+                    <span className="mt-1 block text-[10px] text-emerald-700 dark:text-emerald-300">{ui.online}</span>
                     {index < 2 && <span className="absolute" />}
                   </div>
                 ))}
               </div>
             </div>
             <div className="flex items-center justify-between border-t border-ink-200/70 dark:border-white/10 pt-4 text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-slate-500">
-               <span>{ui.failoverReady}</span><span className="text-emerald-300">{ui.operational}</span>
+               <span>{ui.failoverReady}</span><span className="text-emerald-700 dark:text-emerald-300">{ui.operational}</span>
             </div>
           </div>
         </Reveal>
@@ -240,7 +240,7 @@ function ArchitectureSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
              <p className="service-kicker text-xs font-bold">{ui.selectedScenario}</p>
             <h3 className="mt-3 text-2xl font-bold text-ink-900 dark:text-white">{detail.cases[activeCase].title}</h3>
             <p className="service-muted mt-3 max-w-xl leading-7">{detail.cases[activeCase].body}</p>
-             <div className="mt-7 flex items-center gap-2 text-xs font-bold text-emerald-300"><Check className="h-4 w-4" /> {ui.documentedPlan}</div>
+             <div className="mt-7 flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300"><Check className="h-4 w-4" /> {ui.documentedPlan}</div>
           </div>
         </div>
       </Reveal>
@@ -266,7 +266,7 @@ function DefenseSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
             <ShieldCheck className="h-16 w-16" style={{ color: 'var(--service-accent)' }} />
              <span className="absolute -bottom-8 text-[10px] font-bold tracking-[0.2em] text-ink-400 dark:text-slate-500">{ui.shieldLabel}</span>
           </div>
-           <div className="absolute left-5 top-5 rounded-lg border border-ink-200/70 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] px-3 py-2 text-[10px] font-bold text-ink-500 dark:text-slate-400">{ui.threatMap} <span className="ms-2 text-emerald-300">{ui.clear}</span></div>
+           <div className="absolute left-5 top-5 rounded-lg border border-ink-200/70 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] px-3 py-2 text-[10px] font-bold text-ink-500 dark:text-slate-400">{ui.threatMap} <span className="ms-2 text-emerald-700 dark:text-emerald-300">{ui.clear}</span></div>
            <div className="absolute bottom-5 right-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-slate-500"><span className="h-2 w-2 rounded-full bg-emerald-300" /> {ui.policyEngine}</div>
         </Reveal>
         <div className="space-y-2">
@@ -429,7 +429,7 @@ export function ServicePage({ slug }: { slug?: string }) {
                   <div className="absolute bottom-5 start-5 end-5 flex items-end justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-500 dark:text-white/60">{ui.fieldSystem}</p><p className="mt-1 text-sm font-bold text-ink-900 dark:text-white">{detail.title}</p></div><span className="grid h-10 w-10 place-items-center rounded-full border border-ink-200 dark:border-white/20 bg-black/20 backdrop-blur"><ArrowRight className="h-4 w-4 text-ink-900 dark:text-white" /></span></div>
                 </div>
               </div>
-              <div className="service-panel absolute -bottom-5 -start-3 hidden rounded-xl px-4 py-3 sm:block"><span className="text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-slate-500">{ui.systemStatus}</span><div className="mt-1 flex items-center gap-2 text-xs font-bold text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-300" /> {ui.operationalMonitored}</div></div>
+              <div className="service-panel absolute -bottom-5 -start-3 hidden rounded-xl px-4 py-3 sm:block"><span className="text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-slate-500">{ui.systemStatus}</span><div className="mt-1 flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-300" /> {ui.operationalMonitored}</div></div>
             </Reveal>
           </div>
           <MetricStrip metrics={detail.metrics} />
