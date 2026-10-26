@@ -46,9 +46,9 @@ export function HomePage() {
   const Arrow = isRTL ? ArrowRight : ArrowUpRight;
 
   return (
-    <main className="home-page overflow-x-hidden">
+    <main className="home-page overflow-hidden">
       {/* ── HERO ── */}
-      <section className="homepage-hero relative isolate overflow-x-hidden pb-20 pt-28 sm:pb-24 sm:pt-36">
+      <section className="homepage-hero relative isolate overflow-hidden pb-20 pt-28 sm:pb-24 sm:pt-36">
         {/* Aurora */}
         <div className="aurora-wrap" aria-hidden="true">
           <div className="aurora aurora-1" />
@@ -75,7 +75,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.08 }}
-                className="hero-display-title mt-6 max-w-3xl font-extrabold page-title tracking-normal text-ink-900 dark:text-white"
+                className="mt-6 max-w-3xl text-4xl font-extrabold page-title leading-[1.55] tracking-[-0.035em] text-ink-900 dark:text-white sm:text-5xl md:text-6xl"
                 data-testid="text-hero-title"
               >
                 {t.hero.title}
@@ -165,7 +165,7 @@ export function HomePage() {
             className="mx-auto max-w-2xl text-center"
           >
             <span className="badge-soon">{t.spotlight.eyebrow}</span>
-            <h2 className="mt-4 text-2xl font-extrabold page-title leading-[1.65] tracking-normal text-ink-900 dark:text-white sm:text-3xl">
+            <h2 className="mt-4 text-3xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
               {t.spotlight.title}
             </h2>
             <p className="mt-4 text-lg text-ink-500 dark:text-ink-300">{t.spotlight.desc}</p>
@@ -245,7 +245,7 @@ export function HomePage() {
             className="mx-auto max-w-2xl text-center"
           >
             <span className="badge-soon">{t.services.eyebrow}</span>
-            <h2 className="mt-4 text-2xl font-extrabold page-title leading-[1.65] tracking-normal text-ink-900 dark:text-white sm:text-3xl">
+            <h2 className="mt-4 text-3xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
               {t.services.title}
             </h2>
             <p className="mt-4 text-lg text-ink-500 dark:text-ink-300">{t.services.desc}</p>
@@ -308,7 +308,7 @@ export function HomePage() {
             className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-ink-200/80 bg-gradient-to-br from-ink-50 to-white p-10 shadow-soft dark:border-white/10 dark:from-white/[0.04] dark:to-white/[0.01] sm:p-14"
           >
             <div className="text-center">
-              <h2 className="text-xl font-extrabold page-title leading-[1.65] tracking-normal text-ink-900 dark:text-white sm:text-2xl">
+              <h2 className="text-2xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-3xl">
                 {t.trust.title}
               </h2>
               <p className="mt-3 text-ink-500 dark:text-ink-400">{t.trust.desc}</p>
