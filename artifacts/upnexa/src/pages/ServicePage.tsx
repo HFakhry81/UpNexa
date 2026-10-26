@@ -394,7 +394,7 @@ export function ServicePage({ slug }: { slug?: string }) {
   const theme = SERVICE_THEMES[entry.mode];
   const ui = t.serviceUi;
   return (
-    <main className={`enterprise-page ${theme} min-h-[100dvh] overflow-hidden pt-24 sm:pt-28`} data-testid={`service-page-${slug}`}>
+    <main className={`enterprise-page ${theme} min-h-[100dvh] overflow-x-hidden pt-24 sm:pt-28`} data-testid={`service-page-${slug}`}>
       <section className="relative pb-16 sm:pb-20">
         <div className="service-grid pointer-events-none absolute inset-0 opacity-60" />
         <div className="container-px">
@@ -443,7 +443,7 @@ export function ServicePage({ slug }: { slug?: string }) {
       {entry.mode === 'training' && <TrainingSection detail={detail} ui={ui} />}
 
       <section className="container-px pb-20 sm:pb-28">
-        <Reveal className="service-panel relative overflow-hidden rounded-3xl p-7 sm:p-12">
+        <Reveal className="service-panel relative overflow-visible rounded-3xl p-10 sm:p-14">
           <div className="pointer-events-none absolute -end-20 -top-24 h-72 w-72 rounded-full border border-[var(--service-accent-border)]" />
           <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div className="max-w-2xl"><p className="service-kicker text-xs font-bold">{ui.nextMove}</p><h2 className="mt-3 text-3xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-4xl">{detail.closingTitle}</h2><p className="service-muted mt-4 leading-7">{detail.closingDesc}</p></div>

@@ -63,7 +63,7 @@ export function ProductsPage() {
   const lang = isRTL ? 'ar' : 'en';
 
   return (
-    <main className="overflow-hidden pt-28 sm:pt-32">
+    <main className="overflow-x-hidden pt-28 sm:pt-32">
       <section className="relative isolate pb-16">
         <div className="aurora-wrap" aria-hidden="true">
           <div className="aurora aurora-1" />
