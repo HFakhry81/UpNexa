@@ -75,7 +75,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.08 }}
-                className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.3] tracking-[-0.035em] text-ink-900 dark:text-white sm:text-5xl md:text-6xl"
+                className="mt-6 max-w-3xl text-4xl font-extrabold page-title leading-[1.55] tracking-[-0.035em] text-ink-900 dark:text-white sm:text-5xl md:text-6xl"
                 data-testid="text-hero-title"
               >
                 {t.hero.title}
@@ -165,7 +165,7 @@ export function HomePage() {
             className="mx-auto max-w-2xl text-center"
           >
             <span className="badge-soon">{t.spotlight.eyebrow}</span>
-            <h2 className="mt-4 text-3xl font-extrabold leading-[1.3] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
               {t.spotlight.title}
             </h2>
             <p className="mt-4 text-lg text-ink-500 dark:text-ink-300">{t.spotlight.desc}</p>
@@ -245,7 +245,7 @@ export function HomePage() {
             className="mx-auto max-w-2xl text-center"
           >
             <span className="badge-soon">{t.services.eyebrow}</span>
-            <h2 className="mt-4 text-3xl font-extrabold leading-[1.3] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
               {t.services.title}
             </h2>
             <p className="mt-4 text-lg text-ink-500 dark:text-ink-300">{t.services.desc}</p>
@@ -284,7 +284,7 @@ export function HomePage() {
                         <p className="mt-1 text-sm font-medium text-brand-600 dark:text-brand-300">{service.tagline}</p>
                       </div>
                     </div>
-                    <p className="relative mt-4 flex-1 text-sm leading-relaxed text-ink-500 dark:text-ink-400">{service.desc}</p>
+                    <p className="card-copy relative mt-4 flex-1 text-sm leading-relaxed">{service.desc}</p>
                     <div className="relative mt-5 flex items-center gap-1.5 text-sm font-semibold text-brand-700 dark:text-brand-300">
                       {t.services.learnMore}
                       <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -308,7 +308,7 @@ export function HomePage() {
             className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-ink-200/80 bg-gradient-to-br from-ink-50 to-white p-10 shadow-soft dark:border-white/10 dark:from-white/[0.04] dark:to-white/[0.01] sm:p-14"
           >
             <div className="text-center">
-              <h2 className="text-2xl font-extrabold leading-[1.3] tracking-tight text-ink-900 dark:text-white sm:text-3xl">
+              <h2 className="text-2xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-3xl">
                 {t.trust.title}
               </h2>
               <p className="mt-3 text-ink-500 dark:text-ink-400">{t.trust.desc}</p>
@@ -476,17 +476,17 @@ function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo,
         </div>
       </div>
 
-      <p className="relative mt-5 text-sm leading-relaxed text-ink-500 dark:text-ink-400">{desc}</p>
+      <p className="card-copy relative mt-5 text-sm leading-relaxed">{desc}</p>
 
-      {/* Feature pills */}
-      <div className="relative mt-5 flex flex-wrap gap-2">
+      {/* Feature pills — spaced clear of body copy */}
+      <div className="relative z-10 mt-6 flex flex-wrap gap-2.5">
         {features.map((f) => (
           <span
             key={f.key}
             className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold"
-            style={{ borderColor: `${accentFrom}30`, background: `${accentFrom}10`, color: accentFrom }}
+            style={{ borderColor: `${accentFrom}55`, background: `${accentFrom}18`, color: accentFrom }}
           >
-            <f.icon className="h-3.5 w-3.5" />
+            <f.icon className="h-3.5 w-3.5 shrink-0" />
             {featureLabels[f.key]?.[lang] ?? f.key}
           </span>
         ))}

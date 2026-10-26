@@ -42,10 +42,14 @@ export default {
         'tightish': '-0.02em',
         'tighter2': '-0.04em',
       },
+      lineHeight: {
+        'display': '1.55',
+        'golden': '1.618',
+      },
       fontSize: {
-        'display-xl': ['clamp(2.75rem, 6vw, 5.5rem)', { lineHeight: '1.02', letterSpacing: '-0.04em' }],
-        'display-lg': ['clamp(2.25rem, 5vw, 4rem)', { lineHeight: '1.05', letterSpacing: '-0.035em' }],
-        'display-md': ['clamp(1.875rem, 4vw, 3rem)', { lineHeight: '1.1', letterSpacing: '-0.03em' }],
+        'display-xl': ['clamp(2.75rem, 6vw, 5.5rem)', { lineHeight: '1.5', letterSpacing: '-0.04em' }],
+        'display-lg': ['clamp(2.25rem, 5vw, 4rem)', { lineHeight: '1.55', letterSpacing: '-0.035em' }],
+        'display-md': ['clamp(1.875rem, 4vw, 3rem)', { lineHeight: '1.55', letterSpacing: '-0.03em' }],
       },
       boxShadow: {
         'soft': '0 1px 2px rgba(17,17,17,0.04), 0 8px 24px -12px rgba(17,17,17,0.12)',

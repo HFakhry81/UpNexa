@@ -78,7 +78,7 @@ export function ProductsPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
-              className="mt-6 text-4xl font-extrabold leading-[1.3] tracking-tight text-ink-900 dark:text-white sm:text-5xl"
+              className="mt-6 text-4xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl"
             >
               {t.productsIndex.title}
             </motion.h1>
@@ -86,7 +86,7 @@ export function ProductsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.16 }}
-              className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-500 dark:text-ink-300"
+              className="card-copy-muted mx-auto mt-6 max-w-2xl text-lg leading-relaxed"
             >
               {t.productsIndex.desc}
             </motion.p>
@@ -128,7 +128,7 @@ export function ProductsPage() {
                     <p className="mt-2 text-lg font-bold" style={{ color: product.accent }}>
                       {copy.tagline}
                     </p>
-                    <p className="mt-4 leading-relaxed text-ink-500 dark:text-ink-300">{copy.description}</p>
+                    <p className="card-copy mt-4 leading-relaxed">{copy.description}</p>
                     <ul className="mt-6 space-y-3">
                       {copy.highlights.map((highlight) => (
                         <li key={highlight} className="flex items-center gap-2 text-sm text-ink-700 dark:text-ink-200">

@@ -55,7 +55,7 @@ export function ServicesPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
-              className="mt-6 text-4xl font-extrabold leading-[1.3] tracking-tight text-ink-900 dark:text-white sm:text-5xl"
+              className="mt-6 text-4xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl"
             >
               {t.servicesIndex.title}
             </motion.h1>
@@ -93,7 +93,7 @@ export function ServicesPage() {
                     </span>
                     <h2 className="mt-5 text-lg font-bold text-ink-900 dark:text-white">{service.title}</h2>
                     <p className="mt-2 text-sm font-semibold text-brand-600 dark:text-brand-300">{service.tagline}</p>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-500 dark:text-ink-400">{service.desc}</p>
+                    <p className="card-copy mt-3 flex-1 text-sm leading-relaxed">{service.desc}</p>
                     <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 dark:text-brand-300">
                       {t.servicesIndex.viewDetails}
                       <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
