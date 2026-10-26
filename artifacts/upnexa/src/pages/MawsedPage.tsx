@@ -237,11 +237,11 @@ export function MawsedPage() {
             TRUST BADGES
         ══════════════════════════════════════ */}
         <section className="px-5 pb-14 md:px-12 max-w-6xl mx-auto">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
             {BADGES.map((b, i) => (
               <motion.div key={b.valKey}
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.07 }}
-                className="flex flex-col items-center gap-2 rounded-2xl border border-ink-200/70 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] py-5 px-3 text-center backdrop-blur-sm"
+                className="trust-badge-card rounded-2xl border border-ink-200/70 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] backdrop-blur-sm"
                 style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)' }}>
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-400/15 text-blue-400">
                   <b.icon className="h-5 w-5" />
@@ -261,7 +261,7 @@ export function MawsedPage() {
             initial={{ opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative overflow-hidden rounded-3xl border border-blue-500/30 p-8 md:p-10"
+            className="relative overflow-visible rounded-3xl border border-blue-500/30 p-10 md:p-14"
             style={{ background: 'linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(99,102,241,0.12) 100%)' }}>
             <div className="pointer-events-none absolute inset-0 rounded-3xl"
               style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 0 80px -20px rgba(37,99,235,0.4)' }} />
@@ -299,7 +299,7 @@ export function MawsedPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
-                className="group relative overflow-hidden rounded-2xl border border-ink-200 dark:border-blue-900/60 bg-white dark:bg-white/[0.03] p-6 transition-all hover:border-blue-400/30 hover:bg-ink-100/80 dark:bg-white/[0.06]"
+                className="group relative title-fit-card overflow-visible rounded-2xl border border-ink-200 dark:border-blue-900/60 bg-white dark:bg-white/[0.03] transition-all hover:border-blue-400/30 hover:bg-ink-100/80 dark:bg-white/[0.06]"
                 style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)' }}>
                 <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${f.glow} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
                 <div className="relative flex items-start gap-4">
@@ -574,7 +574,7 @@ export function MawsedPage() {
         {/* ══════════════════════════════════════
             FINAL CTA
         ══════════════════════════════════════ */}
-        <section className="relative mx-5 mb-16 overflow-hidden rounded-3xl p-8 text-center md:mx-12 md:p-14 max-w-5xl lg:mx-auto"
+        <section className="relative mx-5 mb-16 overflow-visible rounded-3xl p-12 text-center md:mx-12 md:p-20 max-w-5xl lg:mx-auto"
           style={{ background: 'linear-gradient(135deg, rgba(37,99,235,0.25) 0%, rgba(99,102,241,0.18) 100%)', border: '1px solid rgba(37,99,235,0.3)' }}>
           <div className="pointer-events-none absolute inset-0 rounded-3xl"
             style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 0 80px -20px rgba(37,99,235,0.5)' }} />

@@ -31,7 +31,7 @@ export function AboutPage() {
   const Arrow = ArrowUpRight;
 
   return (
-    <main className="overflow-hidden pt-28 sm:pt-32">
+    <main className="overflow-x-hidden pt-28 sm:pt-32">
       {/* Hero */}
       <section className="relative isolate pb-16 sm:pb-20">
         <div className="aurora-wrap" aria-hidden="true">
@@ -102,7 +102,7 @@ export function AboutPage() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="relative overflow-hidden rounded-[2rem] border border-brand-200/80 bg-gradient-to-br from-brand-50 via-white to-white p-7 shadow-soft dark:border-brand-400/20 dark:from-brand-500/15 dark:via-white/[0.04] dark:to-white/[0.02] sm:p-9"
+              className="relative overflow-visible rounded-[2rem] border border-brand-200/80 bg-gradient-to-br from-brand-50 via-white to-white p-9 shadow-soft dark:border-brand-400/20 dark:from-brand-500/15 dark:via-white/[0.04] dark:to-white/[0.02] sm:p-12"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-600 text-white shadow-lg dark:bg-brand-500">
@@ -141,7 +141,7 @@ export function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.08 }}
-              className="relative overflow-hidden rounded-[2rem] border border-ink-200/80 bg-gradient-to-br from-ink-50 via-white to-white p-7 shadow-soft dark:border-white/10 dark:from-white/[0.06] dark:via-white/[0.03] dark:to-transparent sm:p-9"
+              className="relative overflow-visible rounded-[2rem] border border-ink-200/80 bg-gradient-to-br from-ink-50 via-white to-white p-9 shadow-soft dark:border-white/10 dark:from-white/[0.06] dark:via-white/[0.03] dark:to-transparent sm:p-12"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ink-900 text-white shadow-lg dark:bg-white dark:text-ink-900">
@@ -288,7 +288,7 @@ export function AboutPage() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-brand-200/70 bg-gradient-to-br from-brand-600 via-brand-700 to-ink-900 p-10 text-center text-white shadow-soft sm:p-14"
+            className="relative mx-auto max-w-4xl overflow-visible rounded-[2rem] border border-brand-200/70 bg-gradient-to-br from-brand-600 via-brand-700 to-ink-900 p-12 text-center text-white shadow-soft sm:p-16"
           >
             <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
               <div className="absolute -left-10 top-0 h-40 w-40 rounded-full bg-white/20 blur-3xl" />

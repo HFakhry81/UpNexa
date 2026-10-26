@@ -153,8 +153,8 @@ export function SpendyPage() {
       <div className="relative z-10">
 
         {/* ── Hero ── */}
-        <section className="mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-12 md:pt-32">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+        <section className="mx-auto max-w-6xl px-5 pb-20 pt-28 md:px-12 md:pb-24 md:pt-36">
+          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
 
             {/* Right — copy (RTL: right is first visually) */}
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -225,7 +225,7 @@ export function SpendyPage() {
             >
               {/* Main card */}
               <div
-                className="relative z-0 overflow-hidden rounded-3xl border border-ink-200/80 bg-white p-6 shadow-soft dark:border-white/[0.08] dark:bg-white/[0.04]"
+                className="relative z-0 overflow-visible rounded-3xl border border-ink-200/80 bg-white p-7 shadow-soft dark:border-white/[0.08] dark:bg-white/[0.04] sm:p-8"
                 style={{
                   boxShadow: '0 0 80px -20px rgba(16,185,129,0.2), inset 0 1px 0 rgba(255,255,255,0.08)',
                   backdropFilter: 'blur(20px)',
@@ -359,7 +359,7 @@ export function SpendyPage() {
 
         {/* ── Trust badges ── */}
         <section className="mx-auto max-w-6xl px-5 pb-16 md:px-12">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
             {BADGES.map((b, i) => (
               <motion.div
                 key={b.label}
@@ -367,7 +367,7 @@ export function SpendyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
-                className="flex flex-col items-center gap-2 rounded-2xl border border-ink-200/70 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] py-5 px-3 text-center backdrop-blur-sm"
+                className="trust-badge-card rounded-2xl border border-ink-200/70 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] backdrop-blur-sm"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                   <b.icon className="h-5 w-5" />
@@ -395,7 +395,7 @@ export function SpendyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.09 }}
-                className="group relative overflow-hidden rounded-2xl border border-ink-200/70 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 transition-all hover:border-emerald-500/20 hover:bg-ink-100/70 dark:bg-white/[0.05]"
+                className="group relative title-fit-card overflow-visible rounded-2xl border border-ink-200/70 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] transition-all hover:border-emerald-500/20 hover:bg-ink-100/70 dark:bg-white/[0.05]"
               >
                 <div className={`pointer-events-none absolute inset-0 bg-gradient-to-bl ${f.color} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
                 <div className="relative flex items-start gap-4">
@@ -547,7 +547,7 @@ export function SpendyPage() {
         {/* ── Download CTA ── */}
         <section
           id="تحميل"
-          className="relative mx-5 mb-16 overflow-hidden rounded-3xl p-10 text-center md:mx-12 md:p-16 max-w-6xl lg:mx-auto"
+          className="relative mx-5 mb-16 overflow-visible rounded-3xl p-12 text-center md:mx-12 md:p-20 max-w-6xl lg:mx-auto"
           style={{
             background: 'linear-gradient(135deg, rgba(16,185,129,0.15) 0%, rgba(59,130,246,0.10) 100%)',
             border: '1px solid rgba(16,185,129,0.15)',

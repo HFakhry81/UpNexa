@@ -40,7 +40,7 @@ export function ServicesPage() {
   const Arrow = isRTL ? ArrowRight : ArrowUpRight;
 
   return (
-    <main className="overflow-hidden pt-28 sm:pt-32">
+    <main className="overflow-x-hidden pt-28 sm:pt-32">
       <section className="relative isolate pb-16">
         <div className="aurora-wrap" aria-hidden="true">
           <div className="aurora aurora-1" />
@@ -86,7 +86,7 @@ export function ServicesPage() {
                 >
                   <Link
                     href={`/services/${item.slug}`}
-                    className={`group relative flex h-full min-h-64 flex-col overflow-hidden rounded-3xl border border-ink-200/80 bg-gradient-to-br ${item.tone} bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-slate-950/40`}
+                    className={`group relative flex h-full min-h-72 flex-col overflow-visible rounded-3xl border border-ink-200/80 bg-gradient-to-br ${item.tone} bg-white p-8 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-slate-950/40`}
                   >
                     <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
                       <Icon className="h-6 w-6" />

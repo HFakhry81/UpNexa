@@ -46,9 +46,9 @@ export function HomePage() {
   const Arrow = isRTL ? ArrowRight : ArrowUpRight;
 
   return (
-    <main className="home-page overflow-hidden">
+    <main className="home-page overflow-x-hidden">
       {/* ── HERO ── */}
-      <section className="homepage-hero relative isolate overflow-hidden pb-20 pt-28 sm:pb-24 sm:pt-36">
+      <section className="homepage-hero relative isolate overflow-x-hidden pb-24 pt-28 sm:pb-28 sm:pt-36">
         {/* Aurora */}
         <div className="aurora-wrap" aria-hidden="true">
           <div className="aurora aurora-1" />
@@ -265,7 +265,7 @@ export function HomePage() {
                 >
                   <Link
                     href={`/services/${item.slug}`}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-200/80 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
+                    className="group relative flex h-full min-h-[16rem] flex-col overflow-visible rounded-3xl border border-ink-200/80 bg-white p-8 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
                     data-testid={`link-service-${item.key}`}
                   >
                     {/* Glow on hover */}
@@ -305,7 +305,7 @@ export function HomePage() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-ink-200/80 bg-gradient-to-br from-ink-50 to-white p-10 shadow-soft dark:border-white/10 dark:from-white/[0.04] dark:to-white/[0.01] sm:p-14"
+            className="mx-auto max-w-5xl overflow-visible rounded-3xl border border-ink-200/80 bg-gradient-to-br from-ink-50 to-white p-12 shadow-soft dark:border-white/10 dark:from-white/[0.04] dark:to-white/[0.01] sm:p-16"
           >
             <div className="text-center">
               <h2 className="text-2xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-3xl">
@@ -455,7 +455,7 @@ function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo,
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="group relative overflow-hidden rounded-3xl border border-ink-200/80 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
+      className="group relative min-h-[15rem] overflow-visible rounded-3xl border border-ink-200/80 bg-white p-9 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
       data-testid={`card-product-${name}`}
     >
       {/* Accent glow */}

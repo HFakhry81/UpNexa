@@ -225,14 +225,14 @@ export function FanniPage() {
 
         {/* ── Trust badges ── */}
         <section className="px-5 pb-12 md:px-12 max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
             {BADGES.map((b, i) => (
               <motion.div
                 key={b.label}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 + i * 0.07 }}
-                className="flex flex-col items-center gap-2 rounded-2xl border border-ink-200/70 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] py-5 px-3 text-center backdrop-blur-sm"
+                className="trust-badge-card rounded-2xl border border-ink-200/70 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] backdrop-blur-sm"
                 style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)' }}
               >
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-amber-400/15 text-amber-400">
@@ -259,7 +259,7 @@ export function FanniPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 + i * 0.08 }}
-                className="group relative overflow-hidden rounded-2xl border border-ink-200 dark:border-[#3B1D66] bg-white dark:bg-white/[0.03] p-6 transition-all hover:border-amber-400/30 hover:bg-ink-100/80 dark:bg-white/[0.06]"
+                className="group relative title-fit-card overflow-visible rounded-2xl border border-ink-200 dark:border-[#3B1D66] bg-white dark:bg-white/[0.03] transition-all hover:border-amber-400/30 hover:bg-ink-100/80 dark:bg-white/[0.06]"
                 style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)' }}
               >
                 <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${f.glow} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
@@ -400,7 +400,7 @@ export function FanniPage() {
         {/* ── Download CTA ── */}
         <section
           id="تحميل-التطبيق"
-          className="relative mx-5 mb-16 overflow-hidden rounded-3xl p-8 text-center md:mx-12 md:p-12 max-w-5xl lg:mx-auto"
+          className="relative mx-5 mb-16 overflow-visible rounded-3xl p-12 text-center md:mx-12 md:p-16 max-w-5xl lg:mx-auto"
           style={{
             background: 'linear-gradient(135deg, #FF9F1C22 0%, #5B4DFF22 100%)',
             border: '1px solid rgba(255,159,28,0.2)',
