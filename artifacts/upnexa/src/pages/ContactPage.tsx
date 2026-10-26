@@ -4,6 +4,14 @@ import { Mail, Send, CircleCheck as CheckCircle2, CircleAlert as AlertCircle, Cl
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabaseClient';
 
+const CONTACT_EMAIL = 'Info@UpNexa-eg.com';
+
+function apiBase(): string | null {
+  const raw = import.meta.env.VITE_API_URL as string | undefined;
+  if (!raw) return null;
+  return raw.replace(/\/$/, '');
+}
+
 export function ContactPage() {
   const { t } = useLang();
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
@@ -26,20 +34,54 @@ export function ContactPage() {
       return;
     }
 
+    const payload = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      company: form.company.trim() || null,
+      message: form.message.trim(),
+    };
+
     setStatus('sending');
     try {
-      if (!supabase) {
+      let supabaseOk = false;
+      let apiOk = false;
+
+      if (supabase) {
+        const { error: dbError } = await supabase.from('contact_messages').insert(payload);
+        if (dbError) throw dbError;
+        supabaseOk = true;
+      }
+
+      const base = apiBase();
+      if (base) {
+        try {
+          const res = await fetch(`${base}/contact`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: payload.name,
+              email: payload.email,
+              company: payload.company ?? undefined,
+              message: payload.message,
+            }),
+          });
+          if (res.ok) {
+            apiOk = true;
+          } else if (!supabaseOk) {
+            const body = await res.json().catch(() => ({}));
+            throw new Error(body?.error || `API ${res.status}`);
+          }
+        } catch (err) {
+          if (!supabaseOk) throw err;
+        }
+      }
+
+      if (!supabaseOk && !apiOk) {
         setError(t.contact.errorConfig);
         setStatus('error');
         return;
       }
-      const { error: dbError } = await supabase.from('contact_messages').insert({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        company: form.company.trim() || null,
-        message: form.message.trim(),
-      });
-      if (dbError) throw dbError;
+
       setStatus('success');
       setForm({ name: '', email: '', company: '', message: '' });
     } catch {
@@ -50,7 +92,6 @@ export function ContactPage() {
 
   return (
     <main className="overflow-hidden pt-28 sm:pt-32">
-      {/* Hero */}
       <section className="relative isolate pb-16">
         <div className="aurora-wrap" aria-hidden="true">
           <div className="aurora aurora-1" />
@@ -86,11 +127,9 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* Form + sidebar */}
       <section className="pb-24">
         <div className="container-px">
           <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1.4fr_1fr]">
-            {/* Form */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -174,7 +213,6 @@ export function ContactPage() {
               )}
             </motion.div>
 
-            {/* Sidebar */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -192,7 +230,12 @@ export function ContactPage() {
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-ink-900 dark:text-white">{t.contact.email}</p>
-                      <p className="text-sm text-ink-500 dark:text-ink-400">{t.contact.emailVal}</p>
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}`}
+                        className="text-sm font-medium text-brand-700 underline-offset-2 hover:underline dark:text-brand-300"
+                      >
+                        {t.contact.emailVal}
+                      </a>
                       <p className="mt-0.5 text-xs text-ink-400">{t.contact.emailNote}</p>
                     </div>
                   </div>
@@ -204,7 +247,9 @@ export function ContactPage() {
                       <p className="text-sm font-semibold text-ink-900 dark:text-white">{t.contact.followUs}</p>
                       <div className="mt-1 flex flex-wrap gap-2">
                         {['LinkedIn', 'X', 'GitHub'].map((s) => (
-                          <span key={s} className="chip text-xs">{s} · {t.contact.soon}</span>
+                          <span key={s} className="chip text-xs">
+                            {s} · {t.contact.soon}
+                          </span>
                         ))}
                       </div>
                     </div>
@@ -214,7 +259,7 @@ export function ContactPage() {
                       <Globe className="h-5 w-5" />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-ink-900 dark:text-white">Online-first</p>
+                      <p className="text-sm font-semibold text-ink-900 dark:text-white">Online-only</p>
                       <p className="text-sm text-ink-500 dark:text-ink-400">UpNexa · 2026</p>
                     </div>
                   </div>

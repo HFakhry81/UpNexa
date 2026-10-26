@@ -49,6 +49,8 @@ export default defineConfig(async (): Promise<UserConfig> => {
       dedupe: ['react', 'react-dom'],
     },
     root: path.resolve(__dirname),
+    // Load VITE_* from monorepo root (.env.local / .env.production)
+    envDir: path.resolve(__dirname, '..', '..'),
     build: {
       outDir: path.resolve(__dirname, 'dist/public'),
       emptyOutDir: true,
