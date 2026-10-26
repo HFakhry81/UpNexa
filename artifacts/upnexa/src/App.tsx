@@ -28,10 +28,10 @@ function PageMeta() {
   const [location] = useLocation();
   const metaByPath = {
     '/': {
-      ar: 'حلول رقمية وتطبيقات تطوّر أعمالك وحياتك',
-      en: 'Digital solutions and apps built to grow your business',
-      descriptionAr: 'UpNexa تطوّر تطبيقات ذكية وبنية تحتية رقمية متكاملة تساعدك على تبسيط حياتك وتطوير أعمالك.',
-      descriptionEn: 'UpNexa builds intelligent apps and integrated digital infrastructure that simplify life and grow businesses.',
+      ar: 'شركة انظمة وحلول ذكية',
+      en: 'Digital Solutions & Intelligent Systems',
+      descriptionAr: 'UpNexa — شركة انظمة وحلول ذكية. نمكّن الأعمال بحلول رقمية مخصصة وبنية سحابية وأنظمة برمجيات ذكية.',
+      descriptionEn: 'UpNexa — Digital Solutions & Intelligent Systems. Empowering businesses with custom digital solutions, cloud infrastructure, and intelligent software systems.',
     },
     '/products': {
       ar: 'منتجات UpNexa وتطبيقاتها الذكية',
@@ -52,16 +52,16 @@ function PageMeta() {
       descriptionEn: 'UpNexa services for smart buildings, infrastructure, cybersecurity, digital transformation, and training.',
     },
     '/about': {
-      ar: 'عن UpNexa',
-      en: 'About UpNexa',
-      descriptionAr: 'تعرف على قصة UpNexa ورسالتها ورؤيتها وقيمها في بناء برمجيات تتكيف مع الأعمال.',
-      descriptionEn: 'Learn about UpNexa, its mission, vision, and values for building adaptable software.',
+      ar: 'شركة انظمة وحلول ذكية',
+      en: 'Digital Solutions & Intelligent Systems',
+      descriptionAr: 'عن UpNexa — شركة انظمة وحلول ذكية. نمكّن الأعمال بحلول رقمية مخصصة وبنية سحابية وأنظمة برمجيات ذكية.',
+      descriptionEn: 'About UpNexa — Digital Solutions & Intelligent Systems. Empowering businesses with custom digital solutions, cloud infrastructure, and intelligent software systems.',
     },
     '/contact': {
       ar: 'تواصل مع UpNexa',
       en: 'Contact UpNexa',
-      descriptionAr: 'تحدث مع UpNexa عن مشروعك أو احتياجك للحلول الرقمية والتحول الرقمي.',
-      descriptionEn: 'Talk to UpNexa about your project and digital transformation needs.',
+      descriptionAr: 'تواصل مع UpNexa عبر نموذج الرسالة أو Info@UpNexa-eg.com.',
+      descriptionEn: 'Contact UpNexa via the message form or Info@UpNexa-eg.com.',
     },
   } as const;
   const base = location.split('/').slice(0, 2).join('/') || '/';
