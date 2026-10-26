@@ -1,7 +1,7 @@
-import type { SVGProps } from 'react';
+import type { ReactElement, SVGProps } from 'react';
 import { Link } from 'wouter';
 
-type SocialIcon = (props: SVGProps<SVGSVGElement>) => JSX.Element;
+type SocialIcon = (props: SVGProps<SVGSVGElement>) => ReactElement;
 
 const LinkedInIcon: SocialIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>

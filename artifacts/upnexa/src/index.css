@@ -6,6 +6,15 @@
 
 @layer base {
   :root {
+    --golden-ratio: 1.618;
+    --golden-space-1: 0.618rem;
+    --golden-space-2: 1rem;
+    --golden-space-3: calc(var(--golden-space-2) * var(--golden-ratio));
+    --golden-space-4: calc(var(--golden-space-3) * var(--golden-ratio));
+    --golden-space-5: calc(var(--golden-space-4) * var(--golden-ratio));
+    --golden-space-6: calc(var(--golden-space-5) * var(--golden-ratio));
+    --golden-page-max: 96rem;
+    --golden-page-gutter: clamp(1.25rem, 4vw, 4rem);
     --brand: 91 77 255;
     --brand-soft: 139 124 255;
     --page-night: 245 91% 11%;
@@ -69,6 +78,40 @@
 }
 
 @layer components {
+  /* Shared page template: use on every route and new page for the same width,
+     responsive gutters, golden-ratio spacing, and heading rhythm. */
+  .golden-page {
+    min-height: 100dvh;
+  }
+
+  .golden-page-container {
+    width: min(100%, var(--golden-page-max));
+    margin-inline: auto;
+    padding-inline: var(--golden-page-gutter);
+  }
+
+  .golden-page-section {
+    padding-block: clamp(var(--golden-space-4), 5vw, var(--golden-space-6));
+  }
+
+  .golden-page-card {
+    padding: var(--golden-space-3);
+    border-radius: var(--golden-space-3);
+    overflow: visible;
+  }
+
+  /* This rule is inherited by every current route and any page mounted under
+     the shared site shell, including product pages without a <main> wrapper. */
+  .golden-page :is(h1, h2) {
+    line-height: var(--golden-ratio);
+    text-wrap: balance;
+  }
+
+  .golden-page-copy {
+    max-width: 65ch;
+    line-height: var(--golden-ratio);
+  }
+
   .home-page {
     --home-night: #12102f;
     --home-panel: rgba(30, 26, 75, 0.62);
@@ -326,7 +369,7 @@
     font-size: clamp(1.7rem, 3vw, 2.35rem);
     font-weight: 800;
     letter-spacing: -0.05em;
-    line-height: 1.618;
+    line-height: var(--golden-ratio);
   }
 
   .hero-console-arrow {
@@ -784,10 +827,27 @@
   /* Comfortable multi-line display titles using the golden ratio for line spacing.
      Keep type scale untouched — give descenders room via padding/overflow. */
   .page-title {
-    line-height: 1.618 !important;
+    line-height: var(--golden-ratio) !important;
     text-wrap: balance;
     overflow: visible;
     padding-block: 0.08em 0.2em;
+  }
+
+  .golden-page-title {
+    line-height: var(--golden-ratio) !important;
+    text-wrap: balance;
+    overflow: visible;
+    padding-block: 0.08em 0.2em;
+  }
+
+  .golden-fanni-preview {
+    max-height: 34rem;
+  }
+
+  @media (min-width: 1024px) {
+    .golden-fanni-preview {
+      max-height: calc(32rem * var(--golden-ratio));
+    }
   }
 
   /* Gradient / clipped spans inside titles: room for Arabic descenders */

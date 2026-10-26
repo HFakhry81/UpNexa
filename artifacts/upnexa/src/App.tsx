@@ -86,7 +86,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <Router base={base}>
-        <div className="site-shell min-h-screen bg-white text-ink-900 transition-colors dark:bg-[#12102f] dark:text-ink-100">
+        <div className="site-shell golden-page min-h-screen bg-white text-ink-900 transition-colors dark:bg-[#12102f] dark:text-ink-100">
         <PageMeta />
         <ScrollToTop />
         <Navbar />
