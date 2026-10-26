@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Send, CircleCheck as CheckCircle2, CircleAlert as AlertCircle, Clock, Globe } from 'lucide-react';
+import { Mail, Send, CircleCheck as CheckCircle2, CircleAlert as AlertCircle, Share2, Globe } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabaseClient';
+import { CONTACT_FORM_HASH, SocialBrandLinks } from '@/components/SocialBrandLinks';
 
 const CONTACT_EMAIL = 'Info@UpNexa-eg.com';
 
@@ -17,6 +18,17 @@ export function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.location.hash !== `#${CONTACT_FORM_HASH}`) return;
+    const timer = window.setTimeout(() => {
+      const root = document.getElementById(CONTACT_FORM_HASH);
+      root?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      root?.querySelector<HTMLElement>('input, textarea, button')?.focus({ preventScroll: true });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -131,10 +143,11 @@ export function ContactPage() {
         <div className="container-px">
           <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1.4fr_1fr]">
             <motion.div
+              id={CONTACT_FORM_HASH}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="rounded-3xl border border-ink-200/80 bg-white p-7 shadow-soft dark:border-white/10 dark:bg-white/[0.03] sm:p-9"
+              className="scroll-mt-28 rounded-3xl border border-ink-200/80 bg-white p-7 shadow-soft dark:border-white/10 dark:bg-white/[0.03] sm:p-9"
             >
               {status === 'success' ? (
                 <div className="flex flex-col items-center py-12 text-center">
@@ -241,17 +254,11 @@ export function ContactPage() {
                   </div>
                   <div className="flex items-start gap-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-100 text-ink-600 dark:bg-white/5 dark:text-ink-300">
-                      <Clock className="h-5 w-5" />
+                      <Share2 className="h-5 w-5" />
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-ink-900 dark:text-white">{t.contact.followUs}</p>
-                      <div className="mt-1 flex flex-wrap gap-2">
-                        {['LinkedIn', 'X', 'GitHub'].map((s) => (
-                          <span key={s} className="chip text-xs">
-                            {s} · {t.contact.soon}
-                          </span>
-                        ))}
-                      </div>
+                      <SocialBrandLinks variant="chips" ariaActionLabel={t.footer.sendMsg} />
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -260,7 +267,7 @@ export function ContactPage() {
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-ink-900 dark:text-white">
-                        {lang === 'ar' ? 'شركة انظمة وحلول ذكية' : 'Digital Solutions & Intelligent Systems'}
+                        {lang === 'ar' ? 'شركة أنظمة وحلول ذكية' : 'Digital Solutions & Intelligent Systems'}
                       </p>
                       <p className="text-sm text-ink-500 dark:text-ink-400">UpNexa</p>
                     </div>
