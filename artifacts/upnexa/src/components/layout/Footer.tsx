@@ -84,9 +84,15 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <a
+              href="mailto:Info@UpNexa-eg.com"
+              className="mt-5 block text-sm font-medium text-ink-600 transition-colors hover:text-brand-700 dark:text-ink-300 dark:hover:text-brand-300"
+            >
+              Info@UpNexa-eg.com
+            </a>
             <Link
               href="/contact"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200"
             >
               {t.footer.sendMsg}
               <Arrow className="h-4 w-4" />
