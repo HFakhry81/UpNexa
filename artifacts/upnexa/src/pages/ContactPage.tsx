@@ -103,7 +103,7 @@ export function ContactPage() {
   };
 
   return (
-    <main className="overflow-hidden pt-28 sm:pt-32">
+    <main className="overflow-x-hidden pt-28 sm:pt-32">
       <section className="relative isolate pb-16">
         <div className="aurora-wrap" aria-hidden="true">
           <div className="aurora aurora-1" />
@@ -123,7 +123,7 @@ export function ContactPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08 }}
-              className="mt-6 text-4xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl"
+              className="hero-display-title mt-6 font-extrabold page-title tracking-normal text-ink-900 dark:text-white"
             >
               {t.contact.title}
             </motion.h1>
