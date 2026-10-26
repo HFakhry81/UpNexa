@@ -178,13 +178,13 @@ export function MawsedPage() {
                 <img src="/assets/icons/Mawsed_Clean_Icon.png" alt="موعد" className="h-full w-full object-contain" draggable="false" />
               </div>
               <div>
-                <p className="font-cairo text-2xl font-extrabold leading-tight text-ink-900 dark:text-white">موعد <span className="text-blue-300 font-normal text-lg">/ Maw3ed</span></p>
-                <p className="text-sm text-blue-300/70">{m.badge}</p>
+                <p className="font-cairo text-2xl font-extrabold leading-tight text-ink-900 dark:text-white">موعد <span className="text-blue-700 dark:text-blue-300 font-normal text-lg">/ Maw3ed</span></p>
+                <p className="text-sm text-blue-700 dark:text-blue-300/70">{m.badge}</p>
               </div>
             </div>
 
             {/* Eyebrow badge */}
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-blue-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300">
               <Zap className="h-3 w-3 fill-blue-400" />
               {m.eyebrow}
             </span>
@@ -198,7 +198,7 @@ export function MawsedPage() {
               </span>
             </h1>
 
-            <p className="font-cairo mt-5 max-w-2xl text-lg leading-relaxed text-white/65">
+            <p className="font-cairo mt-5 max-w-2xl text-lg leading-relaxed text-ink-600 dark:text-white/65">
               {m.heroSubtitle}
             </p>
 
@@ -211,7 +211,7 @@ export function MawsedPage() {
               </a>
               <a href="#الفيديو"
                 className="inline-flex items-center gap-2 rounded-full border border-ink-200 dark:border-white/20 bg-ink-100 dark:bg-white/5 px-7 py-3.5 text-sm font-bold text-ink-900 dark:text-white transition-all hover:bg-ink-100 dark:bg-white/10">
-                <Play className="h-4 w-4 text-blue-300" />
+                <Play className="h-4 w-4 text-blue-700 dark:text-blue-300" />
                 {m.ctaVideo}
               </a>
             </div>
@@ -224,7 +224,7 @@ export function MawsedPage() {
                   : s.label[lang];
                 return (
                   <span key={i}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/20 bg-blue-400/[0.07] px-3.5 py-1.5 text-xs font-semibold text-blue-200 transition hover:bg-blue-400/15">
+                    className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/20 bg-blue-400/[0.07] px-3.5 py-1.5 text-xs font-semibold text-blue-800 dark:text-blue-200 transition hover:bg-blue-400/15">
                     <span>{s.emoji}</span> {label}
                   </span>
                 );
@@ -308,7 +308,7 @@ export function MawsedPage() {
                   </span>
                   <div>
                     <h3 className="font-cairo text-base font-bold text-ink-900 dark:text-white">{(m as unknown as Record<string, string>)[f.titleKey]}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-white/55">{(m as unknown as Record<string, string>)[f.descKey]}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-600 dark:text-white/55">{(m as unknown as Record<string, string>)[f.descKey]}</p>
                   </div>
                 </div>
               </motion.div>
@@ -471,7 +471,7 @@ export function MawsedPage() {
                 'Instant notifications for new bookings',
                 'Custom staff permissions & roles',
               ]).map((item) => (
-                <div key={item} className="flex items-center gap-3 text-sm text-white/75">
+                <div key={item} className="flex items-center gap-3 text-sm text-ink-700 dark:text-white/75">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-400" />
                   {item}
                 </div>
@@ -583,7 +583,7 @@ export function MawsedPage() {
           <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-48 w-48 rounded-full opacity-30"
             style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.8) 0%, transparent 70%)', filter: 'blur(40px)' }} />
 
-          <span className="relative inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-blue-300 mb-6">
+          <span className="relative inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300 mb-6">
             <Shield className="h-3 w-3" />
             {isRTL ? 'بدون بطاقة ائتمانية' : 'No credit card required'}
           </span>
