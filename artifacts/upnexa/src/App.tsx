@@ -28,9 +28,9 @@ function PageMeta() {
   const [location] = useLocation();
   const metaByPath = {
     '/': {
-      ar: 'شركة انظمة وحلول ذكية',
+      ar: 'شركة أنظمة وحلول ذكية',
       en: 'Digital Solutions & Intelligent Systems',
-      descriptionAr: 'UpNexa — شركة انظمة وحلول ذكية. نمكّن الأعمال بحلول رقمية مخصصة وبنية سحابية وأنظمة برمجيات ذكية.',
+      descriptionAr: 'UpNexa — شركة أنظمة وحلول ذكية. من البنية التحتية للأنظمة الذكية — منظومة تكنولوجية متكاملة لأعمالك.',
       descriptionEn: 'UpNexa — Digital Solutions & Intelligent Systems. Empowering businesses with custom digital solutions, cloud infrastructure, and intelligent software systems.',
     },
     '/products': {
@@ -51,11 +51,11 @@ function PageMeta() {
       descriptionAr: 'حلول UpNexa للمباني الذكية والبنية التحتية والأمن السيبراني والتحول الرقمي والتدريب.',
       descriptionEn: 'UpNexa services for smart buildings, infrastructure, cybersecurity, digital transformation, and training.',
     },
-    '/about': {
-      ar: 'شركة انظمة وحلول ذكية',
-      en: 'Digital Solutions & Intelligent Systems',
-      descriptionAr: 'عن UpNexa — شركة انظمة وحلول ذكية. نمكّن الأعمال بحلول رقمية مخصصة وبنية سحابية وأنظمة برمجيات ذكية.',
-      descriptionEn: 'About UpNexa — Digital Solutions & Intelligent Systems. Empowering businesses with custom digital solutions, cloud infrastructure, and intelligent software systems.',
+        '/about': {
+      ar: 'شركة أنظمة وحلول ذكية | هوية UpNexa',
+      en: 'Digital Solutions & Intelligent Systems | UpNexa Identity',
+      descriptionAr: 'عن UpNexa — شركة أنظمة وحلول ذكية. من البنية التحتية للأنظمة الذكية: شبكات ومراقبة وسحابة وتطبيقات وواجهات API في منظومة متكاملة.',
+      descriptionEn: 'About UpNexa — Digital Solutions & Intelligent Systems. From infrastructure to intelligent systems: networks, surveillance, cloud, apps, and secure APIs in one integrated stack.',
     },
     '/contact': {
       ar: 'تواصل مع UpNexa',
