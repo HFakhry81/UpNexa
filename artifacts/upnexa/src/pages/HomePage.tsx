@@ -75,7 +75,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.08 }}
-                className="mt-6 max-w-3xl text-4xl font-extrabold page-title leading-[1.55] tracking-[-0.035em] text-ink-900 dark:text-white sm:text-5xl md:text-6xl"
+                className="mt-6 max-w-3xl text-4xl font-extrabold page-title leading-[1.618] tracking-[-0.035em] text-ink-900 dark:text-white sm:text-5xl md:text-6xl"
                 data-testid="text-hero-title"
               >
                 {t.hero.title}
@@ -165,7 +165,7 @@ export function HomePage() {
             className="mx-auto max-w-2xl text-center"
           >
             <span className="badge-soon">{t.spotlight.eyebrow}</span>
-            <h2 className="mt-4 text-3xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold page-title leading-[1.618] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
               {t.spotlight.title}
             </h2>
             <p className="mt-4 text-lg text-ink-500 dark:text-ink-300">{t.spotlight.desc}</p>
@@ -245,7 +245,7 @@ export function HomePage() {
             className="mx-auto max-w-2xl text-center"
           >
             <span className="badge-soon">{t.services.eyebrow}</span>
-            <h2 className="mt-4 text-3xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold page-title leading-[1.618] tracking-tight text-ink-900 dark:text-white sm:text-4xl">
               {t.services.title}
             </h2>
             <p className="mt-4 text-lg text-ink-500 dark:text-ink-300">{t.services.desc}</p>
@@ -308,7 +308,7 @@ export function HomePage() {
             className="mx-auto max-w-5xl overflow-visible rounded-3xl border border-ink-200/80 bg-gradient-to-br from-ink-50 to-white p-12 shadow-soft dark:border-white/10 dark:from-white/[0.04] dark:to-white/[0.01] sm:p-16"
           >
             <div className="text-center">
-              <h2 className="text-2xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-3xl">
+              <h2 className="text-2xl font-extrabold page-title leading-[1.618] tracking-tight text-ink-900 dark:text-white sm:text-3xl">
                 {t.trust.title}
               </h2>
               <p className="mt-3 text-ink-500 dark:text-ink-400">{t.trust.desc}</p>

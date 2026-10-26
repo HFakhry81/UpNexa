@@ -153,7 +153,7 @@ export function SpendyPage() {
       <div className="relative z-10">
 
         {/* ── Hero ── */}
-        <section className="mx-auto max-w-6xl px-5 pb-20 pt-28 md:px-12 md:pb-24 md:pt-36">
+        <section className="mx-auto max-w-screen-2xl px-5 pb-20 pt-28 md:px-12 md:pb-24 md:pt-36">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
 
             {/* Right — copy (RTL: right is first visually) */}
@@ -172,11 +172,11 @@ export function SpendyPage() {
               {/* Eyebrow */}
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
                 <Sparkles className="h-3 w-3" />
-                مالك، بوضوح تام
+                اموالك، بوضوح تام
               </span>
 
               {/* Headline */}
-              <h1 className="font-cairo mt-5 text-4xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
+              <h1 className="font-cairo mt-5 text-4xl font-black page-title leading-[1.618] tracking-tight text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
                 اعرف بالضبط{' '}
                 <br />
                 <span

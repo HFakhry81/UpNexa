@@ -54,7 +54,7 @@ export function AboutPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08 }}
-              className="mt-6 text-4xl font-extrabold page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl md:text-6xl"
+              className="mt-6 text-4xl font-extrabold page-title leading-[1.618] tracking-tight text-ink-900 dark:text-white sm:text-5xl md:text-6xl"
             >
               {t.about.title}
             </motion.h1>
