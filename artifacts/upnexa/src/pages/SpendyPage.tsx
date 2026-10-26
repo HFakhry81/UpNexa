@@ -176,12 +176,12 @@ export function SpendyPage() {
               </span>
 
               {/* Headline */}
-              <h1 className="font-cairo mt-5 text-4xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
+              <h1 className="font-cairo hero-display-title mt-5 font-black page-title tracking-normal text-ink-900 dark:text-white">
                 اعرف بالضبط{' '}
                 <br />
                 <span
-                  className="inline-block"
-                  style={{ background: 'linear-gradient(90deg, #10B981, #3B82F6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+                  className="title-grad inline"
+                  style={{ background: 'linear-gradient(90deg, #10B981, #3B82F6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', paddingBottom: '0.12em' }}
                 >
                   فين بتروح
                 </span>
@@ -557,7 +557,7 @@ export function SpendyPage() {
             className="pointer-events-none absolute inset-0 rounded-3xl"
             style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.07), 0 0 80px -20px rgba(16,185,129,0.25)' }}
           />
-          <p className="font-cairo relative text-3xl font-black text-ink-900 dark:text-white md:text-4xl lg:text-5xl">
+          <p className="font-cairo relative text-2xl font-black page-title text-ink-900 dark:text-white md:text-3xl lg:text-4xl">
             مستعد تتحكم<br />في مصاريفك؟
           </p>
           <p className="font-cairo relative mt-3 text-base text-ink-500 dark:text-white/50">

@@ -118,7 +118,7 @@ function StoryTimeline({ detail, ui }: { detail: any; ui: ServiceUi }) {
       <Reveal>
         <div className="mb-12 max-w-2xl">
            <p className="service-kicker text-xs font-bold">{ui.masterPlan}</p>
-           <h2 className="mt-3 text-3xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl">{ui.smartStoryTitle}</h2>
+           <h2 className="mt-3 text-2xl font-black page-title leading-[1.65] tracking-normal text-ink-900 dark:text-white sm:text-3xl md:text-4xl">{ui.smartStoryTitle}</h2>
           <p className="service-muted mt-4 leading-8">{detail.intro}</p>
         </div>
       </Reveal>
@@ -159,7 +159,7 @@ function ArchitectureSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
         <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
              <p className="service-kicker text-xs font-bold">{ui.systemArchitecture}</p>
-             <h2 className="mt-3 text-3xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl">{ui.architectureTitle}</h2>
+             <h2 className="mt-3 text-2xl font-black page-title leading-[1.65] tracking-normal text-ink-900 dark:text-white sm:text-3xl md:text-4xl">{ui.architectureTitle}</h2>
           </div>
           <span className="service-chip inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold">
              <Activity className="h-3.5 w-3.5" /> {ui.monitored}
@@ -254,7 +254,7 @@ function DefenseSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
     <section className="container-px py-20 sm:py-28">
       <Reveal className="mb-12 max-w-2xl">
          <p className="service-kicker text-xs font-bold">{ui.defenseInDepth}</p>
-         <h2 className="mt-3 text-3xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl">{ui.defenseTitle}</h2>
+         <h2 className="mt-3 text-2xl font-black page-title leading-[1.65] tracking-normal text-ink-900 dark:text-white sm:text-3xl md:text-4xl">{ui.defenseTitle}</h2>
         <p className="service-muted mt-4 leading-8">{detail.intro}</p>
       </Reveal>
       <div className="grid gap-8 lg:grid-cols-[0.52fr_0.48fr] lg:items-center">
@@ -308,7 +308,7 @@ function DashboardSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
     <section className="container-px py-20 sm:py-28">
       <Reveal className="mb-10 max-w-2xl">
          <p className="service-kicker text-xs font-bold">{ui.executiveView}</p>
-         <h2 className="mt-3 text-3xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl">{ui.executiveTitle}</h2>
+         <h2 className="mt-3 text-2xl font-black page-title leading-[1.65] tracking-normal text-ink-900 dark:text-white sm:text-3xl md:text-4xl">{ui.executiveTitle}</h2>
         <p className="service-muted mt-4 leading-8">{detail.intro}</p>
       </Reveal>
       <Reveal className="service-panel service-dash-grid overflow-hidden rounded-3xl p-4 sm:p-7">
@@ -347,7 +347,7 @@ function TrainingSection({ detail, ui }: { detail: any; ui: ServiceUi }) {
     <section className="container-px py-20 sm:py-28">
       <Reveal className="mb-10 max-w-2xl">
          <p className="service-kicker text-xs font-bold">{ui.skillRoadmap}</p>
-        <h2 className="mt-3 text-3xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl">مسار واضح من المعرفة إلى القدرة</h2>
+        <h2 className="mt-3 text-2xl font-black page-title leading-[1.65] tracking-normal text-ink-900 dark:text-white sm:text-3xl md:text-4xl">مسار واضح من المعرفة إلى القدرة</h2>
         <p className="service-muted mt-4 leading-8">{detail.intro}</p>
       </Reveal>
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
@@ -394,7 +394,7 @@ export function ServicePage({ slug }: { slug?: string }) {
   const theme = SERVICE_THEMES[entry.mode];
   const ui = t.serviceUi;
   return (
-    <main className={`enterprise-page ${theme} min-h-[100dvh] overflow-hidden pt-24 sm:pt-28`} data-testid={`service-page-${slug}`}>
+    <main className={`enterprise-page ${theme} min-h-[100dvh] overflow-x-hidden pt-24 sm:pt-28`} data-testid={`service-page-${slug}`}>
       <section className="relative pb-16 sm:pb-20">
         <div className="service-grid pointer-events-none absolute inset-0 opacity-60" />
         <div className="container-px">
@@ -403,7 +403,7 @@ export function ServicePage({ slug }: { slug?: string }) {
               <p className="service-kicker text-[11px] font-black uppercase">{t.servicePage.eyebrow} <span className="mx-2 text-slate-600">/</span> {ui.modeLabels[entry.mode]}</p>
               <div className="mt-7 flex items-start gap-4">
                 <span className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[var(--service-accent-border)] bg-[var(--service-accent-soft)] sm:h-14 sm:w-14"><Icon className="h-6 w-6" style={{ color: 'var(--service-accent)' }} /></span>
-                <h1 className="max-w-3xl text-4xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-5xl lg:text-6xl">{detail.title}</h1>
+                <h1 className="hero-display-title max-w-3xl font-black page-title tracking-normal text-ink-900 dark:text-white">{detail.title}</h1>
               </div>
               <p className="mt-7 max-w-2xl text-lg font-semibold leading-8 text-ink-800 dark:text-slate-100 sm:text-xl">{detail.subtitle}</p>
               <p className="service-muted mt-5 max-w-2xl leading-8">{detail.intro}</p>
@@ -446,7 +446,7 @@ export function ServicePage({ slug }: { slug?: string }) {
         <Reveal className="service-panel relative overflow-hidden rounded-3xl p-7 sm:p-12">
           <div className="pointer-events-none absolute -end-20 -top-24 h-72 w-72 rounded-full border border-[var(--service-accent-border)]" />
           <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div className="max-w-2xl"><p className="service-kicker text-xs font-bold">{ui.nextMove}</p><h2 className="mt-3 text-3xl font-black page-title leading-[1.55] tracking-tight text-ink-900 dark:text-white sm:text-4xl">{detail.closingTitle}</h2><p className="service-muted mt-4 leading-7">{detail.closingDesc}</p></div>
+            <div className="max-w-2xl"><p className="service-kicker text-xs font-bold">{ui.nextMove}</p><h2 className="mt-3 text-2xl font-black page-title leading-[1.65] tracking-normal text-ink-900 dark:text-white sm:text-3xl">{detail.closingTitle}</h2><p className="service-muted mt-4 leading-7">{detail.closingDesc}</p></div>
             <Link href="/contact" className="service-cta inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-black transition-all" data-testid="link-service-bottom-contact">{t.contact.title}<Arrow className="h-4 w-4" /></Link>
           </div>
         </Reveal>
