@@ -50,9 +50,9 @@ export const translations = {
     },
     // Product Spotlight
     spotlight: {
-      eyebrow: 'منتجاتنا المميزة',
+      eyebrow: 'أحدث منتجاتنا',
       title: 'دع منتجاتنا تتحدث عنا.',
-      desc: 'ثلاثة منتجات أساسية قيد التطوير النشط، بكافة معايير الجودة المؤسسية.',
+      desc: 'أحدث منتجاتنا قيد التطوير النشط، بكافة معايير الجودة المؤسسية.',
       viewDetails: 'عرض تفاصيل التطبيق',
       fanniTagline: 'تطبيق الخدمات والصيانة المنزلية المباشرة.',
       fanniDesc: 'منصة ذكية تربط العملاء بالفنيين الموثوقين. من الحجز إلى الدفع، فني يجلب رحلة الخدمة كاملة في تجربة هادئة وموثوقة.',
@@ -532,9 +532,9 @@ export const translations = {
       readyToScale: 'Ready to scale',
     },
     spotlight: {
-      eyebrow: 'Featured Products',
+      eyebrow: 'Our Latest Products',
       title: 'Let our products speak for us.',
-      desc: 'Three core products in active development, built with enterprise-grade standards.',
+      desc: 'Our latest products in active development, built with enterprise-grade standards.',
       viewDetails: 'View app details',
       fanniTagline: 'On-demand home maintenance & services platform.',
       fanniDesc: 'A smart platform connecting customers with trusted technicians. From booking to payment, Fanni brings the entire service journey into one calm, reliable experience.',

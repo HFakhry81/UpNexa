@@ -190,7 +190,7 @@ export function MawsedPage() {
             </span>
 
             {/* Headline */}
-            <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.35] text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
+            <h1 className="font-cairo mt-5 text-4xl font-black page-title leading-[1.55] text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
               {m.heroTitle}{' '}
               <span className="relative inline-block">
                 <span className="relative z-10 text-blue-400">{m.heroTitleAccent}</span>
