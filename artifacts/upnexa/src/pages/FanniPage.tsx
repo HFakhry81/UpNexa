@@ -133,8 +133,7 @@ export function FanniPage() {
 
   return (
     <div
-      className="min-h-screen"
-      style={{ background: 'linear-gradient(160deg, #0B0518 0%, #1A0B2E 40%, #2A124A 100%)' }}
+      className="product-shell product-shell-fanni min-h-screen"
       dir="rtl"
     >
       {/* Ambient background orbs */}
@@ -175,7 +174,7 @@ export function FanniPage() {
                 <img src="/assets/icons/Fanni_Clean_Icon.png" alt="فني" className="h-full w-full object-contain" draggable="false" />
               </div>
               <div>
-                <p className="font-cairo text-2xl font-extrabold leading-tight text-white">فني</p>
+                <p className="font-cairo text-2xl font-extrabold leading-tight text-ink-900 dark:text-white">فني</p>
                 <p className="text-sm text-amber-400/80">خدمات الصيانة المنزلية</p>
               </div>
             </div>
@@ -187,7 +186,7 @@ export function FanniPage() {
             </span>
 
             {/* Headline */}
-            <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.3] text-white md:text-5xl lg:text-6xl">
+            <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.3] text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
               في أقل من{' '}
               <span className="relative inline-block">
                 <span className="relative z-10 text-amber-400">دقيقة،</span>
@@ -199,7 +198,7 @@ export function FanniPage() {
               <span className="gradient-text-fanni"> لأقرب فني حواليك</span>
             </h1>
 
-            <p className="font-cairo mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
+            <p className="font-cairo mt-5 max-w-2xl text-lg leading-relaxed text-ink-600 dark:text-white/70">
               من السباكة للكهرباء للتكييف للنجارة — كل خدمات الصيانة المنزلية في تطبيق واحد.
               اطلب وانت في مكانك، والفني يجيلك حالاً.
             </p>
@@ -215,7 +214,7 @@ export function FanniPage() {
               </a>
               <a
                 href="#لقطات-الشاشة"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-ink-200 dark:border-white/20 bg-ink-100 dark:bg-white/5 px-7 py-3.5 text-sm font-bold text-ink-900 dark:text-white transition-all hover:bg-ink-100 dark:bg-white/10"
               >
                 <Star className="h-4 w-4 text-amber-400" />
                 شاهد لقطات الشاشة
@@ -233,14 +232,14 @@ export function FanniPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 + i * 0.07 }}
-                className="flex flex-col items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.04] py-5 px-3 text-center backdrop-blur-sm"
+                className="flex flex-col items-center gap-2 rounded-2xl border border-ink-200/70 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] py-5 px-3 text-center backdrop-blur-sm"
                 style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)' }}
               >
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-amber-400/15 text-amber-400">
                   <b.icon className="h-5 w-5" />
                 </span>
-                <p className="font-cairo text-sm font-bold text-white">{b.label}</p>
-                <p className="text-xs text-white/50">{b.sub}</p>
+                <p className="font-cairo text-sm font-bold text-ink-900 dark:text-white">{b.label}</p>
+                <p className="text-xs text-ink-500 dark:text-white/50">{b.sub}</p>
               </motion.div>
             ))}
           </div>
@@ -249,8 +248,8 @@ export function FanniPage() {
         {/* ── Features ── */}
         <section id="الميزات" className="px-5 pb-16 md:px-12 max-w-5xl mx-auto">
           <div className="mb-8 text-center">
-            <p className="font-cairo text-2xl font-black text-white md:text-3xl">لماذا تختار فني؟</p>
-            <p className="mt-2 text-sm text-white/50">مميزات صُمِّمت لتجعل حياتك أسهل</p>
+            <p className="font-cairo text-2xl font-black text-ink-900 dark:text-white md:text-3xl">لماذا تختار فني؟</p>
+            <p className="mt-2 text-sm text-ink-500 dark:text-white/50">مميزات صُمِّمت لتجعل حياتك أسهل</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {FEATURES.map((f, i) => (
@@ -260,7 +259,7 @@ export function FanniPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 + i * 0.08 }}
-                className="group relative overflow-hidden rounded-2xl border border-[#3B1D66] bg-white/[0.03] p-6 transition-all hover:border-amber-400/30 hover:bg-white/[0.06]"
+                className="group relative overflow-hidden rounded-2xl border border-ink-200 dark:border-[#3B1D66] bg-white dark:bg-white/[0.03] p-6 transition-all hover:border-amber-400/30 hover:bg-ink-100/80 dark:bg-white/[0.06]"
                 style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)' }}
               >
                 <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${f.glow} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
@@ -269,7 +268,7 @@ export function FanniPage() {
                     <f.icon className="h-6 w-6" />
                   </span>
                   <div>
-                    <h3 className="font-cairo text-base font-bold text-white">{f.title}</h3>
+                    <h3 className="font-cairo text-base font-bold text-ink-900 dark:text-white">{f.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-white/55">{f.desc}</p>
                   </div>
                 </div>
@@ -278,8 +277,8 @@ export function FanniPage() {
           </div>
 
           {/* Service chips */}
-          <div className="mt-8 rounded-2xl border border-[#3B1D66] bg-white/[0.03] p-5">
-            <p className="font-cairo mb-4 text-center text-sm font-bold text-white/70">الخدمات المتاحة</p>
+          <div className="mt-8 rounded-2xl border border-ink-200 dark:border-[#3B1D66] bg-white dark:bg-white/[0.03] p-5">
+            <p className="font-cairo mb-4 text-center text-sm font-bold text-ink-600 dark:text-white/70">الخدمات المتاحة</p>
             <div className="flex flex-wrap justify-center gap-2">
               {['⚡ كهرباء', '🔧 سباكة', '❄️ تكييف', '🪵 نجارة', '🎨 دهانات', '🏠 أجهزة منزلية', '🐛 مكافحة حشرات', '🧱 أرضيات'].map((s) => (
                 <span key={s} className="rounded-full border border-amber-400/20 bg-amber-400/[0.08] px-4 py-1.5 text-xs font-semibold text-amber-300">
@@ -293,13 +292,13 @@ export function FanniPage() {
         {/* ── Screenshots carousel ── */}
         <section id="لقطات-الشاشة" className="pb-16 max-w-5xl mx-auto">
           <div className="mb-8 px-5 text-center md:px-12">
-            <p className="font-cairo text-2xl font-black text-white md:text-3xl">لقطات من داخل التطبيق</p>
-            <p className="mt-2 text-sm text-white/50">تجربة مصممة بعناية لك ولكل صنايعي</p>
+            <p className="font-cairo text-2xl font-black text-ink-900 dark:text-white md:text-3xl">لقطات من داخل التطبيق</p>
+            <p className="mt-2 text-sm text-ink-500 dark:text-white/50">تجربة مصممة بعناية لك ولكل صنايعي</p>
           </div>
 
           {/* Phone frame */}
           <div className="relative mx-auto max-w-sm px-5">
-            <div className="relative h-[540px] w-full overflow-hidden rounded-[2.8rem] border-[3px] border-white/15 bg-[#0B0518] shadow-[0_0_80px_-20px_rgba(255,159,28,0.35),0_0_160px_-40px_rgba(91,77,255,0.25)] flex items-center justify-center">
+            <div className="relative h-[540px] w-full overflow-hidden rounded-[2.8rem] border-[3px] border-ink-200/80 dark:border-white/15 bg-white dark:bg-[#0B0518] shadow-[0_0_80px_-20px_rgba(255,159,28,0.35),0_0_160px_-40px_rgba(91,77,255,0.25)] flex items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={slide}
@@ -324,8 +323,8 @@ export function FanniPage() {
                 exit={{ opacity: 0 }}
                 className="mt-5 text-center min-h-[3.5rem] flex flex-col justify-center"
               >
-                <p className="font-cairo text-base font-bold text-white leading-snug">{SCREENSHOTS[slide].label}</p>
-                <p className="mt-1 text-xs text-white/50">{SCREENSHOTS[slide].sub}</p>
+                <p className="font-cairo text-base font-bold text-ink-900 dark:text-white leading-snug">{SCREENSHOTS[slide].label}</p>
+                <p className="mt-1 text-xs text-ink-500 dark:text-white/50">{SCREENSHOTS[slide].sub}</p>
               </motion.div>
             </AnimatePresence>
 
@@ -333,7 +332,7 @@ export function FanniPage() {
             <div className="mt-5 flex items-center justify-center gap-4">
               <button
                 onClick={prev}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white/70 transition hover:bg-white/15 hover:text-white"
+                className="grid h-10 w-10 place-items-center rounded-full border border-ink-200/80 dark:border-white/15 bg-ink-100 dark:bg-white/5 text-ink-600 dark:text-white/70 transition hover:bg-ink-100 dark:hover:bg-white/15 hover:text-ink-900 dark:text-white"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -350,7 +349,7 @@ export function FanniPage() {
 
               <button
                 onClick={next}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white/70 transition hover:bg-white/15 hover:text-white"
+                className="grid h-10 w-10 place-items-center rounded-full border border-ink-200/80 dark:border-white/15 bg-ink-100 dark:bg-white/5 text-ink-600 dark:text-white/70 transition hover:bg-ink-100 dark:hover:bg-white/15 hover:text-ink-900 dark:text-white"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -374,10 +373,10 @@ export function FanniPage() {
         {/* ── Value props checklist ── */}
         <section className="px-5 pb-16 md:px-12 max-w-5xl mx-auto">
           <div
-            className="rounded-3xl border border-[#3B1D66] bg-white/[0.03] p-8"
+            className="rounded-3xl border border-ink-200 dark:border-[#3B1D66] bg-white dark:bg-white/[0.03] p-8"
             style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)' }}
           >
-            <p className="font-cairo mb-6 text-xl font-black text-white">كل ما تحتاجه في تطبيق واحد</p>
+            <p className="font-cairo mb-6 text-xl font-black text-ink-900 dark:text-white">كل ما تحتاجه في تطبيق واحد</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {[
                 'تسجيل دخول سريع بـ Google',
@@ -412,10 +411,10 @@ export function FanniPage() {
             style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 0 60px -20px rgba(255,159,28,0.3)' }}
           />
 
-          <p className="font-cairo relative text-3xl font-black text-white md:text-4xl">
+          <p className="font-cairo relative text-3xl font-black text-ink-900 dark:text-white md:text-4xl">
             جاهز تجرب فني؟
           </p>
-          <p className="font-cairo relative mt-3 text-base text-white/60">
+          <p className="font-cairo relative mt-3 text-base text-ink-500 dark:text-white/60">
             حمّل التطبيق الآن — مجاناً على iOS و Android
           </p>
 
@@ -457,7 +456,7 @@ export function FanniPage() {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-white/[0.06]">
+      <div className="border-t border-ink-200/60 dark:border-white/[0.06]">
         <Footer />
       </div>
     </div>

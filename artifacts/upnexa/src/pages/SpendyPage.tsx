@@ -122,9 +122,8 @@ export function SpendyPage() {
 
   return (
     <div
-      className="min-h-screen"
+      className="product-shell product-shell-spendy min-h-screen"
       dir="rtl"
-      style={{ background: 'linear-gradient(160deg, #060E1F 0%, #0A1628 45%, #0C1E3D 100%)' }}
     >
       {/* ── Ambient orbs ── */}
       <div className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
@@ -165,7 +164,7 @@ export function SpendyPage() {
                 <img src="/assets/icons/Spendy_Clean_Icon.png" alt="Spendy" className="h-full w-full object-contain" draggable="false" />
               </div>
                 <div>
-                  <p className="font-cairo text-2xl font-extrabold leading-tight text-white">Spendy</p>
+                  <p className="font-cairo text-2xl font-extrabold leading-tight text-ink-900 dark:text-white">Spendy</p>
                   <p className="font-cairo text-sm text-emerald-400/80">الشؤون المالية الشخصية</p>
                 </div>
               </div>
@@ -177,7 +176,7 @@ export function SpendyPage() {
               </span>
 
               {/* Headline */}
-              <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-white md:text-5xl lg:text-6xl">
+              <h1 className="font-cairo mt-5 text-4xl font-black leading-[1.3] tracking-tight text-ink-900 dark:text-white md:text-5xl lg:text-6xl">
                 اعرف بالضبط{' '}
                 <br />
                 <span
@@ -189,7 +188,7 @@ export function SpendyPage() {
                 {' '}فلوسك.
               </h1>
 
-              <p className="font-cairo mt-5 max-w-lg text-lg leading-relaxed text-white/60">
+              <p className="font-cairo mt-5 max-w-lg text-lg leading-relaxed text-ink-500 dark:text-white/60">
                 Spendy بيحوّل معاملاتك اليومية لرؤية واضحة وقابلة للتنفيذ.
                 ميزانيات تتكيّف، تقارير تهم، وتنبيهات بتساعدك فعلاً.
               </p>
@@ -198,7 +197,7 @@ export function SpendyPage() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#تحميل"
-                  className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-extrabold text-white transition-all hover:scale-105"
+                  className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-extrabold text-ink-900 dark:text-white transition-all hover:scale-105"
                   style={{
                     background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
                     boxShadow: '0 0 30px -5px rgba(16,185,129,0.6)',
@@ -209,7 +208,7 @@ export function SpendyPage() {
                 </a>
                 <a
                   href="#كيف-يعمل"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-200/80 dark:border-white/15 bg-ink-100 dark:bg-white/5 px-7 py-3.5 text-sm font-bold text-ink-900 dark:text-white transition-all hover:bg-ink-100 dark:bg-white/10"
                 >
                   <BarChart3 className="h-4 w-4 text-emerald-400" />
                   شوف كيف يشتغل
@@ -226,7 +225,7 @@ export function SpendyPage() {
             >
               {/* Main card */}
               <div
-                className="relative overflow-hidden rounded-3xl border border-white/[0.08] p-6"
+                className="relative overflow-hidden rounded-3xl border border-ink-200/70 dark:border-white/[0.08] p-6"
                 style={{
                   background: 'linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)',
                   boxShadow: '0 0 80px -20px rgba(16,185,129,0.2), inset 0 1px 0 rgba(255,255,255,0.08)',
@@ -236,8 +235,8 @@ export function SpendyPage() {
                 {/* Dashboard header */}
                 <div className="mb-5 flex items-center justify-between">
                   <div>
-                    <p className="font-cairo text-xs font-semibold uppercase tracking-wider text-white/40">نظرة شهرية</p>
-                    <p className="font-cairo mt-0.5 text-2xl font-extrabold text-white">أغسطس ٢٠٢٦</p>
+                    <p className="font-cairo text-xs font-semibold uppercase tracking-wider text-ink-400 dark:text-white/40">نظرة شهرية</p>
+                    <p className="font-cairo mt-0.5 text-2xl font-extrabold text-ink-900 dark:text-white">أغسطس ٢٠٢٦</p>
                   </div>
                   <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-400">
                     ↑ وفّرت ١٢٪
@@ -246,17 +245,17 @@ export function SpendyPage() {
 
                 {/* Balance row */}
                 <div className="mb-5 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-white/[0.06] bg-white/[0.04] p-4">
-                    <p className="font-cairo text-xs text-white/40">إجمالي الدخل</p>
+                  <div className="rounded-2xl border border-ink-200/60 dark:border-white/[0.06] bg-white/80 dark:bg-white/[0.04] p-4">
+                    <p className="font-cairo text-xs text-ink-400 dark:text-white/40">إجمالي الدخل</p>
                     <p className="font-cairo mt-1 text-xl font-extrabold text-emerald-400">٣٬٦٤٠ ج</p>
                     <div className="mt-1 flex items-center gap-1 text-xs text-emerald-400/70">
                       <ArrowDownLeft className="h-3 w-3" />
                       +٢٤٠ ج عن الشهر اللي فات
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-white/[0.06] bg-white/[0.04] p-4">
-                    <p className="font-cairo text-xs text-white/40">إجمالي المصاريف</p>
-                    <p className="font-cairo mt-1 text-xl font-extrabold text-white">٢٬٦٤٠ ج</p>
+                  <div className="rounded-2xl border border-ink-200/60 dark:border-white/[0.06] bg-white/80 dark:bg-white/[0.04] p-4">
+                    <p className="font-cairo text-xs text-ink-400 dark:text-white/40">إجمالي المصاريف</p>
+                    <p className="font-cairo mt-1 text-xl font-extrabold text-ink-900 dark:text-white">٢٬٦٤٠ ج</p>
                     <div className="mt-1 flex items-center gap-1 text-xs text-red-400/70">
                       <ArrowUpRight className="h-3 w-3" />
                       -١٨٠ ج عن الشهر اللي فات
@@ -265,7 +264,7 @@ export function SpendyPage() {
                 </div>
 
                 {/* Category bars */}
-                <p className="font-cairo mb-3 text-xs font-semibold uppercase tracking-wider text-white/40">توزيع المصاريف</p>
+                <p className="font-cairo mb-3 text-xs font-semibold uppercase tracking-wider text-ink-400 dark:text-white/40">توزيع المصاريف</p>
                 <div className="space-y-2.5">
                   {CATEGORIES.map((cat, i) => (
                     <motion.div
@@ -275,15 +274,15 @@ export function SpendyPage() {
                       transition={{ delay: 0.4 + i * 0.07 }}
                       className="flex items-center gap-3"
                     >
-                      <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/[0.06]" style={{ color: cat.color }}>
+                      <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-ink-100/80 dark:bg-white/[0.06]" style={{ color: cat.color }}>
                         <cat.icon className="h-3.5 w-3.5" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-1">
-                          <p className="font-cairo text-xs font-medium text-white/70">{cat.label}</p>
-                          <p className="font-cairo text-xs font-bold text-white">{cat.amount}</p>
+                          <p className="font-cairo text-xs font-medium text-ink-600 dark:text-white/70">{cat.label}</p>
+                          <p className="font-cairo text-xs font-bold text-ink-900 dark:text-white">{cat.amount}</p>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-100/80 dark:bg-white/[0.06]">
                           <motion.div
                             className="h-full rounded-full"
                             style={{ backgroundColor: cat.color }}
@@ -293,7 +292,7 @@ export function SpendyPage() {
                           />
                         </div>
                       </div>
-                      <p className="shrink-0 text-xs text-white/30">{cat.pct}٪</p>
+                      <p className="shrink-0 text-xs text-ink-400 dark:text-white/30">{cat.pct}٪</p>
                     </motion.div>
                   ))}
                 </div>
@@ -303,11 +302,11 @@ export function SpendyPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Target className="h-4 w-4 text-emerald-400" />
-                      <p className="font-cairo text-xs font-semibold text-white/70">هدف الادخار — إجازة ٢٠٢٧</p>
+                      <p className="font-cairo text-xs font-semibold text-ink-600 dark:text-white/70">هدف الادخار — إجازة ٢٠٢٧</p>
                     </div>
                     <p className="text-xs font-bold text-emerald-400">٦٨٪</p>
                   </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.06]">
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-ink-100/80 dark:bg-white/[0.06]">
                     <motion.div
                       className="h-full rounded-full"
                       style={{ background: 'linear-gradient(90deg, #10B981, #3B82F6)' }}
@@ -325,7 +324,7 @@ export function SpendyPage() {
                 initial={{ opacity: 0, y: 16, x: -16 }}
                 animate={{ opacity: 1, y: 0, x: 0 }}
                 transition={{ delay: 0.9, duration: 0.5 }}
-                className="absolute -bottom-4 -right-4 rounded-2xl border border-amber-500/20 bg-[#0A1628]/95 px-4 py-3 shadow-xl backdrop-blur-sm"
+                className="absolute -bottom-4 -right-4 rounded-2xl border border-amber-500/20 bg-white dark:bg-white/95 dark:bg-[#0A1628]/95 px-4 py-3 shadow-xl backdrop-blur-sm"
                 style={{ boxShadow: '0 0 30px -10px rgba(245,158,11,0.3)' }}
               >
                 <div className="flex items-center gap-2.5">
@@ -333,8 +332,8 @@ export function SpendyPage() {
                     <Bell className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="font-cairo text-xs font-bold text-white">تنبيه ميزانية</p>
-                    <p className="font-cairo text-xs text-white/50">التسوق ٨٥٪ من الحد</p>
+                    <p className="font-cairo text-xs font-bold text-ink-900 dark:text-white">تنبيه ميزانية</p>
+                    <p className="font-cairo text-xs text-ink-500 dark:text-white/50">التسوق ٨٥٪ من الحد</p>
                   </div>
                 </div>
               </motion.div>
@@ -344,14 +343,14 @@ export function SpendyPage() {
                 initial={{ opacity: 0, y: -16, x: 16 }}
                 animate={{ opacity: 1, y: 0, x: 0 }}
                 transition={{ delay: 1.0, duration: 0.5 }}
-                className="absolute -left-4 top-12 rounded-2xl border border-emerald-500/20 bg-[#0A1628]/95 px-4 py-3 shadow-xl backdrop-blur-sm"
+                className="absolute -left-4 top-12 rounded-2xl border border-emerald-500/20 bg-white dark:bg-white/95 dark:bg-[#0A1628]/95 px-4 py-3 shadow-xl backdrop-blur-sm"
                 style={{ boxShadow: '0 0 30px -10px rgba(16,185,129,0.3)' }}
               >
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-4 w-4 text-emerald-400" />
                   <div>
                     <p className="font-cairo text-xs font-bold text-emerald-400">وفّرت ١٬٠٠٠ ج</p>
-                    <p className="font-cairo text-xs text-white/50">الشهر ده</p>
+                    <p className="font-cairo text-xs text-ink-500 dark:text-white/50">الشهر ده</p>
                   </div>
                 </div>
               </motion.div>
@@ -369,13 +368,13 @@ export function SpendyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
-                className="flex flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-white/[0.03] py-5 px-3 text-center backdrop-blur-sm"
+                className="flex flex-col items-center gap-2 rounded-2xl border border-ink-200/70 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] py-5 px-3 text-center backdrop-blur-sm"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
                   <b.icon className="h-5 w-5" />
                 </span>
-                <p className="font-cairo text-sm font-bold text-white">{b.label}</p>
-                <p className="font-cairo text-xs text-white/40">{b.sub}</p>
+                <p className="font-cairo text-sm font-bold text-ink-900 dark:text-white">{b.label}</p>
+                <p className="font-cairo text-xs text-ink-400 dark:text-white/40">{b.sub}</p>
               </motion.div>
             ))}
           </div>
@@ -385,7 +384,7 @@ export function SpendyPage() {
         <section className="mx-auto max-w-6xl px-5 pb-20 md:px-12">
           <div className="mb-10 max-w-xl">
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">المميزات</p>
-            <p className="font-cairo mt-2 text-3xl font-black text-white md:text-4xl">
+            <p className="font-cairo mt-2 text-3xl font-black text-ink-900 dark:text-white md:text-4xl">
               كل اللي تحتاجه عشان<br />تتحكم في فلوسك.
             </p>
           </div>
@@ -397,7 +396,7 @@ export function SpendyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.09 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.03] p-6 transition-all hover:border-emerald-500/20 hover:bg-white/[0.05]"
+                className="group relative overflow-hidden rounded-2xl border border-ink-200/70 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 transition-all hover:border-emerald-500/20 hover:bg-ink-100/70 dark:bg-white/[0.05]"
               >
                 <div className={`pointer-events-none absolute inset-0 bg-gradient-to-bl ${f.color} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
                 <div className="relative flex items-start gap-4">
@@ -405,8 +404,8 @@ export function SpendyPage() {
                     <f.icon className="h-5 w-5" />
                   </span>
                   <div>
-                    <h3 className="font-cairo font-bold text-white">{f.title}</h3>
-                    <p className="font-cairo mt-1 text-sm leading-relaxed text-white/50">{f.desc}</p>
+                    <h3 className="font-cairo font-bold text-ink-900 dark:text-white">{f.title}</h3>
+                    <p className="font-cairo mt-1 text-sm leading-relaxed text-ink-500 dark:text-white/50">{f.desc}</p>
                   </div>
                 </div>
               </motion.div>
@@ -418,8 +417,8 @@ export function SpendyPage() {
         <section id="كيف-يعمل" className="mx-auto max-w-6xl px-5 pb-20 md:px-12">
           <div className="mb-12 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">كيف يشتغل</p>
-            <p className="font-cairo mt-2 text-3xl font-black text-white md:text-4xl">جاهز في دقائق.</p>
-            <p className="font-cairo mt-3 text-white/50">لا إدخال يدوي. لا جداول. لا تعقيد.</p>
+            <p className="font-cairo mt-2 text-3xl font-black text-ink-900 dark:text-white md:text-4xl">جاهز في دقائق.</p>
+            <p className="font-cairo mt-3 text-ink-500 dark:text-white/50">لا إدخال يدوي. لا جداول. لا تعقيد.</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {STEPS.map((step, i) => (
@@ -429,7 +428,7 @@ export function SpendyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.12 }}
-                className="relative flex flex-col gap-5 rounded-3xl border border-white/[0.07] bg-white/[0.03] p-7"
+                className="relative flex flex-col gap-5 rounded-3xl border border-ink-200/70 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-7"
               >
                 {i < STEPS.length - 1 && (
                   <div className="absolute left-0 top-12 hidden h-px w-full -translate-x-1/2 bg-gradient-to-l from-emerald-500/30 to-transparent md:block" />
@@ -446,8 +445,8 @@ export function SpendyPage() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-cairo text-base font-bold text-white">{step.title}</h3>
-                  <p className="font-cairo mt-1.5 text-sm leading-relaxed text-white/50">{step.desc}</p>
+                  <h3 className="font-cairo text-base font-bold text-ink-900 dark:text-white">{step.title}</h3>
+                  <p className="font-cairo mt-1.5 text-sm leading-relaxed text-ink-500 dark:text-white/50">{step.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -463,12 +462,12 @@ export function SpendyPage() {
               initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.03]"
+              className="overflow-hidden rounded-3xl border border-ink-200/70 dark:border-white/[0.07] bg-white dark:bg-white/[0.03]"
               style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)' }}
             >
-              <div className="flex items-center justify-between border-b border-white/[0.06] px-6 py-4">
-                <p className="font-cairo font-bold text-white">المعاملات الأخيرة</p>
-                <span className="rounded-full bg-white/[0.06] px-3 py-1 text-xs text-white/40">أغسطس ٢٠٢٦</span>
+              <div className="flex items-center justify-between border-b border-ink-200/60 dark:border-white/[0.06] px-6 py-4">
+                <p className="font-cairo font-bold text-ink-900 dark:text-white">المعاملات الأخيرة</p>
+                <span className="rounded-full bg-ink-100/80 dark:bg-white/[0.06] px-3 py-1 text-xs text-ink-400 dark:text-white/40">أغسطس ٢٠٢٦</span>
               </div>
               <ul className="divide-y divide-white/[0.04]">
                 {TRANSACTIONS.map((tx, i) => (
@@ -480,14 +479,14 @@ export function SpendyPage() {
                     transition={{ delay: i * 0.07 }}
                     className="flex items-center gap-4 px-6 py-4"
                   >
-                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-white/60">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-100/80 dark:bg-white/[0.06] text-ink-500 dark:text-white/60">
                       {tx.dir === 'in'
                         ? <ArrowDownLeft className="h-4 w-4 text-emerald-400" />
                         : <tx.icon className="h-4 w-4" />}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-cairo text-sm font-semibold text-white">{tx.label}</p>
-                      <p className="font-cairo text-xs text-white/40">{tx.sub}</p>
+                      <p className="font-cairo text-sm font-semibold text-ink-900 dark:text-white">{tx.label}</p>
+                      <p className="font-cairo text-xs text-ink-400 dark:text-white/40">{tx.sub}</p>
                     </div>
                     <p className={`font-cairo shrink-0 text-sm font-bold ${tx.color}`}>{tx.amount}</p>
                   </motion.li>
@@ -502,7 +501,7 @@ export function SpendyPage() {
               viewport={{ once: true }}
             >
               <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">شفافية كاملة</p>
-              <p className="font-cairo mt-2 text-3xl font-black text-white md:text-4xl">
+              <p className="font-cairo mt-2 text-3xl font-black text-ink-900 dark:text-white md:text-4xl">
                 كل جنيه<br />محسوب.
               </p>
               <p className="font-cairo mt-4 leading-relaxed text-white/55">
@@ -512,7 +511,7 @@ export function SpendyPage() {
               </p>
               <ul className="mt-6 space-y-3">
                 {['تصنيف تلقائي للمعاملات', 'إشعارات فورية', 'اكتشاف المدفوعات المتكررة', 'تقسيم المصاريف مع الآخرين'].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm text-white/70">
+                  <li key={item} className="flex items-center gap-2.5 text-sm text-ink-600 dark:text-white/70">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                     <span className="font-cairo">{item}</span>
                   </li>
@@ -525,14 +524,14 @@ export function SpendyPage() {
         {/* ── Checklist ── */}
         <section className="mx-auto max-w-6xl px-5 pb-20 md:px-12">
           <div
-            className="rounded-3xl border border-white/[0.07] p-8 md:p-12"
+            className="rounded-3xl border border-ink-200/70 dark:border-white/[0.07] p-8 md:p-12"
             style={{
               background: 'linear-gradient(145deg, rgba(16,185,129,0.05) 0%, rgba(59,130,246,0.05) 100%)',
               boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
             }}
           >
             <div className="mb-8 text-center">
-              <p className="font-cairo text-2xl font-black text-white md:text-3xl">كل شيء في تطبيق واحد.</p>
+              <p className="font-cairo text-2xl font-black text-ink-900 dark:text-white md:text-3xl">كل شيء في تطبيق واحد.</p>
               <p className="font-cairo mt-2 text-sm text-white/45">لا باقة مدفوعة مطلوبة للمميزات اللي بتهم فعلاً.</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -559,10 +558,10 @@ export function SpendyPage() {
             className="pointer-events-none absolute inset-0 rounded-3xl"
             style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.07), 0 0 80px -20px rgba(16,185,129,0.25)' }}
           />
-          <p className="font-cairo relative text-3xl font-black text-white md:text-4xl lg:text-5xl">
+          <p className="font-cairo relative text-3xl font-black text-ink-900 dark:text-white md:text-4xl lg:text-5xl">
             مستعد تتحكم<br />في مصاريفك؟
           </p>
-          <p className="font-cairo relative mt-3 text-base text-white/50">
+          <p className="font-cairo relative mt-3 text-base text-ink-500 dark:text-white/50">
             انضم لقائمة الوصول المبكر — مجاناً على iOS و Android عند الإطلاق.
           </p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-4">
@@ -582,7 +581,7 @@ export function SpendyPage() {
             {/* Google Play */}
             <a
               href="#"
-              className="inline-flex items-center gap-3 rounded-2xl px-6 py-3.5 font-bold text-white transition-all hover:scale-105"
+              className="inline-flex items-center gap-3 rounded-2xl px-6 py-3.5 font-bold text-ink-900 dark:text-white transition-all hover:scale-105"
               style={{
                 background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
                 boxShadow: '0 0 30px -5px rgba(16,185,129,0.6)',
@@ -597,7 +596,7 @@ export function SpendyPage() {
               </div>
             </a>
           </div>
-          <p className="font-cairo relative mt-6 text-xs text-white/25">
+          <p className="font-cairo relative mt-6 text-xs text-ink-300 dark:text-white/25">
             © ٢٠٢٦ Spendy — جميع الحقوق محفوظة. مُطوَّر بواسطة UpNexa.
           </p>
         </section>
