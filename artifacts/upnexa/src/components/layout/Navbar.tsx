@@ -122,7 +122,7 @@ export function Navbar() {
             <nav className="hidden items-center gap-2 lg:flex" aria-label="Breadcrumb">
               <Link
                 href="/"
-                className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 {arrowBack}
                 {t.nav.back}
@@ -132,7 +132,7 @@ export function Navbar() {
               <button
                 onClick={toggleLang}
                 aria-label="Switch language"
-                className="flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/15"
+                className="flex items-center gap-1 rounded-full border border-ink-200 bg-ink-50 px-3 py-2 text-xs font-bold text-ink-700 transition-colors hover:bg-ink-100 dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/15"
               >
                 <Languages className="h-3.5 w-3.5" />
                 {lang === 'ar' ? 'EN' : 'ع'}
@@ -140,13 +140,13 @@ export function Navbar() {
               <button
                 onClick={toggleTheme}
                 aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                className="grid h-9 w-9 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                className="grid h-9 w-9 place-items-center rounded-full text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
               </button>
               <Link
                 href="/"
-                className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15 lg:hidden"
+                className="flex items-center gap-1.5 rounded-full border border-ink-200 bg-ink-50 px-4 py-2 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/15 lg:hidden"
               >
                 {arrowBack}
                 {isRTL ? 'رجوع' : 'Back'}
@@ -184,12 +184,12 @@ export function Navbar() {
                       className="absolute top-full pt-2"
                       style={{ [isRTL ? 'right' : 'left']: 0 } as React.CSSProperties}
                     >
-                      <div className="glass w-72 rounded-2xl p-2 shadow-soft border border-white/10">
+                      <div className="glass w-72 rounded-2xl border border-ink-200/70 p-2 shadow-soft dark:border-white/10">
                         {PRODUCT_ITEMS.map((item) => (
                           <Link
                             key={item.slug}
                             href={`/products/${item.slug}`}
-                            className="group flex items-center gap-3.5 rounded-xl p-2.5 transition-all duration-200 hover:bg-white/10"
+                            className="group flex items-center gap-3.5 rounded-xl p-2.5 transition-all duration-200 hover:bg-ink-100 dark:hover:bg-white/10"
                           >
                             <div
                               className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl overflow-hidden p-1 transition-transform duration-200 group-hover:scale-105 bg-white"
@@ -206,10 +206,10 @@ export function Navbar() {
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-bold text-white transition-colors">
+                              <p className="text-sm font-bold text-ink-900 transition-colors dark:text-white">
                                 {item.slug === 'fanni' ? t.products.fanni : item.slug === 'spendy' ? t.products.spendy : t.products.mawsed}
                               </p>
-                              <p className="text-xs text-white/60 truncate transition-colors">
+                              <p className="truncate text-xs text-ink-500 transition-colors dark:text-white/60">
                                 {lang === 'ar' ? item.subAr : item.subEn}
                               </p>
                             </div>
@@ -246,12 +246,12 @@ export function Navbar() {
                           <Link
                             key={item.slug}
                             href={`/services/${item.slug}`}
-                            className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/10"
+                            className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-ink-100 dark:hover:bg-white/10"
                           >
-                            <span className="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-white/70">
+                            <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink-100 text-ink-600 dark:bg-white/5 dark:text-white/70">
                               <item.icon className="h-4.5 w-4.5" />
                             </span>
-                            <span className="text-sm font-medium text-white/80">
+                            <span className="text-sm font-medium text-ink-700 dark:text-white/80">
                               {t.services[item.key].title}
                             </span>
                           </Link>
