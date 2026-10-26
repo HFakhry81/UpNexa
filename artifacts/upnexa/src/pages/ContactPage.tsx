@@ -13,7 +13,7 @@ function apiBase(): string | null {
 }
 
 export function ContactPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -259,8 +259,10 @@ export function ContactPage() {
                       <Globe className="h-5 w-5" />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-ink-900 dark:text-white">Online-only</p>
-                      <p className="text-sm text-ink-500 dark:text-ink-400">UpNexa · 2026</p>
+                      <p className="text-sm font-semibold text-ink-900 dark:text-white">
+                        {lang === 'ar' ? 'شركة انظمة وحلول ذكية' : 'Digital Solutions & Intelligent Systems'}
+                      </p>
+                      <p className="text-sm text-ink-500 dark:text-ink-400">UpNexa</p>
                     </div>
                   </div>
                 </div>
