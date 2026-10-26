@@ -165,7 +165,7 @@ export function FanniPage() {
       <div className="relative z-10">
 
         {/* ── Hero ── */}
-        <section className="mx-auto grid max-w-screen-2xl items-center gap-12 px-5 pb-12 pt-10 md:px-12 md:pt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+        <section className="mx-auto grid max-w-screen-2xl items-center gap-12 px-5 pb-12 pt-10 md:px-12 md:pt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:pb-24">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05, duration: 0.6 }}>
 
             {/* Logo + name */}
@@ -234,7 +234,7 @@ export function FanniPage() {
               <img
                 src="/fanni_screenshots/app-hero.png"
                 alt="واجهة تطبيق فني لتحديد الموقع ومتابعة طلبات الصيانة"
-                className="max-h-[34rem] w-auto max-w-full rounded-[1.75rem] object-contain"
+                className="golden-fanni-preview w-auto max-w-full rounded-[1.75rem] object-contain"
                 draggable="false"
               />
             </div>
