@@ -1,7 +1,11 @@
 import Constants from "expo-constants";
 
+/**
+ * API origin only (no trailing /api). Callers append `/api/...`.
+ * Production: https://api.upnexa-eg.com — docs/PRODUCTION_ARCHITECTURE.md
+ */
 export function getApiBase(): string {
-  const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+  const apiUrl = process.env.EXPO_PUBLIC_API_URL?.replace(/\/api\/?$/, "");
   if (apiUrl) return apiUrl;
 
   const domain = process.env.EXPO_PUBLIC_DOMAIN ?? "";
