@@ -1,0 +1,26 @@
+---
+description: Production URL architecture law for upnexa-eg.com — do not break live hosts, APK, or API paths
+alwaysApply: true
+---
+
+# Production architecture law
+
+Canonical hosts (do not invent alternatives in production code):
+
+- Marketing: `https://upnexa-eg.com`
+- Fanni web: `https://app.upnexa-eg.com`
+- Web login: `https://app.upnexa-eg.com/login`
+- APK: `https://app.upnexa-eg.com/fanni.apk`
+- API origin: `https://api.upnexa-eg.com` (routes under `/api`)
+- Health: `https://api.upnexa-eg.com/api/healthz`
+- Terms: `https://upnexa-eg.com/terms-client.html`, `https://upnexa-eg.com/terms-tech.html`
+
+## Hard rules
+
+1. Develop by **edit/add only** — do not rename or remove published public paths (`fanni.apk`, `terms-*.html`, marketing routes, `/api`).
+2. Never ship production download CTAs as `href="#"`, `localhost`, or `upnexa.com`.
+3. `EXPO_PUBLIC_API_URL` = origin only (`https://api.upnexa-eg.com`) — **no** trailing `/api`.
+4. `VITE_API_URL` = `https://api.upnexa-eg.com/api` (includes `/api`).
+5. `EXPO_PUBLIC_DOMAIN` = `app.upnexa-eg.com` (web host only; not the API host).
+6. Nginx on `app` must serve `/fanni.apk` as a real file — never SPA `index.html` fallback for the APK.
+7. Before changing any production URL, update `docs/PRODUCTION_ARCHITECTURE.md` and `artifacts/upnexa/src/constants/productionUrls.ts` first.

@@ -1,79 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://upnexa.com/</loc>
+    <loc>https://upnexa-eg.com/</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://upnexa.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://upnexa.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://upnexa-eg.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://upnexa-eg.com/?lang=en" />
   </url>
   <url>
-    <loc>https://upnexa.com/products</loc>
+    <loc>https://upnexa-eg.com/products</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/products/fanni</loc>
+    <loc>https://upnexa-eg.com/products/fanni</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/products/spendy</loc>
+    <loc>https://upnexa-eg.com/products/spendy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/services</loc>
+    <loc>https://upnexa-eg.com/services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/services/smart-cities</loc>
+    <loc>https://upnexa-eg.com/services/smart-cities</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/services/infrastructure</loc>
+    <loc>https://upnexa-eg.com/services/infrastructure</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/services/cybersecurity</loc>
+    <loc>https://upnexa-eg.com/services/cybersecurity</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/services/digital-transformation</loc>
+    <loc>https://upnexa-eg.com/services/digital-transformation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/services/training</loc>
+    <loc>https://upnexa-eg.com/services/training</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/about</loc>
+    <loc>https://upnexa-eg.com/about</loc>
     <priority>0.7</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/contact</loc>
+    <loc>https://upnexa-eg.com/contact</loc>
     <priority>0.8</priority>
       <lastmod>2026-10-26</lastmod>
   </url>
   <url>
-    <loc>https://upnexa.com/products/mawsed</loc>
+    <loc>https://upnexa-eg.com/products/mawsed</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
