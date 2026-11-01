@@ -2,7 +2,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Send, CircleCheck as CheckCircle2, CircleAlert as AlertCircle, Share2, Globe } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
-import { supabase } from '@/lib/supabaseClient';
 import { CONTACT_FORM_HASH, SocialBrandLinks } from '@/components/SocialBrandLinks';
 
 const CONTACT_EMAIL = 'Info@UpNexa-eg.com';
@@ -58,6 +57,8 @@ export function ContactPage() {
       let supabaseOk = false;
       let apiOk = false;
 
+      // Lazy-load Supabase so the marketing homepage never pays for the SDK.
+      const { supabase } = await import('@/lib/supabaseClient');
       if (supabase) {
         const { error: dbError } = await supabase.from('contact_messages').insert(payload);
         if (dbError) throw dbError;

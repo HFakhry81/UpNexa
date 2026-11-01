@@ -1,25 +1,43 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Router, Route, Switch, useLocation } from 'wouter';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HomePage } from '@/pages/HomePage';
-import { ProductsPage } from '@/pages/ProductsPage';
-import { ServicesPage } from '@/pages/ServicesPage';
-import { AboutPage } from '@/pages/AboutPage';
-import { ContactPage } from '@/pages/ContactPage';
-import { ServicePage } from '@/pages/ServicePage';
-import { FanniPage } from '@/pages/FanniPage';
-import { SpendyPage } from '@/pages/SpendyPage';
-import { MawsedPage } from '@/pages/MawsedPage';
-import NotFound from '@/pages/not-found';
 import { useLang } from '@/context/LanguageContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
+const ProductsPage = lazy(() =>
+  import('@/pages/ProductsPage').then((m) => ({ default: m.ProductsPage })),
+);
+const ServicesPage = lazy(() =>
+  import('@/pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
+);
+const AboutPage = lazy(() =>
+  import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+);
+const ContactPage = lazy(() =>
+  import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+);
+const ServicePage = lazy(() =>
+  import('@/pages/ServicePage').then((m) => ({ default: m.ServicePage })),
+);
+const FanniPage = lazy(() =>
+  import('@/pages/FanniPage').then((m) => ({ default: m.FanniPage })),
+);
+const SpendyPage = lazy(() =>
+  import('@/pages/SpendyPage').then((m) => ({ default: m.SpendyPage })),
+);
+const MawsedPage = lazy(() =>
+  import('@/pages/MawsedPage').then((m) => ({ default: m.MawsedPage })),
+);
+const NotFound = lazy(() => import('@/pages/not-found'));
+
 function ScrollToTop() {
+  const [location] = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, []);
+  }, [location]);
   return null;
 }
 
@@ -80,6 +98,10 @@ function PageMeta() {
   return null;
 }
 
+function RouteFallback() {
+  return <div className="min-h-[40vh]" aria-hidden="true" />;
+}
+
 export default function App() {
   const base = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
 
@@ -90,20 +112,22 @@ export default function App() {
         <PageMeta />
         <ScrollToTop />
         <Navbar />
-        <Switch>
-          <Route path="/" component={HomePage} />
-          <Route path="/products" component={ProductsPage} />
-          <Route path="/about" component={AboutPage} />
-          <Route path="/contact" component={ContactPage} />
-          <Route path="/services" component={ServicesPage} />
-          <Route path="/services/:slug">
-            {(params) => <ServicePage slug={params.slug} />}
-          </Route>
-          <Route path="/products/fanni" component={FanniPage} />
-          <Route path="/products/spendy" component={SpendyPage} />
-          <Route path="/products/mawsed" component={MawsedPage} />
-          <Route component={NotFound} />
-        </Switch>
+        <Suspense fallback={<RouteFallback />}>
+          <Switch>
+            <Route path="/" component={HomePage} />
+            <Route path="/products" component={ProductsPage} />
+            <Route path="/about" component={AboutPage} />
+            <Route path="/contact" component={ContactPage} />
+            <Route path="/services" component={ServicesPage} />
+            <Route path="/services/:slug">
+              {(params) => <ServicePage slug={params.slug} />}
+            </Route>
+            <Route path="/products/fanni" component={FanniPage} />
+            <Route path="/products/spendy" component={SpendyPage} />
+            <Route path="/products/mawsed" component={MawsedPage} />
+            <Route component={NotFound} />
+          </Switch>
+        </Suspense>
         <Footer />
         </div>
       </Router>

@@ -29,6 +29,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
+import { OptimizedImage } from '@/components/media/OptimizedImage';
 
 type ServiceMode = 'smart' | 'infrastructure' | 'cybersecurity' | 'digital' | 'training';
 type ServiceUi = ReturnType<typeof useLang>['t']['serviceUi'];
@@ -416,13 +417,14 @@ export function ServicePage({ slug }: { slug?: string }) {
             <Reveal delay={0.12} className="relative">
               <div className="service-image-frame group relative overflow-hidden rounded-[2rem] border border-ink-200/80 dark:border-white/15 bg-ink-100 dark:bg-[#111b29] p-2">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
-                  <img
+                  <OptimizedImage
                     src={HERO_IMAGES[entry.mode]}
-                    alt={detail.title}
-                    width="1200"
-                    height="800"
-                    loading="eager"
-                    decoding="async"
+                    alt=""
+                    widths={[480, 768, 1200]}
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    width={1200}
+                    height={800}
+                    priority
                     className="h-full w-full object-cover opacity-80 grayscale-[15%] transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#090d16] via-transparent to-[var(--service-accent-soft)]" />

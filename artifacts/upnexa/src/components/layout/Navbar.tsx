@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import { Logo } from '@/components/primitives/Logo';
+import { OptimizedImage } from '@/components/media/OptimizedImage';
 import { useLang } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { ENTERPRISE_SERVICES } from '@/constants/enterpriseServices';
@@ -113,7 +114,7 @@ export function Navbar() {
         }`}
         style={{ width: 'calc(100% - 1.5rem)' }}
       >
-        <Link href="/" className="flex items-center" aria-label="UpNexa home">
+        <Link href="/" className="flex items-center">
           <Logo />
         </Link>
 
@@ -131,11 +132,11 @@ export function Navbar() {
             <div className="flex items-center gap-2">
               <button
                 onClick={toggleLang}
-                aria-label="Switch language"
+                title="Switch language"
                 className="flex items-center gap-1 rounded-full border border-ink-200 bg-ink-50 px-3 py-2 text-xs font-bold text-ink-700 transition-colors hover:bg-ink-100 dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/15"
               >
-                <Languages className="h-3.5 w-3.5" />
-                {lang === 'ar' ? 'EN' : 'ع'}
+                <Languages className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{lang === 'ar' ? 'EN' : 'ع'}</span>
               </button>
               <button
                 onClick={toggleTheme}
@@ -198,11 +199,15 @@ export function Navbar() {
                                 boxShadow: `0 0 15px -3px ${item.color}25`,
                               }}
                             >
-                              <img
+                              <OptimizedImage
                                 src={item.logo}
                                 alt=""
+                                widths={[40, 64, 128]}
+                                sizes="44px"
+                                width={44}
+                                height={44}
                                 className="h-full w-full object-contain rounded-lg"
-                                draggable="false"
+                                draggable={false}
                               />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -280,11 +285,11 @@ export function Navbar() {
               {/* Language switcher */}
               <button
                 onClick={toggleLang}
-                aria-label="Switch language"
+                title="Switch language"
                 className="flex items-center gap-1 rounded-full border border-ink-200 px-3 py-2 text-xs font-bold text-ink-600 transition-colors hover:bg-ink-100 dark:border-white/20 dark:text-ink-300 dark:hover:bg-white/5"
               >
-                <Languages className="h-3.5 w-3.5" />
-                {lang === 'ar' ? 'EN' : 'ع'}
+                <Languages className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{lang === 'ar' ? 'EN' : 'ع'}</span>
               </button>
 
               <button
@@ -342,7 +347,15 @@ export function Navbar() {
                         className="grid h-9 w-9 shrink-0 place-items-center rounded-xl p-1 overflow-hidden bg-white"
                         style={{ border: `1px solid ${item.color}35` }}
                       >
-                        <img src={item.logo} alt="" className="h-full w-full object-contain rounded-md" />
+                        <OptimizedImage
+                          src={item.logo}
+                          alt=""
+                          widths={[40, 64, 128]}
+                          sizes="40px"
+                          width={40}
+                          height={40}
+                          className="h-full w-full object-contain rounded-md"
+                        />
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-bold text-ink-900 dark:text-white leading-tight">

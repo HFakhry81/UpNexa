@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { useLang } from '@/context/LanguageContext';
 import { ENTERPRISE_SERVICES } from '@/constants/enterpriseServices';
 import { CONTACT_FORM_HREF, SocialBrandLinks } from '@/components/SocialBrandLinks';
+import { OptimizedImage } from '@/components/media/OptimizedImage';
 
 const PRODUCT_LINKS = [
   { slug: 'mawsed', key: 'mawsed' as const },
@@ -23,13 +24,15 @@ export function Footer() {
           {/* Brand + mission */}
           <div className="max-w-md">
             <div className="inline-flex rounded-xl bg-white shadow-soft">
-              <img
+              <OptimizedImage
                 src="/assets/icons/UpNexa_Full_Logo.jpg"
                 alt="UpNexa"
+                widths={[160, 320, 480]}
+                sizes="160px"
                 width={160}
                 height={49}
                 className="h-12 w-auto rounded-xl object-contain"
-                draggable="false"
+                draggable={false}
               />
             </div>
             <p className="mt-5 text-pretty text-base leading-relaxed text-ink-500 dark:text-ink-300">

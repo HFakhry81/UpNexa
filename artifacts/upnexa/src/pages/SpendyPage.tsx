@@ -161,7 +161,16 @@ export function SpendyPage() {
               {/* Logo */}
               <div className="mb-8 flex items-center gap-3">
               <div className="flex h-14 w-20 items-center justify-center overflow-hidden rounded-2xl border border-emerald-500/25 bg-white p-2 shadow-lg">
-                <img src="/assets/icons/Spendy_Clean_Icon.png" alt="Spendy" className="h-full w-full object-contain" draggable="false" />
+                <img
+                  src="/assets/icons/Spendy_Clean_Icon.webp"
+                  srcSet="/assets/icons/Spendy_Clean_Icon-64w.webp 64w, /assets/icons/Spendy_Clean_Icon-128w.webp 128w, /assets/icons/Spendy_Clean_Icon-256w.webp 256w"
+                  sizes="56px"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="h-full w-full object-contain"
+                  draggable={false}
+                />
               </div>
                 <div>
                   <p className="font-cairo text-2xl font-extrabold leading-tight text-ink-900 dark:text-white">Spendy</p>

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, HardHat, Wallet, CalendarDays } from 'lucide-react';
 import { Link } from 'wouter';
 import { useLang } from '@/context/LanguageContext';
+import { OptimizedImage } from '@/components/media/OptimizedImage';
 
 const PRODUCTS = [
   {
@@ -120,7 +121,15 @@ export function ProductsPage() {
                       >
                         <Icon className="h-7 w-7" />
                       </span>
-                      <img src={product.logo} alt={product.slug} className="h-14 w-14 rounded-2xl bg-white object-contain p-1.5 shadow-sm" />
+                      <OptimizedImage
+                        src={product.logo}
+                        alt=""
+                        widths={[64, 128, 256]}
+                        sizes="56px"
+                        width={56}
+                        height={56}
+                        className="h-14 w-14 rounded-2xl bg-white object-contain p-1.5 shadow-sm"
+                      />
                     </div>
                     <h2 className="mt-7 text-2xl font-extrabold text-ink-900 dark:text-white">
                       {t.products[product.titleKey]}
