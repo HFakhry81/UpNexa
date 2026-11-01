@@ -115,4 +115,4 @@ testem.log
 /.sass-cache
 .DS_Store
 Thumbs.db
-desktop.ini*.tsbuildinfo
+desktop.ini
