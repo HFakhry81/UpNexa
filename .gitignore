@@ -43,6 +43,10 @@ coverage/
 artifacts/*
 !artifacts/mobile/
 !artifacts/mobile/**
+!artifacts/upnexa/
+!artifacts/upnexa/**
+!artifacts/api-server/
+!artifacts/api-server/**
 artifacts/mobile/node_modules/
 artifacts/mobile/.expo/
 artifacts/mobile/dist/
@@ -52,6 +56,10 @@ artifacts/mobile/.env
 artifacts/mobile/google-services.json
 artifacts/mobile/sentry.properties
 artifacts/mobile/*.log
+artifacts/upnexa/dist/
+artifacts/upnexa/node_modules/
+artifacts/api-server/dist/
+artifacts/api-server/node_modules/
 
 # ==========================================
 # 6. Mobile & Expo (تطبيقات المحمول ومفاتيح التوقيع)
@@ -107,4 +115,4 @@ testem.log
 /.sass-cache
 .DS_Store
 Thumbs.db
-desktop.ini
+desktop.ini*.tsbuildinfo

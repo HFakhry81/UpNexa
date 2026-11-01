@@ -16,55 +16,70 @@ import {
 } from 'lucide-react';
 import { Footer } from '@/components/layout/Footer';
 import { PRODUCTION_URLS } from '@/constants/productionUrls';
+import { OptimizedImage } from '@/components/media/OptimizedImage';
+
+/** Prefer sized WebP with srcset; keep original path for OptimizedImage stem. */
+function shotSrc(file: string) {
+  return `/fanni_screenshots/${file}`;
+}
 
 /* ─── Screenshot data ─────────────────────────────── */
 const SCREENSHOTS = [
   {
-    src: '/fanni_screenshots/welcome1.png',
+    src: shotSrc('welcome1.png'),
     label: 'اطلب تصلح أي حاجة، وانت في مكانك.',
     sub: 'تطبيق فني — خدمات الصيانة المنزلية',
   },
   {
-    src: '/fanni_screenshots/welcome2.png',
+    src: shotSrc('welcome2.png'),
     label: 'كل الخدمات في جيبك',
     sub: 'سريع، موثوق، وفي متناول يدك',
   },
   {
-    src: '/fanni_screenshots/login.png',
+    src: shotSrc('login.png'),
     label: 'اطلب تصلح أي حاجة، وانت في مكانك.',
     sub: 'تسجيل دخول آمن بـ Google أو بكلمة المرور',
   },
   {
-    src: '/fanni_screenshots/orders-home.png',
+    src: shotSrc('orders-home.png'),
     label: 'في أقل من دقيقة، وطلبك حايكون وصل لأقرب فني حواليك',
     sub: 'خدمة سريعة وموثوقة في متناول يدك',
   },
   {
-    src: '/fanni_screenshots/orders-list.png',
+    src: shotSrc('orders-list.png'),
     label: 'مش هاتحتار تجيب سباك منين دلوقتي. اطلبه وانت في مكانك...',
     sub: 'تتبع طلباتك الحالية والسابقة بسهولة تامة',
   },
   {
-    src: '/fanni_screenshots/location-picker.png',
+    src: shotSrc('location-picker.png'),
     label: 'لو كنت عميل عندك مشكلة — أو حتى صنايعي ويدور على باب رزق',
     sub: 'اختر منطقتك وابدأ فوراً',
   },
   {
-    src: '/fanni_screenshots/location-map.png',
+    src: shotSrc('location-map.png'),
     label: 'حدد مكانك عالخريطة، واطلب أي صنايعي يجيلك حالاً...',
     sub: 'تحديد دقيق عبر GPS مع ملء تلقائي لاسم الشارع',
   },
   {
-    src: '/fanni_screenshots/tech-location.png',
+    src: shotSrc('tech-location.png'),
     label: 'الفني يصلك أينما كنت',
     sub: 'تتبع مكان الفني لحظة بلحظة على الخريطة',
   },
   {
-    src: '/fanni_screenshots/tech-tracker.png',
+    src: shotSrc('tech-tracker.png'),
     label: 'تابع حالة طلبك في الوقت الفعلي',
     sub: 'شفافية كاملة من قبول الطلب حتى إتمام الخدمة',
   },
 ];
+
+function webpFallback(src: string) {
+  return src.replace(/\.(png|jpe?g)$/i, '.webp');
+}
+
+function shotSrcSet(src: string) {
+  const stem = src.replace(/\.(png|jpe?g)$/i, '');
+  return [360, 540, 720].map((w) => `${stem}-${w}w.webp ${w}w`).join(', ');
+}
 
 /* ─── Feature cards ───────────────────────────────── */
 const FEATURES = [
@@ -172,7 +187,17 @@ export function FanniPage() {
             {/* Logo + name */}
             <div className="flex items-center gap-3 mb-8">
               <div className="h-14 w-14 overflow-hidden rounded-2xl border border-amber-400/30 bg-white p-1.5 shadow-lg">
-                <img src="/assets/icons/Fanni_Clean_Icon.png" alt="فني" className="h-full w-full object-contain" draggable="false" />
+                <OptimizedImage
+                  src="/assets/icons/Fanni_Clean_Icon.png"
+                  alt=""
+                  widths={[64, 128, 256]}
+                  sizes="56px"
+                  width={56}
+                  height={56}
+                  priority
+                  className="h-full w-full object-contain"
+                  draggable={false}
+                />
               </div>
               <div>
                 <p className="font-cairo text-2xl font-extrabold leading-tight text-ink-900 dark:text-white">فني</p>
@@ -232,11 +257,16 @@ export function FanniPage() {
           >
             <div className="absolute inset-x-10 top-12 h-3/4 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true" />
             <div className="relative overflow-hidden rounded-[2.25rem] border border-amber-300/20 bg-[#0b1727] p-2 shadow-[0_28px_80px_-32px_rgba(245,158,11,0.55)]">
-              <img
+              <OptimizedImage
                 src="/fanni_screenshots/app-hero.png"
                 alt="واجهة تطبيق فني لتحديد الموقع ومتابعة طلبات الصيانة"
+                widths={[360, 540, 720]}
+                sizes="(max-width: 768px) 85vw, 380px"
+                width={720}
+                height={1280}
+                priority
                 className="golden-fanni-preview w-auto max-w-full rounded-[1.75rem] object-contain"
-                draggable="false"
+                draggable={false}
               />
             </div>
             <div className="absolute bottom-7 start-1 rounded-2xl border border-amber-300/20 bg-[#101c2b]/95 px-4 py-3 shadow-xl backdrop-blur-md sm:start-6">
@@ -325,14 +355,20 @@ export function FanniPage() {
               <AnimatePresence mode="wait">
                 <motion.img
                   key={slide}
-                  src={SCREENSHOTS[slide].src}
-                  alt={SCREENSHOTS[slide].label}
+                  src={webpFallback(SCREENSHOTS[slide].src)}
+                  srcSet={shotSrcSet(SCREENSHOTS[slide].src)}
+                  sizes="(max-width: 640px) 80vw, 320px"
+                  alt=""
+                  width={720}
+                  height={1280}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-contain p-2"
                   initial={{ opacity: 0, x: 30 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -30 }}
                   transition={{ duration: 0.35 }}
-                  draggable="false"
+                  draggable={false}
                 />
               </AnimatePresence>
             </div>
@@ -387,7 +423,18 @@ export function FanniPage() {
                 onClick={() => { setAutoplay(false); setSlide(i); }}
                 className={`relative shrink-0 overflow-hidden rounded-2xl border-2 transition-all duration-300 ${i === slide ? 'border-amber-400 shadow-[0_0_20px_-5px_rgba(255,159,28,0.8)]' : 'border-transparent opacity-50 hover:opacity-80'}`}
               >
-                <img src={s.src} alt="" className="h-24 w-16 object-contain bg-black/20" draggable="false" />
+                <img
+                  src={webpFallback(s.src)}
+                  srcSet={shotSrcSet(s.src)}
+                  sizes="64px"
+                  alt=""
+                  width={64}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-24 w-16 object-contain bg-black/20"
+                  draggable={false}
+                />
               </button>
             ))}
           </div>

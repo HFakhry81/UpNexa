@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { OptimizedImage } from '@/components/media/OptimizedImage';
 
 type LogoProps = {
   className?: string;
@@ -7,7 +7,7 @@ type LogoProps = {
 
 /**
  * UpNexa brand mark.
- * Uses the official UpNexa_Symbol.jpg (512×512, white bg).
+ * Uses the official UpNexa_Symbol (optimized WebP/AVIF).
  * Displayed at 36×36 with `object-contain` so the purple network
  * shape fills the frame cleanly without distortion.
  * In the Navbar a subtle white pill behind it makes it pop on
@@ -16,20 +16,19 @@ type LogoProps = {
 export function Logo({ className = '', withWordmark = true }: LogoProps) {
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <motion.span
-        whileHover={{ scale: 1.07 }}
-        transition={{ type: 'spring', stiffness: 340, damping: 20 }}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white shadow-soft"
-      >
-        <img
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white shadow-soft transition-transform duration-200 hover:scale-105">
+        <OptimizedImage
           src="/assets/icons/UpNexa_Symbol.jpg"
-          alt="UpNexa"
-          width={36}
-          height={36}
+          alt=""
+          widths={[36, 72, 128]}
+          sizes="36px"
+          width={30}
+          height={30}
+          priority
           className="h-[30px] w-[30px] rounded-lg object-contain"
-          draggable="false"
+          draggable={false}
         />
-      </motion.span>
+      </span>
 
       {withWordmark && (
         <span className="font-display text-xl font-extrabold tracking-tightish text-ink-900 dark:text-white">

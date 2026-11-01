@@ -25,6 +25,16 @@ import {
 } from 'lucide-react';
 import { Footer } from '@/components/layout/Footer';
 import { useLang } from '@/context/LanguageContext';
+import { OptimizedImage } from '@/components/media/OptimizedImage';
+
+function webpFallback(src: string) {
+  return src.replace(/\.(png|jpe?g)$/i, '.webp');
+}
+
+function shotSrcSet(src: string) {
+  const stem = src.replace(/\.(png|jpe?g)$/i, '');
+  return [480, 768, 1080].map((w) => `${stem}-${w}w.webp ${w}w`).join(', ');
+}
 
 /* ─── Screenshot data ─────────────────────────────── */
 const SCREENSHOTS = [
@@ -175,7 +185,17 @@ export function MawsedPage() {
             {/* Logo + name */}
             <div className="flex items-center gap-3 mb-8">
               <div className="h-16 w-16 overflow-hidden rounded-2xl border border-blue-400/30 bg-ink-100 dark:bg-white/5 p-1.5 shadow-lg shadow-blue-500/20">
-                <img src="/assets/icons/Mawsed_Clean_Icon.png" alt="موعد" className="h-full w-full object-contain" draggable="false" />
+                <OptimizedImage
+                  src="/assets/icons/Mawsed_Clean_Icon.png"
+                  alt=""
+                  widths={[64, 128, 256]}
+                  sizes="56px"
+                  width={56}
+                  height={56}
+                  priority
+                  className="h-full w-full object-contain"
+                  draggable={false}
+                />
               </div>
               <div>
                 <p className="font-cairo text-2xl font-extrabold leading-tight text-ink-900 dark:text-white">موعد <span className="text-blue-700 dark:text-blue-300 font-normal text-lg">/ Maw3ed</span></p>
@@ -247,11 +267,16 @@ export function MawsedPage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-300/80" />
                 <span className="mx-2 flex-1 rounded-full bg-white/[0.06] px-3 py-1 text-center text-[10px] text-white/45">maw3ed.upnexa.com</span>
               </div>
-              <img
+              <OptimizedImage
                 src="/mawsed_screenshots/dashboard2.png"
                 alt="لوحة تحكم موعد وإدارة الحجوزات"
+                widths={[480, 768, 1080]}
+                sizes="(max-width: 1024px) 90vw, 520px"
+                width={1080}
+                height={810}
+                priority
                 className="aspect-[4/3] w-full rounded-b-[1.1rem] object-cover object-top"
-                draggable="false"
+                draggable={false}
               />
             </div>
             <div className="absolute -bottom-5 -start-3 rounded-2xl border border-blue-300/20 bg-[#101d3d]/95 px-4 py-3 shadow-xl backdrop-blur-md sm:-start-5">
@@ -367,15 +392,21 @@ export function MawsedPage() {
               <AnimatePresence mode="wait">
                 <motion.img
                   key={slide}
-                  src={SCREENSHOTS[slide].src}
-                  alt={(m as unknown as Record<string, string>)[SCREENSHOTS[slide].labelKey]}
+                  src={webpFallback(SCREENSHOTS[slide].src)}
+                  srcSet={shotSrcSet(SCREENSHOTS[slide].src)}
+                  sizes="(max-width: 768px) 90vw, 720px"
+                  alt=""
+                  width={1080}
+                  height={608}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full object-cover object-top"
                   style={{ height: 'calc(100% - 40px)' }}
                   initial={{ opacity: 0, x: isRTL ? -30 : 30 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: isRTL ? 30 : -30 }}
                   transition={{ duration: 0.35 }}
-                  draggable="false"
+                  draggable={false}
                 />
               </AnimatePresence>
             </div>
@@ -418,7 +449,18 @@ export function MawsedPage() {
             {SCREENSHOTS.map((s, i) => (
               <button key={i} onClick={() => { setAutoplay(false); setSlide(i); }}
                 className={`relative shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-300 ${i === slide ? 'border-blue-400 shadow-[0_0_20px_-5px_rgba(37,99,235,0.9)]' : 'border-transparent opacity-50 hover:opacity-80'}`}>
-                <img src={s.src} alt="" className="h-16 w-28 object-cover object-top bg-black/20" draggable="false" />
+                <img
+                  src={webpFallback(s.src)}
+                  srcSet={shotSrcSet(s.src)}
+                  sizes="112px"
+                  alt=""
+                  width={112}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-16 w-28 object-cover object-top bg-black/20"
+                  draggable={false}
+                />
               </button>
             ))}
           </div>
@@ -436,7 +478,7 @@ export function MawsedPage() {
             <video
               ref={videoRef}
               src="/mawsed_screenshots/promo.mp4"
-              poster="/mawsed_screenshots/dashboard2.png"
+              poster="/mawsed_screenshots/dashboard2.webp"
               className="w-full aspect-video object-contain bg-black"
               controls={videoPlaying}
               preload="metadata"

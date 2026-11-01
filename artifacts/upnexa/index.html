@@ -18,10 +18,44 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+    <!-- Non-blocking fonts: subset of weights actually used; deferred via media swap. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
+    <!-- Prioritize above-the-fold brand mark (LCP-adjacent). -->
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/icons/UpNexa_Symbol-72w.webp"
+      type="image/webp"
+      imagesrcset="/assets/icons/UpNexa_Symbol-36w.webp 36w, /assets/icons/UpNexa_Symbol-72w.webp 72w, /assets/icons/UpNexa_Symbol-128w.webp 128w"
+      imagesizes="36px"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0F172A" />
     <link rel="manifest" href="/site.webmanifest" />
+    <!-- Critical shell while full Tailwind CSS loads non-blocking. -->
+    <style id="upnexa-critical">
+      html,body{margin:0;min-height:100%;}
+      body{font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+      html.dark,html.dark body{background:#12102f;color:#EFF1F4;}
+      html:not(.dark),html:not(.dark) body{background:#fff;color:#1E175A;}
+      #root{min-height:100vh;}
+    </style>
 
     <title>UpNexa | شركة أنظمة وحلول ذكية</title>
     <meta name="description" content="UpNexa — شركة أنظمة وحلول ذكية. من البنية التحتية للأنظمة الذكية — منظومة تكنولوجية متكاملة لأعمالك. نمكّن الأعمال بحلول رقمية مخصصة وبنية سحابية وأنظمة برمجيات ذكية." />

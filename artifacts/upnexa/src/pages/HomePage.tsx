@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 import { ENTERPRISE_SERVICES } from '@/constants/enterpriseServices';
+import { OptimizedImage } from '@/components/media/OptimizedImage';
 
 const SERVICE_ICON_MAP = {
   Network,
@@ -104,7 +105,7 @@ export function HomePage() {
                   style={{ background: 'linear-gradient(135deg, #2563EB, #1D4ED8)' }}
                   data-testid="link-hero-mawsed"
                 >
-                  <img src="/assets/icons/Mawsed_Small_Icon.png" alt="" className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
+                  <OptimizedImage src="/assets/icons/Mawsed_Small_Icon.png" alt="" widths={[40, 80]} sizes="20px" width={20} height={20} priority className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
                   {t.products.mawsed}
                   <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
@@ -113,7 +114,7 @@ export function HomePage() {
                   className="hero-cta hero-cta-fanni group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98]"
                   data-testid="link-hero-fanni"
                 >
-                  <img src="/assets/icons/Fanni_Clean_Icon.png" alt="" className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
+                  <OptimizedImage src="/assets/icons/Fanni_Clean_Icon.png" alt="" widths={[40, 64]} sizes="20px" width={20} height={20} priority className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
                   {t.hero.ctaFanni}
                   <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
@@ -122,7 +123,7 @@ export function HomePage() {
                   className="hero-cta hero-cta-spendy group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98]"
                   data-testid="link-hero-spendy"
                 >
-                  <img src="/assets/icons/Spendy_Clean_Icon.png" alt="" className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
+                  <OptimizedImage src="/assets/icons/Spendy_Clean_Icon.png" alt="" widths={[40, 64]} sizes="20px" width={20} height={20} priority className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
                   {t.hero.ctaSpendy}
                   <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
@@ -468,7 +469,16 @@ function ProductCard({ href, name, tagline, desc, logoSrc, accentFrom, accentTo,
         <div
           className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-ink-200/60 bg-white p-2 dark:border-white/15"
         >
-          <img src={logoSrc} alt={name} className="h-full w-full object-contain" draggable="false" />
+          <OptimizedImage
+            src={logoSrc}
+            alt=""
+            widths={[64, 128, 256]}
+            sizes="64px"
+            width={64}
+            height={64}
+            className="h-full w-full object-contain"
+            draggable={false}
+          />
         </div>
         <div>
           <h3 className="text-xl font-extrabold text-ink-900 dark:text-white">{name}</h3>

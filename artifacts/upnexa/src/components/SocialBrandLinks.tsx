@@ -67,7 +67,7 @@ export function SocialBrandLinks({ variant = 'footer', ariaActionLabel, classNam
               focusContactForm();
             }}
             className={`group inline-flex items-center gap-2 rounded-full border border-ink-200/80 bg-ink-50 px-3 py-1.5 text-xs font-semibold text-ink-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:border-brand-400/40 dark:hover:bg-brand-500/10 dark:hover:text-brand-200 ${accent}`}
-            aria-label={ariaActionLabel ? `${label} — ${ariaActionLabel}` : label}
+            title={ariaActionLabel ? `${label} — ${ariaActionLabel}` : label}
           >
             <Icon className="h-3.5 w-3.5" />
             <span>{label}</span>
@@ -84,7 +84,7 @@ export function SocialBrandLinks({ variant = 'footer', ariaActionLabel, classNam
           <Link
             href={CONTACT_FORM_HREF}
             className="group inline-flex items-center gap-2.5 text-sm text-ink-600 transition-colors hover:text-brand-700 dark:text-ink-300 dark:hover:text-brand-300"
-            aria-label={ariaActionLabel ? `${label} — ${ariaActionLabel}` : label}
+            title={ariaActionLabel ? `${label} — ${ariaActionLabel}` : label}
           >
             <span
               className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white shadow-soft ring-1 ring-ink-200/70 transition-transform group-hover:scale-105 dark:bg-white/10 dark:ring-white/10 ${accent}`}

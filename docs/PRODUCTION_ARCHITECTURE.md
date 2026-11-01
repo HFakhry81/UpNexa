@@ -53,6 +53,16 @@
 - شروط الموبايل: `artifacts/mobile/utils/terms.ts`
 - قاعدة Cursor: `.cursor/rules/production-architecture.mdc`
 
+## كاش الأصول الثابتة (التسويق)
+
+الأصول ذات الهاش تحت `/assets/*.js` و `/assets/*.css` يجب أن تُخدم بـ:
+
+`Cache-Control: public, max-age=31536000, immutable`
+
+الصور (webp/avif/png/jpg/svg) بـ `max-age=2592000` على الأقل. مرجع Nginx: `artifacts/upnexa/deploy/nginx-marketing.conf`. ملف `_headers` يُنسخ مع بناء Vite للاستضافات التي تدعمه.
+
+`robots.txt` يجب أن يشير إلى `https://upnexa-eg.com/sitemap.xml` (وليس `upnexa.com`).
+
 ## Checklist بعد أي نشر
 
 1. `curl -sS https://api.upnexa-eg.com/api/healthz` → `{"status":"ok"}`
@@ -60,3 +70,5 @@
 3. `curl -sI https://app.upnexa-eg.com/fanni.apk` → ملف حزمة (ليس `text/html`)
 4. `https://app.upnexa-eg.com/welcome` و `/login` يعملان مع SPA fallback
 5. نموذج `/contact` يصل إلى `${VITE_API_URL}/contact` أو Supabase كما هو مضبوط
+6. `curl -sI https://upnexa-eg.com/assets/<hashed>.js` → `immutable` / سنة كاش
+7. `curl -s https://upnexa-eg.com/robots.txt` → Sitemap على `upnexa-eg.com`
