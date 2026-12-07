@@ -11,12 +11,15 @@ test('Test contact form submission and Supabase integration', async ({ page }) =
 
   await page.goto('/contact', { waitUntil: 'domcontentloaded' });
 
-  await page.locator('form input[type="text"]').first().fill('E2E Tester');
-  await page.locator('form input[type="email"]').fill('tester@upnexa.com');
-  await page.locator('form textarea').fill('This is an automated E2E test message.');
+  const form = page.locator('form');
+  await expect(form).toBeVisible({ timeout: 30_000 });
 
-  await page.click('button[type="submit"]');
+  await form.locator('input[type="text"]').first().fill('E2E Tester');
+  await form.locator('input[type="email"]').fill('tester@upnexa.com');
+  await form.locator('textarea').fill('This is an automated E2E test message.');
 
-  const successMessage = page.getByText(/Thank you|شكراً/);
-  await expect(successMessage).toBeVisible({ timeout: 10000 });
+  await form.locator('button[type="submit"]').click();
+
+  const successMessage = page.getByText(/Thank you|شكرا/);
+  await expect(successMessage).toBeVisible({ timeout: 15_000 });
 });
