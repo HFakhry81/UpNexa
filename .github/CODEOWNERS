@@ -1,0 +1,9 @@
+# Default owners for the whole repository.
+* @HFakhry81
+
+# Security-sensitive paths.
+/.githooks/ @HFakhry81
+/scripts/git/ @HFakhry81
+/.github/workflows/ @HFakhry81
+/.gitattributes @HFakhry81
+/.gitignore @HFakhry81
