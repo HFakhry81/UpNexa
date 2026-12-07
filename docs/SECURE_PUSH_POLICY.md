@@ -22,12 +22,15 @@ git lfs install
 
 ## Recommended Flow
 ```powershell
+git fetch origin
+git checkout staging
+git pull --ff-only origin staging
 git checkout -b feat/my-change
 # work locally
 git add -A
 git commit -m "feat: describe change"
 git push -u origin feat/my-change
-# open PR to main
+# open PR into staging; after checks, release PR staging -> main
 ```
 
 ## If a Secret Was Committed

@@ -1,0 +1,34 @@
+# Enforce UpNexa branch flow.
+# Stable check name: "branch-flow"
+# Rules:
+#   - PRs into main must come from staging (release only).
+#   - PRs into staging must use an allowed feature branch.
+#   - PR titles must follow Conventional Commits (release titles allowed for main).
+name: Branch Flow
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+    branches: [main, staging]
+
+concurrency:
+  group: branch-flow-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  branch-flow:
+    name: branch-flow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Enforce branch flow
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: bash scripts/git/check-pr-flow.sh
