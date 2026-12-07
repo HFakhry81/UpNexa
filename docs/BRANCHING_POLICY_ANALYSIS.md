@@ -47,6 +47,26 @@ feature branch ──PR──▶ staging ──release PR──▶ main
 | 11 | Staging environment may not match production | Medium | Deploy `staging` to a production-like environment; run smoke tests there |
 | 12 | No documented rollback/DR drill | Medium | Document rollback, test restore, keep DB backups and migration reversibility |
 
+### 3.1 Verified platform blocker
+
+The repository is private on a **GitHub Free** plan. The GitHub API returns
+HTTP 403 for branch protection and repository rulesets:
+
+> Upgrade to GitHub Pro or make this repository public to enable this feature.
+
+Until the plan is upgraded (or the repository moves to a Team/Enterprise org),
+GitHub cannot enforce required checks or block merges on red status. The
+workflows still run and report status, but the merge gate is process-based.
+
+Compensating controls currently in place:
+
+- `branch-flow` and `security-checks` run on every PR and report status.
+- Local `pre-push` hooks block direct pushes to `main`/`staging` for contributors
+  who enable hooks.
+- Process rule: maintainers must not merge a PR with red checks.
+- Recommended fix: upgrade to GitHub Pro (cheapest) and run the commands in
+  `docs/BRANCH_PROTECTION_SETUP.md`.
+
 ## 4. Alignment with best practices
 
 - **GitHub Flow / trunk-based development:** short-lived branches, PR review,
