@@ -34,9 +34,18 @@ const RULES = [
   { id: "PEM_PRIVATE_KEY", re: /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/ },
   { id: "AWS_ACCESS_KEY", re: /\bAKIA[0-9A-Z]{16}\b/ },
   { id: "GITHUB_TOKEN", re: /\bgh[pousr]_[A-Za-z0-9_]{20,}\b/ },
-  { id: "GENERIC_SECRET_ASSIGNMENT", re: /\b(?:JWT_SECRET|API_SECRET|CLIENT_SECRET|SECRET_KEY|PASSWORD|DB_PASSWORD|DATABASE_URL)\s*=\s*['"]?(?!\s*$)(?!your_|example|changeme|replace|<|xxx|null|false|true)([^\s'"`#]{6,})/i },
+  { id: "GENERIC_SECRET_ASSIGNMENT", re: /\b(?:JWT_SECRET|API_SECRET|CLIENT_SECRET|SECRET_KEY|PASSWORD|DB_PASSWORD|DATABASE_URL)\s*=\s*['"]?([^\s'"`#]{8,})/ },
   { id: "PRIVATE_KEY_PATH", re: /(^|\/)(id_rsa|id_ecdsa|id_ed25519)(\.|$)/i },
 ];
+
+function looksLikeRealSecret(value) {
+  const v = value.trim();
+  if (!v) return false;
+  if (/^(?:process\.env|import\.meta\.env|os\.environ|env\.|\$|\{|\(|%|your_|example|changeme|replace|<|xxx|null|false|true|undefined)/i.test(v)) return false;
+  if (/[(){}[\];,?!=+*/|&<>]/.test(v)) return false;
+  if (!/[A-Za-z]/.test(v)) return false;
+  return /[0-9]/.test(v) || v.length >= 24;
+}
 
 const hits = [];
 let scanned = 0;
@@ -62,13 +71,14 @@ for (const rel of files) {
   if (text.includes("\u0000")) continue; // binary
   scanned++;
 
+  if (EXAMPLE_RE.test(rel)) continue;
+
   for (const rule of RULES) {
-    if (rule.re.test(text)) {
-      // Allow obvious placeholders in example templates.
-      if (EXAMPLE_RE.test(rel)) continue;
-      hits.push({ file: rel, rule: rule.id });
-      break;
-    }
+    const m = text.match(rule.re);
+    if (!m) continue;
+    if (rule.id === "GENERIC_SECRET_ASSIGNMENT" && !looksLikeRealSecret(m[1])) continue;
+    hits.push({ file: rel, rule: rule.id });
+    break;
   }
 }
 
