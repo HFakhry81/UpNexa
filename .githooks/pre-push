@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# Secure push policy (inspired by Sam-Harness).
+# Blocks: direct push to protected branches, secret files, and oversized files.
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -z "$ROOT" ]]; then
+  echo "[secure-push] ERROR: not inside a git work tree." >&2
+  exit 1
+fi
+
+remote="${1:-origin}"
+echo "[secure-push] pre-push remote=$remote"
+
+zero="0000000000000000000000000000000000000000"
+failed=0
+protected_re='^(main|master|staging|production)$'
+branch_name_re='^(feat|fix|chore|docs|refactor|test|ci|build|perf|style|hotfix|release|sync|cursor)/.+$'
+
+# Secret/sensitive file patterns (tracked files). Examples are allowed.
+is_forbidden_secret_path() {
+  local p="$1"
+  case "$p" in
+    *.env.example|*.env.*.example|.env.example|.env.production.example|.env.*.example) return 1 ;;
+    .env|.env.*|*.env|*.pem|*.key|*.p12|*.pfx|*.jks|*.mobileprovision|*id_rsa|*id_ecdsa|*id_ed25519|*.keystore|*service-account*.json|*google-services.json|*firebase-admin*.json|*secrets*.json|*secret*.json)
+      return 0 ;;
+  esac
+  return 1
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [[ "$local_sha" == "$zero" ]]; then
+    continue
+  fi
+
+  if [[ "$remote_ref" == refs/heads/* ]]; then
+    remote_branch="${remote_ref#refs/heads/}"
+    if [[ "$remote_branch" =~ $protected_re ]]; then
+      echo "[secure-push] FAIL: Direct push to protected branch '$remote_branch' is blocked." >&2
+      echo "  Create a feature branch and open a Pull Request." >&2
+      echo "  Example: git checkout -b feat/my-change" >&2
+      failed=1
+    fi
+  fi
+
+  # Determine changed files in the push range.
+  if [[ "$remote_sha" == "$zero" ]]; then
+    range="$local_sha"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+
+  while IFS= read -r changed; do
+    [[ -z "$changed" ]] && continue
+    if is_forbidden_secret_path "$changed"; then
+      echo "[secure-push] FAIL: Secret/sensitive file in push range: $changed" >&2
+      failed=1
+    fi
+  done < <(git -C "$ROOT" diff --name-only --diff-filter=AM "$range" 2>/dev/null || true)
+
+  # Block very large blobs (> 50MB) unless tracked by Git LFS.
+  while IFS= read -r blob_line; do
+    [[ -z "$blob_line" ]] && continue
+    blob_sha="$(echo "$blob_line" | awk '{print $1}')"
+    blob_path="$(echo "$blob_line" | cut -d' ' -f3-)"
+    blob_size=$(git -C "$ROOT" cat-file -s "$blob_sha" 2>/dev/null || echo 0)
+    if [[ "$blob_size" -gt 52428800 ]]; then
+      if git -C "$ROOT" check-attr filter -- "$blob_path" | grep -q 'filter: lfs'; then
+        continue
+      fi
+      echo "[secure-push] FAIL: File larger than 50MB is not LFS-tracked: $blob_path ($blob_size bytes)" >&2
+      echo "  Use Git LFS: git lfs track \"*.ext\" && git add .gitattributes" >&2
+      failed=1
+    fi
+  done < <(git -C "$ROOT" diff --raw --diff-filter=AM "$range" 2>/dev/null | awk '{print $4" "$6}')
+done
+
+# Validate current local branch name (when not detached).
+current="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo HEAD)"
+if [[ "$current" != "HEAD" && ! "$current" =~ $protected_re ]]; then
+  if [[ ! "$current" =~ $branch_name_re ]]; then
+    echo "[secure-push] WARN: Branch name '$current' does not follow recommended convention." >&2
+    echo "  Recommended: feat/* fix/* chore/* docs/* refactor/* test/* ci/* hotfix/*" >&2
+  fi
+fi
+
+# Scan tracked files for obvious private keys / leaked secret assignments.
+if command -v node >/dev/null 2>&1 && [[ -f "$ROOT/scripts/git/check-no-secrets.mjs" ]]; then
+  if ! node "$ROOT/scripts/git/check-no-secrets.mjs" --staged-only=false; then
+    failed=1
+  fi
+fi
+
+if [[ "$failed" -ne 0 ]]; then
+  echo "[secure-push] Push blocked. Fix the issues above." >&2
+  exit 1
+fi
+
+echo "[secure-push] pre-push OK"
+exit 0

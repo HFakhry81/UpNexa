@@ -1,15 +1,24 @@
 # See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
 # ==========================================
-# 1. Environment & Secrets (حماية ملفات البيئة والمفاتيح)
+# ==========================================
+# 1. Environment & Secrets (never commit real secrets)
 # ==========================================
 .env
+.env.*
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 *.env
+*.env.*
 !.env.example
+!.env.*.example
+!.env.production.example
+artifacts/**/.env
+artifacts/**/.env.*
+!artifacts/**/.env.example
+!artifacts/**/.env.*.example
 
 # ==========================================
 # 2. Dependencies & Package Managers (الاعتماديات)
@@ -47,6 +56,14 @@ artifacts/*
 !artifacts/upnexa/**
 !artifacts/api-server/
 !artifacts/api-server/**
+# Re-ignore secrets inside allowed artifacts (must come after unignore rules)
+artifacts/**/.env
+artifacts/**/.env.*
+!artifacts/**/.env.example
+!artifacts/**/.env.*.example
+artifacts/**/google-services.json
+artifacts/**/sentry.properties
+artifacts/**/*.tsbuildinfo
 artifacts/mobile/node_modules/
 artifacts/mobile/.expo/
 artifacts/mobile/dist/

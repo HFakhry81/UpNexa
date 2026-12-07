@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Secure pre-commit policy (inspired by Sam-Harness).
+# Blocks committing secret files or obvious secret material.
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -z "$ROOT" ]]; then
+  exit 0
+fi
+
+failed=0
+
+is_forbidden_secret_path() {
+  local p="$1"
+  case "$p" in
+    *.env.example|*.env.*.example|.env.example|.env.production.example|.env.*.example) return 1 ;;
+    .env|.env.*|*.env|*.pem|*.key|*.p12|*.pfx|*.jks|*.mobileprovision|*id_rsa|*id_ecdsa|*id_ed25519|*.keystore|*service-account*.json|*firebase-admin*.json)
+      return 0 ;;
+  esac
+  return 1
+}
+
+while IFS= read -r -d '' staged; do
+  [[ -z "$staged" ]] && continue
+  if is_forbidden_secret_path "$staged"; then
+    echo "[secure-commit] FAIL: Refusing to commit secret/sensitive file: $staged" >&2
+    echo "  Add it to .gitignore and use an .env.example file instead." >&2
+    failed=1
+  fi
+done < <(git -C "$ROOT" diff --cached --name-only --diff-filter=AM -z)
+
+if command -v node >/dev/null 2>&1 && [[ -f "$ROOT/scripts/git/check-no-secrets.mjs" ]]; then
+  if ! node "$ROOT/scripts/git/check-no-secrets.mjs" --staged-only=true; then
+    failed=1
+  fi
+fi
+
+if [[ "$failed" -ne 0 ]]; then
+  echo "[secure-commit] Commit blocked. Fix the issues above." >&2
+  exit 1
+fi
+
+echo "[secure-commit] pre-commit OK"
+exit 0
