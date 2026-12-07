@@ -68,6 +68,17 @@ catalog:
 autoInstallPeers: false
 
 overrides:
+  # Security overrides for known GHSA advisories in transitive dependencies.
+  # Keep these patched; `pnpm audit --prod --audit-level=high` runs in CI.
+  "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
+  "node-forge@<=1.4.3": "^1.4.4"
+  "ws@>=6.0.0 <6.2.7": "^6.2.7"
+  "ws@>=7.0.0 <7.5.14": "^7.5.14"
+  "ws@>=8.0.0 <8.23.0": "^8.23.1"
+  "tar@<8.0.2": ">=8.0.2"
+  "minimatch@>=7.0.0 <11.0.8": "^11.0.8"
+  "glob@<=14.0.5": "^14.0.6"
+  "terser@>=5.0.0 <5.51.3": "^5.51.3"
   http-cache-semantics: ^4.3.0
   zod: ^4.6.6
   zod@<4.6.6: ^4.6.6
